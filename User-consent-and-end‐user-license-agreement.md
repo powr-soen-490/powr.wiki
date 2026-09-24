@@ -1,5 +1,3 @@
-# User Consent and End-User License Agreement (EULA)
-
 ## 1. End-User License Agreement (EULA)
 POWR (Predictive Ordering Waste Reduction) is licensed under the MIT License (refer to the `LICENSE` file in the root repository). 
 
