@@ -1,5 +1,5 @@
 Template:
-* <Date>
+* Date
 * Atendance: <people’s names>
 * Absent: <people’s names>
 * Note taker: <rotate person>
