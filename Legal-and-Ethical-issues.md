@@ -1,5 +1,3 @@
-# Legal and Ethical Issues
-
 ## Legal Documentation & Agreements
 * **Software License:** [MIT License (Root Repo)](https://github.com/gabrielshufelt/powr/blob/master/LICENSE) — Selected to assign IP/copyright to the POWR Contributors while waiving all developer liability for software defects or ordering miscalculations.
 * **TODO---Concordia IP Opt-Out:** [Link to Signed Concordia IP Opt-Out Form] — Confirms Concordia University claims no intellectual property ownership over the student project. *(Stakeholder is external to Concordia).*
