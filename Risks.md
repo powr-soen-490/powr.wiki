@@ -9,6 +9,8 @@ There is the risk under-ordering. Running out of preparations in a rush will cap
 
 Finally, manager distrust of algorithmic recommendations. There is the possibility that a kitchen operator who is used to order by feel will completely ignore the automated purchase suggestions.
 
+***
+
 ### Most Significant Risk & Attack Strategy
 The main existential risk to POWR is API access constraints. If our integration pipeline cannot retrieve authenticated, real-world itemized sales data from a POS provider, the core engine cannot forecast demand or even generate purchasing orders.
 
