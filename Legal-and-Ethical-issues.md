@@ -19,3 +19,15 @@
 
 * **Data Governance & API Terms of Service:**  
   POWR strictly abides by third-party POS developer terms (Toast, Square, Clover, Lightspeed). The application handles POS data read-only scopes responsibly, isolates tenant restaurant data, and avoids scraping or unauthorized API reverse engineering.
+
+## Jurist-in-Residence Attendance Plan
+In accordance with course legal seminar requirements, team members are scheduled to attend the following Concordia Jurist-in-Residence lectures:
+
+* **Ctrl+Alt+Defend: Your Next Hacker May Not Be Human**
+  * **Date & Time:** Wednesday, September 30, 5:30 p.m. – 7:00 p.m.
+  * **Relevance:** Legal liabilities surrounding automated systems, API key compromises, and cyberdefense.
+* **Privacy at the Crossroads: Where Technology, Law and Society Collide**
+  * **Date & Time:** Thursday, October 29, 5:30 p.m. – 7:00 p.m.
+  * **Relevance:** Commercial data governance, Quebec Law 25 compliance, and merchant transaction privacy.
+
+*(Note: Verification of attendance and individual summaries will be documented here following each event.)*
