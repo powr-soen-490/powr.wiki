@@ -19,7 +19,7 @@ The main existential risk to POWR is API access constraints. If our integration 
 2. We structured the ingestion client around standard OAuth schemas supporting Square and Clover public sandboxes to guarantee testability even if partner access stalls.
 3. Decoupled Vendor APIs: This means that we eliminated third-party food vendor ordering dependencies. So the MVP generates recommended order sheets from static inventory lists instead of attempting automated external order placements.
 
-#### Evidence / Tracking:
+### Evidence / Tracking:
 * **Initial Investigation & Risk Attack Issue:** [#1 - Spike: POS Authentication & Ingestion Architecture (Risk Mitigation)](https://github.com/gabrielshufelt/powr/issues/1)
 * **Pull Request / Code Prototype:** *[Pending — Iteration 1 implementation]*
 
