@@ -10,3 +10,6 @@
 ### 3. CI/CD Static Security & Vulnerability Scanning
 * **Dependency Scanning:** Automated dependency auditing (`npm audit`, `pip-audit`, or Dependabot) integrated into GitHub Actions to flag vulnerable packages prior to merging into `master`.
 * **Static Application Security Testing (SAST):** CodeQL / SonarCloud integration on pull requests to detect common OWASP Top 10 vulnerabilities (SQL injection, unsafe deserialization, cross-site scripting).
+
+### 4. Implementation Tracking
+* Core secret isolation, credential management, and automated dependency scanning are actively tracked and executed under [Issue #3 - Spike: Implement Secure Secret Management & Data Isolation Policies](https://github.com/gabrielshufelt/powr/issues/3).
