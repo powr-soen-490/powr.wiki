@@ -1,11 +1,12 @@
-### Status: In Progress (Pending Tech Stack Selection in #2)
-Baseline targets are defined below based on restaurant kitchen needs. Formal benchmarking setups, profiling tools, and automated performance suites will be established once the runtime and framework are finalized in [Issue #2](https://github.com/gabrielshufelt/powr/issues/2).
+### Status: Planning
+Formal benchmarking will be configured once the framework and persistence layers are selected in [Issue #2](https://github.com/gabrielshufelt/powr/issues/2).
 
-### 1. Target Operational Thresholds
-* **Dashboard Load Time:** Under 2.0 seconds on kitchen tablets/mobile Wi-Fi connections.
-* **UI Responsiveness:** Inventory adjustments and table updates should render within 100 milliseconds without UI lag.
-* **POS Ingestion Sync:** Nightly batch processing of POS sales tickets (~500–1,500 daily orders) should complete in under 60 seconds.
-* **Forecasting Speed:** Generating a 14-day ingredient order projection across active menu items should calculate in under 15 seconds.
+### What We Plan to Measure
+When core features are scaffolded, our evaluation will focus on three key operational areas:
 
-### 2. Validation Plan
-* Real-world load testing and response-time assertions will be configured in CI/CD once backend scaffolding and database connections are in place.
+* **Kitchen Dashboard Responsiveness:** Making sure the web interface loads reliably on tablet/mobile connections in a busy kitchen environment without sluggish UI rendering during manual inventory updates.
+* **Daily POS Sync Time:** Ensuring nightly batches of restaurant sales tickets sync smoothly in the background without timeout issues.
+* **Forecasting Computation:** Ensuring the algorithm calculates 14-day ordering suggestions quickly enough that the kitchen manager isn't left waiting on a loading spinner.
+
+### Planned Evaluation Method
+Once services are implemented, we will measure endpoint latency and background job runtimes directly through basic testing scripts and browser dev tools, checking that we stay comfortably within cloud free-tier compute limits.
