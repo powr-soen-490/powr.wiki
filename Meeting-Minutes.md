@@ -12,7 +12,7 @@
   * Contact Dr. Morales regarding technical and regulatory viability of city road tracking idea (Gabriel).
   * Set up Google Form poll for the team to vote on the final proposal (Gabriel).
 
-### Meeting 2: First Tasks Assignment & Architecture Spike Follow-up
+### Meeting 2: First Tasks Assignments
 * **Date:** October 4, 2026 (9 PM – 10 PM)
 * **Attendance:** 8 members (Backend, POS, and Documentation teams, with Gabriel and Sitherankan)
 * **Absent:** None reported
