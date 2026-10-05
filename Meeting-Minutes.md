@@ -22,7 +22,7 @@
   * Finalized the tech stack after a Discord poll and team consensus: React (TypeScript) for the frontend, Python (FastAPI) for the backend, and PostgreSQL for the database.
   * Discussed project structure setup for the repository.
 * **Action Items:**
-  * Create a sub-issue under #4 for the domain model, system, and architecture diagrams, then close #4 (Daniel and Maria).
+  * Create a sub-issue under #4 for the domain model, system sequence, and architecture diagrams, then close #4 (Daniel and Maria).
   * Start repository scaffolding (#8) and create infrastructure issues for the app foundations (Ahmad, Maria, and Yassine).
   * Reach out to POS providers and coordinate Toast POS access with the stakeholder (Jeremy and Hawad).
 
