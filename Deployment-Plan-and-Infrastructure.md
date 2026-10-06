@@ -8,3 +8,61 @@ Hosting targets and automated release pipelines are under active evaluation, tie
 
 ### Active Tracking
 * Hosting selection and pipeline configuration are tracked under **Issue #5: Spike: Cloud Hosting Evaluation & CI/CD Deployment Pipeline**.
+
+## 1. Context
+
+| Item | Decision |
+|---|---|
+| Frontend | React (TypeScript) |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL (POS orders, recipes/BOM, inventory mappings) |
+| Budget |  |
+| Team size | 11 contributors |
+| Special needs | POS OAuth callbacks (Square, Toast, Clover, Cluster), scheduled forecasting jobs |
+
+## 2. Decision summary
+
+| Layer | Choice | Why |
+|---|---|---|
+| React frontend | Vercel Hobby (or Render static site) | Free, PR previews, static build needs no server |
+| FastAPI backend | Render free web service | Only candidate with a lasting free long-running container |
+| Postgres | Neon Free | Built-in pooler, gentle idle behaviour, free branches for staging |
+| Scheduled/batch forecasting | GitHub Actions scheduled workflow | Render free has no background workers; Actions is free on public repos |
+| CI | GitHub Actions | Already in the repo |
+
+## 3. Host comparison (compute and memory)
+
+| Host | Free offering  | Idle behaviour | Fit for FastAPI | Verdict |
+|---|---|---|---|---|
+| **Render** (web service) | Lasting free tier; 750 instance hours/month shared across the workspace  | Spins down after 15 min idle; ~1 min wake | Yes (single worker) | **Use for API** |
+| **Render** (worker/cron) | Not on free (starts at Starter, $7)  | n/a | No | Use GitHub Actions instead |
+| **Railway** | One-time $5 trial (30 days), then Free plan with $1/month credit | No sleep, but credit runs out | Short-lived | Not sustainable at $0 |
+| **Fly.io** | No lasting free tier for new customers; trial of 2 VM-hours or 7 days  | n/a | No | Ruled out |
+| **Vercel Hobby** | Lasting free tier, non-commercial use only  | Serverless, no persistent process | Poor for batch/forecasting | **Use for frontend only** |
+
+
+## 4. PostgreSQL comparison (Neon vs Supabase)
+
+| Item | Neon Free | Supabase Free |
+|---|---|---|
+| Storage | 0.5 GB per project | 500 MB per project |
+| Idle behaviour | Suspends after 5 min idle; resumes on next connection | **Pauses after 7 days inactivity; manual restore** |
+| Direct connections | ~104 at 0.25 CU (7 reserved) | 60 |
+| Pooler | PgBouncer, transaction mode, up to 10,000 client connections, on every plan | Pooler with 200 client connections |
+| How to use the pooler | Add `-pooler` to the endpoint hostname | Use the pooler connection string |
+| Backups | Short free restore window | None on Free |
+| Branching | 10 branches per project | No |
+| Main risk | Burning CU-hours with frequent wake-ups | Pause during quiet weeks or before a demo |
+
+
+## 5. References
+- Render free tier docs: https://render.com/docs/free
+- Vercel limits: https://vercel.com/docs/limits
+- Neon plans: https://neon.com/docs/introduction/plans
+- Neon connection pooling: https://neon.com/docs/connect/connection-pooling
+- Supabase pricing: https://supabase.com/pricing
+- Railway pricing: https://docs.railway.com/reference/pricing
+- Fly.io pricing: https://fly.io/docs/about/pricing/
+
+## Acknowlgment
+This page was drafted with assistance from Claude to summarise free-tier limits.
