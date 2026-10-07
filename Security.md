@@ -11,5 +11,8 @@
 * **Dependency Scanning:** Automated dependency auditing (`npm audit`, `pip-audit`, or Dependabot) integrated into GitHub Actions to flag vulnerable packages prior to merging into `master`.
 * **Static Application Security Testing (SAST):** CodeQL / SonarCloud integration on pull requests to detect common OWASP Top 10 vulnerabilities (SQL injection, unsafe deserialization, cross-site scripting).
 
-### 4. Implementation Tracking
-* Core secret isolation, credential management, and automated dependency scanning are actively tracked and executed under [Issue #3 - Spike: Implement Secure Secret Management & Data Isolation Policies](https://github.com/gabrielshufelt/powr/issues/3).
+### 4. Implementation Status
+Resolved in [Issue #3 - Spike: Secret Management & Data Isolation Strategy](https://github.com/gabrielshufelt/powr/issues/3), which satisfies the security baseline requirements for Iteration 1:
+* **Secret scanning:** Dependabot alerts and GitHub Secret Scanning to be confirmed by the repo admin under *Settings > Code security*.
+* **Environment isolation:** Standardized `.gitignore` rules block `.env`, `.env.local`, and related secret stores from version control.
+* **Zero-PII policy:** POS ingestion pipelines strictly exclude PAN, CVV, cardholder names, phone numbers, and customer addresses. Storage is restricted to non-PII operational records (order IDs, item SKUs, quantities, timestamps).
