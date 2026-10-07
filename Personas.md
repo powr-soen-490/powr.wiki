@@ -17,7 +17,7 @@
   * Software tools that require manual duplicate data entry across multiple disconnected platforms.
 * **POWR Value Proposition:** Delivers an executive overview tracking predicted vs. actual orders, estimated cost avoided, and inventory metrics synced automatically from POS sales history.
 
-<img width="1787" height="2010" alt="UX Persona" src="https://github.com/user-attachments/assets/ce8db7cf-ca1f-4a40-95ad-5e28c020ad06" />
+<img width=100% alt="UX Persona" src="https://github.com/user-attachments/assets/ce8db7cf-ca1f-4a40-95ad-5e28c020ad06" />
 
 ---
 
@@ -39,4 +39,4 @@
   * Cumbersome onboarding workflows that demand hours of recipe data entry.
   * Algorithmic tools that act as "black boxes" without allowing kitchen staff to override or adjust values.
 * **POWR Value Proposition:** Generates near-term recommended purchase quantities respecting vendor minimums, offers a streamlined recipe-mapping interface, and ensures the kitchen manager retains final manual override control over every order.
-<img width="1787" height="2093" alt="UX Persona(1)" src="https://github.com/user-attachments/assets/8c2c9c47-c4c6-4fb9-b965-5af34d9de581" />
+<img width=100% alt="UX Persona(1)" src="https://github.com/user-attachments/assets/8c2c9c47-c4c6-4fb9-b965-5af34d9de581" />
