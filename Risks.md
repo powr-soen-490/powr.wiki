@@ -15,8 +15,8 @@ Finally, manager distrust of algorithmic recommendations. There is the possibili
 The main existential risk to POWR is API access constraints. If our integration pipeline cannot retrieve authenticated, real-world itemized sales data from a POS provider, the core engine cannot forecast demand or even generate purchasing orders.
 
 #### This is how we attacked this risk first:
-1. We first secured real production credentials. Rather than relying on public sandboxes that lack item-level reporting, we partnered with our stakeholder (Mykonos Grill) to secure developer access to their live Toast POS instance (with $1M+ in historical sales between 2024-2026).
-2. We structured the ingestion client around standard OAuth schemas supporting Square and Clover public sandboxes to guarantee testability even if partner access stalls.
+1. We partnered with our stakeholder (Mykonos Grill), who agreed to upgrade their Toast subscription to activate API access to their live Toast POS instance (with $1M+ in historical sales between 2024-2026). We only use read-only endpoints, so we never interfere with the restaurant's live operations.
+2. We structured the ingestion client around standard OAuth schemas supporting Square's public sandbox (our primary testing platform) and Clover's to guarantee testability even if partner access stalls.
 3. Decoupled Vendor APIs: This means that we eliminated third-party food vendor ordering dependencies. So the MVP generates recommended order sheets from static inventory lists instead of attempting automated external order placements.
 
 ### Evidence / Tracking:
