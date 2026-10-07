@@ -55,6 +55,15 @@ Hosting targets and automated release pipelines are under active evaluation, tie
 | Main risk | Burning CU-hours with frequent wake-ups | Pause during quiet weeks or before a demo |
 
 ## 5. Deployment workflow
+### The GitHub Branching Strategy
+* `master` is the main branch which represents the stable and running application. 
+*  Always use GitHub’s "Create a branch" feature -> Inside the GitHub Issue sidebar, developers should click "Create a branch" under the Development section. This automatically names the branch after the issue (e.g., 12-fix-login-bug) and links them together.
+* Before opening or merging a Pull Request, update your branch with the latest changes and resolve conflicts.
+* Link the PR to its issue with a closing keyword, such as Closes #12.
+
+### The Pull Request & CI Pipeline
+* GitHub Actions runs linting and tests on every PR.
+* Require all checks to pass and at least one teammate’s approval before merging.
 
 ## 6. Environment variable strategy
 Principles:
