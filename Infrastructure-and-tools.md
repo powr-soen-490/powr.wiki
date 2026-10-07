@@ -4,12 +4,11 @@
 * **Documentation & Wiki:** GitHub Wiki (Sprint reviews, architecture, ADRs)
 * **Team Communication:** Discord (Asynchronous announcements, team polling, and task coordination)
 
-### 2. Core Application Stack (Under Active Evaluation)
-The team is currently finalizing the core application stack to balance developer familiarity across our 11 contributors with the system's data-processing needs:
-* **Frontend Candidates:** React / Next.js / Angular
-* **Backend Candidates:** Node.js (Express) / Python (FastAPI/Django) / Java (Spring) / PHP (Laravel)
-* **Decision Tracking:** Final stack selection is being coordinated via team review:
-  * [Issue #2 - Spike: Tech Stack Evaluation & Framework Selection](https://github.com/gabrielshufelt/powr/issues/2)
+### 2. Core Application Stack (Finalized)
+Following a team-wide Discord poll, the core stack was finalized in [Issue #2 - Spike: Tech Stack Evaluation & Framework Selection](https://github.com/gabrielshufelt/powr/issues/2):
+* **Frontend:** React (TypeScript)
+* **Backend:** Python (FastAPI), chosen for its native async performance, typing support, and seamless integration with ML/forecasting libraries
+* **Database:** PostgreSQL, a relational schema to handle POS orders, recipes/BOM, and inventory mappings
 
 ### 3. Data & POS Integration Services
 * **Primary POS Ingestion:** Toast POS Developer API (Sandbox & Stakeholder Merchant Instance)
