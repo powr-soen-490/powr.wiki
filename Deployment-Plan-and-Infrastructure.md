@@ -54,8 +54,19 @@ Hosting targets and automated release pipelines are under active evaluation, tie
 | Branching | 10 branches per project | No |
 | Main risk | Burning CU-hours with frequent wake-ups | Pause during quiet weeks or before a demo |
 
+## 5. Deployment workflow
 
-## 5. References
+## 6. Environment variable strategy
+Principles:
+1. Add .env to your .gitignore immediately to prevent anyone from accidentally pushing real secrets to GitHub.
+2. Never commit .env. Commit .env.example with placeholder values instead.
+3. Commit `.env.example` with every variable name and a safe placeholder.
+4. Least privilege: only DevOps leads get host dashboard access to production secrets.
+5. If a secret is leaked or pasted somewhere it shouldn't be, rotate it.
+6. Store pipeline credentials securely under repository Settings > Secrets and variables > Actions instead of typing them into your workflow .yml files.
+
+
+## 7. References
 - Render free tier docs: https://render.com/docs/free
 - Vercel limits: https://vercel.com/docs/limits
 - Neon plans: https://neon.com/docs/introduction/plans
