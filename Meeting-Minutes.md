@@ -1,33 +1,96 @@
-### Meeting 1: Initial Brainstorming & Topic Selection
-* **Date:** September 9, 2026 (8:00 PM – 9:00 PM)
-* **Attendance:** All 11 of us
-* **Absent:** None reported
+# Capstone Team: Meeting Minutes
+
+***
+
+## Meeting 1: Initial Brainstorming & Topic Selection
+
+* **Date:** September 9, 2026
+* **Time:** 8:00 PM – 9:00 PM
+* **Attendance:** All 11 members
 * **Note taker:** Gabriel
-* **Notes:**
-  * Held first team coordination call over Discord to brainstorm potential capstone topics.
-  * Discussed early concepts, including city road maintenance/pothole tracking and B2B SaaS tooling.
-  * Agreed that each team member would draft at least one project idea in a shared document by the following evening.
-* **Action Items:**
-  * Submit project proposals to shared Google Doc by Sept 10 at 9:00 PM (All team members).
-  * Contact Dr. Morales regarding technical and regulatory viability of city road tracking idea (Gabriel).
-  * Set up Google Form poll for the team to vote on the final proposal (Gabriel).
 
-### Meeting 2: First Tasks Assignments
-* **Date:** October 4, 2026 (9:00 PM – 10:00 PM)
+### Notes
+
+* Held the first team coordination call on Discord to brainstorm potential capstone topics.
+* Discussed early concepts, including city road maintenance/pothole tracking and B2B SaaS tooling.
+* Agreed that each member would draft at least one project idea in a shared document by the following evening.
+
+### Action Items
+
+* Submit project proposals to the shared Google Doc by **Sept 10 at 9:00 PM** *(All members)*
+* Contact Dr. Morales about the technical and regulatory viability of the city road tracking idea *(Gabriel)*
+* Set up a Google Form poll for the team to vote on the final proposal *(Gabriel)*
+
+***
+
+## Meeting 2: First Task Assignments
+
+* **Date:** October 4, 2026
+* **Time:** 9:00 PM – 10:00 PM
 * **Attendance:** 8 members (Backend, POS, and Documentation teams, with Gabriel and Sitherankan)
-* **Absent:** None reported
 * **Note taker:** Daniel
-* **Notes:**
-  * Assigned first tasks to each sub-team: backend (app architecture and foundations), POS & integrations (POS provider outreach, sandbox research, Toast POS access), and documentation experts (architecture diagram, system sequence diagram, and domain diagram).
-  * Finalized the tech stack after a Discord poll and team consensus: React (TypeScript) for the frontend, Python (FastAPI) for the backend, and PostgreSQL for the database.
-  * Discussed project structure setup for the repository.
-* **Action Items:**
-  * Create a sub-issue under #4 for the domain model, system sequence, and architecture diagrams, then close #4 (Daniel and Maria).
-  * Start repository scaffolding (#8) and create infrastructure issues for the app foundations (Ahmad, Maria, and Yassine).
-  * Reach out to POS providers and coordinate Toast POS access with the stakeholder (Jeremy and Hawad).
 
+### Notes
 
+**Sub-team assignments**
 
+* **Backend:** App architecture and foundations
+* **POS & Integrations:** POS provider outreach, sandbox research, Toast POS access
+* **Documentation:** Architecture diagram, system sequence diagram, domain diagram
 
+**Tech stack** (finalized after a Discord poll and team consensus)
+
+* **Frontend:** React (TypeScript)
+* **Backend:** Python (FastAPI)
+* **Database:** PostgreSQL
+
+**Repository**
+
+* Discussed the project structure setup for the repository.
+
+### Action Items
+
+* Create a sub-issue under #4 for the domain model, system sequence, and architecture diagrams, then close #4 *(Daniel, Maria)*
+* Start repository scaffolding (#8) and create infrastructure issues for the app foundations *(Ahmad, Maria, Yassine)*
+* Reach out to POS providers and coordinate Toast POS access with the stakeholder *(Jeremy, Hawad)*
+
+***
+
+## Meeting 3: Stakeholder Debrief & Sprint Planning
+
+* **Date:** October 13, 2026
+* **Time:** 8:00 PM – TBD
+* **Attendance:** 10 members 
+* **Note taker:** Maria
+
+### Notes
+
+**Debrief: morning meeting with John** *(recording uploaded for the team)*
+
+* Introduced the team, presented our product vision, and walked him through a rough roadmap.
+* Confirmed how to reach him. He is still waiting on his Toast POS credentials.
+* He is busy this week but will be available starting Monday, October 19.
+* **Key pain point:** Ordering is driven by uncertainty (weather, trends, unexpected catering events, etc.), so he prefers to under-order rather than over-order.
+* **Feature requests:** A marketplace-style page to browse ingredients from local vendors and compare prices, plus notifications when a deal is available.
+* Agreed to biweekly stakeholder meetings on **Tuesdays at 6:00 PM** (subject to change).
+
+**Code conventions & workflow**
+
+* Open branches directly from the GitHub issue being worked on.
+* One branch per user story, which acts as that story's development branch.
+* Each task or sub-issue is either its own commit or its own feature branch off the user story branch.
+
+**Sprint planning**
+
+* Went through the GitHub project board to plan the upcoming sprint.
+
+**Rough sketches**
+
+* Reviewed the rough UI sketches together and shared feedback.
+
+### Action Items
+
+* Message John to ask how he wants to manage permissions
+* Add a UI task to issue #10
 
 ***
