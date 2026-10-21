@@ -55,16 +55,23 @@
 * Reach out to POS providers and coordinate Toast POS access with the stakeholder *(Jeremy, Hawad)*
 
 ***
+## Meeting 3: First team-wide meeting with stakeholder
+* **Date:** October 13, 2026
+* **Time:** 10:00 AM – 11:00 AM
+* **Attendance:** 8 members 
+* **Note taker:** Gabriel & Daniel
+* **Link to the recording**: https://drive.google.com/drive/folders/1vcQ4qMf9BbruiVLEnUsP48cDUZVStAcg
+* **Meeting minutes document**: https://docs.google.com/document/d/1jHpwd5JIylhd2wtB4_hDHoDZlwheL1p5MyAxGYkL1rA/edit?tab=t.36s4alemppm6
 
-## Meeting 3: Stakeholder Debrief & Sprint Planning
+
+## Meeting 4: Stakeholder Debrief & Sprint Planning
 
 * **Date:** October 13, 2026
-* **Time:** 8:00 PM – TBD
+* **Time:** 8:00 PM – 9:30 PM
 * **Attendance:** 10 members 
 * **Note taker:** Maria
-
+* **Meeting minutes (original document)**: https://docs.google.com/document/d/1OHRTQ9eJ7IfKHYHDL9dJOWRNFDcpmcANbR98ymmTxdk/edit?tab=t.36s4alemppm6
 ### Notes
-
 **Debrief: morning meeting with John** *(recording uploaded for the team)*
 
 * Introduced the team, presented our product vision, and walked him through a rough roadmap.
