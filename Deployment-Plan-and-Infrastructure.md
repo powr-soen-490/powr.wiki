@@ -1,5 +1,5 @@
-### Status: In Progress
-Hosting targets and automated release pipelines are under active evaluation, tied to the decision we will make for our tech stack in [Issue #2](https://github.com/gabrielshufelt/powr/issues/2).
+### Status: Hosting selected; staging rollout in progress
+Hosting targets are selected under [Issue #5](https://github.com/powr-soen-490/powr/issues/5). Staging setup and automated release documentation are tracked in [Issue #100](https://github.com/powr-soen-490/powr/issues/100).
 
 ### Baseline Requirements (TBD)
 * **Zero-Cost Operation:** Leverage reliable free-tier cloud platforms (e.g., Vercel/Netlify for web client, Render/Railway for backend, Supabase/Neon for PostgreSQL) matching the project budget.
@@ -72,7 +72,7 @@ Principles:
 3. Commit `.env.example` with every variable name and a safe placeholder.
 4. Least privilege: only DevOps leads get host dashboard access to production secrets.
 5. If a secret is leaked or pasted somewhere it shouldn't be, rotate it.
-6. Store pipeline credentials securely under repository Settings > Secrets and variables > Actions instead of typing them into your workflow .yml files.
+6. Store application secrets in the hosting provider's environment settings. GitHub Actions may use non-secret repository variables for public staging URLs; never put application credentials in the workflow or repository.
 
 
 ## 7. References
@@ -83,6 +83,62 @@ Principles:
 - Supabase pricing: https://supabase.com/pricing
 - Railway pricing: https://docs.railway.com/reference/pricing
 - Fly.io pricing: https://fly.io/docs/about/pricing/
+
+## 8. Staging deployment architecture
+
+The staging stack uses Vercel for the React frontend, Render for the FastAPI backend, and Neon for PostgreSQL.
+
+```mermaid
+flowchart LR
+    Dev[Developer] -->|PR merged to master| GH[GitHub]
+    GH --> CI{CI passes?}
+    CI -->|checks pass| Render[Render: FastAPI Docker service]
+    GH -->|Git integration| Vercel[Vercel: React and Vite]
+    Render -->|migrations on service start| Neon[(Neon PostgreSQL)]
+    Browser[User browser] --> Vercel
+    Vercel -->|/api/* rewrite| Render
+    CI -->|success| Verify[Staging verification workflow]
+    Verify -->|GET /health: status, database, commit| Render
+    Verify -->|GET /| Vercel
+    Verify -->|deployment outcome| Record[GitHub environment and release record]
+```
+
+### Staging endpoints
+
+| Component | Host | Staging endpoint |
+|---|---|---|
+| Frontend | Vercel | https://powr-rho.vercel.app |
+| Backend | Render, Ohio | https://powr-backend-staging.onrender.com |
+| Database | Neon, AWS US East 2 (Ohio) | Private; connection string is configured only in Render |
+
+Render's free service may sleep when idle, so the first request can take about a minute to wake.
+
+### Deployment flow
+
+1. A pull request is merged into `master` after required CI checks pass.
+2. Render builds and deploys the backend after CI checks pass. On container start, the app applies database migrations and then starts the API.
+3. Vercel deploys the frontend from the connected Git repository. Its `/api/*` rewrite sends API requests to Render.
+4. The staging verification workflow waits for `/health` to report the deployed commit, checks that the API and database are healthy, and checks that the frontend responds.
+5. The GitHub `staging` environment records the workflow deployment. For a tagged release, the workflow adds the deployment version, commit, environment, UTC date, outcome, and run link to the corresponding GitHub Release.
+
+**Current rollout note (26 October 2026):** The Render service and Vercel frontend are live and the Render `/health` endpoint reports a healthy Neon connection. Render is currently deployed from the feature branch; the automated `master` deployment and verification flow takes effect after its pull request is merged and the Render branch/auto-deploy settings are updated.
+
+### Secrets and deployment configuration
+
+Database credentials and the session signing key belong only in the hosting provider's environment settings. Do not put secret values in GitHub, the wiki, or the repository. GitHub Actions uses only the non-secret `STAGING_API_URL` and `STAGING_APP_URL` repository variables. Render's `CORS_ORIGINS` is configured as `["https://powr-rho.vercel.app"]`.
+
+## 9. Release strategy
+
+Releases use Conventional Commits and release-please to prepare versioned GitHub Releases and tags. GitHub Releases and their tags are retained as the durable record of each shipped version. Each deployed tagged release should include the exact commit, staging destination, deployment date, outcome, and the verification workflow run.
+
+| Stage | Audience and environment | Promotion criteria |
+|---|---|---|
+| Stakeholder | Course stakeholders and product owner; staging | CI and staging smoke test pass; stakeholders review the demo and provide feedback. |
+| Friends and family | A small group of trusted users; staging | No known critical issues; feedback is collected and triaged. |
+| Alpha | A small, invited set of restaurant users; production only when approved | Stakeholder sign-off, operational checks and a rollback plan are ready; resolve data-loss or security issues before widening access. |
+| Beta | A wider invite-only group of restaurants; production only when approved | Alpha feedback is addressed, core workflows are stable, and no open data-loss or critical security issues remain. |
+
+Production promotion is a future step, not part of the current staging deployment. Do not use real restaurant or customer data in staging.
 
 ## Acknowlgment
 This page was drafted with assistance from Claude to summarise free-tier limits.
