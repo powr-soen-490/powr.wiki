@@ -100,4 +100,48 @@
 * Message John to ask how he wants to manage permissions
 * Add a UI task to issue #10
 
+## Meeting 5: Progress Check & Release 1 Planning
+
+* **Date:** October 27, 2026
+* **Time:** 8:00 PM – 9:00
+* **Attendance:** 9 members
+* **Note taker:** Daniel
+
+### Notes
+
+**Progress tracking**
+
+* Went around the team to check progress on current issues.
+
+**Conventional Commits**
+
+* Discussed whether the team needs to follow Conventional Commits for commit messages.
+
+**Mandatory CEAB LLL tracking**
+
+* Went over the course requirement for Lifelong Learning (LLL) tracking.
+* Each LLL item needs a dedicated issue linked to the **Release 1** milestone.
+* **Issue title format:** `[LLL] [Architecture: <Subsystem/Module Name>] Spike – <Technical Unknown>`
+* **Issue body must include:**
+  1. **Architectural Context:** the component, layer or non-functional requirement from the System Architecture Document that the spike addresses
+  2. **Knowledge Gap:** why the team's current academic background doesn't cover this task
+  3. **Targeted Learning Plan:** the professional or primary sources to study (official docs, specifications, RFCs)
+  4. **Definition of Done:** a measurable proof-of-concept success criterion (e.g. a local compiled sandbox or a benchmark threshold)
+* Open questions: whether the LLL tag applies to all issues or only current ones (to confirm with the professor).
+
+**Mockup feedback**
+
+* Reviewed the hi-fi mockups (#21) and shared feedback.
+
+### Action Items
+
+* Finish deployment and continuous delivery, and add a dependency scanner *(Sitherankan, Dylan)*, by **Release 1**
+* Set up the Release Please CHANGELOG *(Ahmad)*, by **Release 1**
+* Work on documentation *(Daniel)*, by **Release 1**
+* Update the PR and issue templates for the LLL tag *(Gabriel)*
+* Email the professor to clarify deadlines, ask whether LLL applies to all issues or only current ones, ask about the demo, and confirm the LLL spike issue requirements *(Gabriel)*, by **October 28**
+
+***
+
+
 ***
