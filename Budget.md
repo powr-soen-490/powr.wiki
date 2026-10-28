@@ -10,7 +10,7 @@ These estimates are very realistic and also with buffers with a "worst case" est
 | **POS API Access** | Toast API and dev sandbox access | $~25.00 / month | Partner sandbox / Stakeholder credentials (Mykonos Grill) | $200.00 |
 | **Custom Domain & SSL** | Web domain and SSL certificate for production deployment | ~$15.00 (annual) | Namecheap (via GitHub Student Developer Pack) / Cloudflare SSL | ~$15.00 |
 | **Contingency / Staging Buffer** | Reserve for excess bandwidth, compute spikes, or test deployment | ~$5.00 / month | Self-funded / Team reserve | ~$40.00 |
-| **Total Estimated Spend** | | | | **~$255.00 ** |
+| **Total Estimated Spend** | | | | **~$255.00** |
 
 This is subject to change, but it is a very conservative estimate and will likely be in the lower end.
 
