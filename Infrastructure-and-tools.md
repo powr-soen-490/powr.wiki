@@ -3,6 +3,7 @@
 * **Project Tracking:** GitHub Projects (Kanban board synced to milestones and user stories)
 * **Documentation & Wiki:** GitHub Wiki (Sprint reviews, architecture, ADRs)
 * **Team Communication:** Discord (Asynchronous announcements, team polling, and task coordination)
+* **UI Design & Prototyping:** Figma (design foundations, component library, and hi-fi screens for dashboard v1)
 
 ### 2. Core Application Stack (Finalized)
 Following a team-wide Discord poll, the core stack was finalized in [Issue #2 - Spike: Tech Stack Evaluation & Framework Selection](https://github.com/gabrielshufelt/powr/issues/2):
