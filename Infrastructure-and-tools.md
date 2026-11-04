@@ -19,4 +19,9 @@ Following a team-wide Discord poll, the core stack was finalized in [Issue #2 - 
 * **Forecasting Environment:** Python (scikit-learn, statsmodels, pandas) executed locally and containerized for batch runs
 
 ### 4. Quality Assurance & CI/CD
-* **Continuous Integration & Testing:** GitHub Actions automated pipelines, static analysis, and multi-tier testing strategies (unit, integration, and POS ingestion mocks) — see the full specification on the [[Testing Plan and Continuous Integration]] page.
+* **Continuous Integration:** GitHub Actions pipelines for linting, type checking, and automated tests on every pull request to `master`
+* **Frontend Unit Testing:** Vitest with React Testing Library
+* **Backend Testing:** pytest (unit tests and integration tests against PostgreSQL)
+* **End-to-End Testing:** Playwright (full user flows in a real browser, e.g. sign-up and login)
+* **Code Coverage:** Codecov, with an 80% coverage target enforced on pull requests
+* See the full specification on the [[Testing Plan and Continuous Integration]] page.
