@@ -14,6 +14,7 @@ Following a team-wide Discord poll, the core stack was finalized in [Issue #2 - 
 ### 3. Data & POS Integration Services
 * **Primary POS Ingestion:** Toast POS Developer API (Sandbox & Stakeholder Merchant Instance)
 * **Secondary POS Targets:** Square Connect API & Clover Dev Sandbox (OAuth 2.0 ingestion)
+* **API Exploration & Testing:** Postman (exploring Toast API endpoints, testing authentication, and saving example responses used as test fixtures)
 * **Database (Relational):** PostgreSQL (Hosted via Supabase or Neon Serverless free tier)
 * **Forecasting Environment:** Python (scikit-learn, statsmodels, pandas) executed locally and containerized for batch runs
 
