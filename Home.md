@@ -1,4 +1,4 @@
-# Welcome to the POWR wiki
+# Welcome to the POWR wiki!
 
 **POWR (Predictive Ordering Waste Reduction)** is a software-only platform for independent restaurants. It connects to the restaurant's existing POS (Toast first), converts menu-item sales into ingredient usage through recipes, forecasts ingredient demand, and recommends supplier orders that the kitchen manager reviews and approves before ordering. Our stakeholder is **Mykonos Grill** (Boca Raton, FL).
 
