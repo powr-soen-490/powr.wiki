@@ -1,7 +1,5 @@
 # Capstone Team: Meeting Minutes
 
-***
-
 ## Meeting 1: Initial Brainstorming & Topic Selection
 
 * **Date:** September 9, 2026
@@ -20,8 +18,6 @@
 * Submit project proposals to the shared Google Doc by **Sept 10 at 9:00 PM** *(All members)*
 * Contact Dr. Morales about the technical and regulatory viability of the city road tracking idea *(Gabriel)*
 * Set up a Google Form poll for the team to vote on the final proposal *(Gabriel)*
-
-***
 
 ## Meeting 2: First Task Assignments
 
@@ -54,7 +50,6 @@
 * Start repository scaffolding (#8) and create infrastructure issues for the app foundations *(Ahmad, Maria, Yassine)*
 * Reach out to POS providers and coordinate Toast POS access with the stakeholder *(Jeremy, Hawad)*
 
-***
 ## Meeting 3: First team-wide meeting with stakeholder
 * **Date:** October 13, 2026
 * **Time:** 10:00 AM – 11:00 AM
@@ -62,7 +57,6 @@
 * **Note taker:** Gabriel & Daniel
 * **Link to the recording**: https://drive.google.com/drive/folders/1vcQ4qMf9BbruiVLEnUsP48cDUZVStAcg
 * **Meeting minutes document**: https://docs.google.com/document/d/1jHpwd5JIylhd2wtB4_hDHoDZlwheL1p5MyAxGYkL1rA/edit?tab=t.36s4alemppm6
-
 
 ## Meeting 4: Stakeholder Debrief & Sprint Planning
 
@@ -141,7 +135,27 @@
 * Update the PR and issue templates for the LLL tag *(Gabriel)*
 * Email the professor to clarify deadlines, ask whether LLL applies to all issues or only current ones, ask about the demo, and confirm the LLL spike issue requirements *(Gabriel)*, by **October 28**
 
-***
 
+## Meeting 6: Sprint planning for iteration 4
+* **Date:** November 4, 2026
+* **Time:** 8:00 PM – 9:00 PM
+* **Attendance:** 9 members
+* **Note taker:** Gabriel
+* [Link to meeting notes](https://docs.google.com/document/d/1DCFS9qJzZACctA2eSBAi6glbTnhY8sOhcgywhBcmYNA/edit?tab=t.36s4alemppm6)
 
-***
+### Agenda
+Topic | Time
+-- | --
+Revisit last week’s action items | 5 min
+GitHub project board updates | 5 min
+Stakeholder signoffs | 5 min
+GitHub release branches & versioning | 5 min
+Pull requests | 5 min
+Sprint planning | 30 minutes
+Action items | 5 min
+
+### Notes
+* Moved unfinished tasks from iteration 3 into sprint plan for iteration 4
+* Added user stories #3 (toast sales history) and #4 (recipe mapping) to iteration 4 plan
+* Assigned tasks to team members based on sprint capacity
+* Assigned reviewers to all 6 open PRs with the goal to close all of the open ones by the end of the week
