@@ -19,6 +19,9 @@ The tech stack was finalized in [Issue #2](https://github.com/powr-soen-490/powr
 </p>
 
 ## System Sequence Diagram (Happy Path)
+<p align="center">
+  <img width="560" alt="System sequence diagram" src="https://github.com/user-attachments/assets/a3af561d-ab2f-4863-8805-56ebcf998084" />
+</p>
 
 
 ## Iteration 1 Diagrams
