@@ -1,29 +1,31 @@
 ### 1. Git Workflow & Branching
-* **Default Branch:** Protected `master` branch. Direct pushes are disabled; all changes require an approved Pull Request.
-* **Branch Naming Pattern:** `<type>/<issue-number>-<short-description>`
-  * *Features:* `feat/12-toast-webhook-listener`
-  * *Bug fixes:* `fix/24-order-rounding-error`
-  * *Spikes / Investigations:* `spike/1-pos-auth`
-  * *Documentation:* `docs/15-architecture-diagram`
-* **Commit Messages:** Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format (`<type>(<scope>): <description>`).
-
-
-***
-
-
-### 2. Standard Language & Code Conventions
-Depending on the final components selected in [Issue #2](https://github.com/gabrielshufelt/powr/issues/2), development adheres to the following standard online conventions:
-
-* **TypeScript / JavaScript (Frontend/Backend):** [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript)
-* **Python (Data Science & Forecasting):** [PEP 8 – Style Guide for Python Code](https://peps.python.org/pep-0008/)
-* **Java (Backend Candidate):** [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
-* **PHP (Backend Candidate):** [PSR-12: Extended Coding Style](https://www.php-fig.org/psr/psr-12/)
-* etc...
+* **Default branch:** Protected `master` branch. Direct pushes are disabled; all changes require an approved Pull Request that passes CI.
+* **Branch naming:** `<issue-number>-<short-description>`, created from the issue with GitHub's *Create a branch* button so every branch maps to exactly one issue.
+  * Examples: `105-toastadapter-orders-menus-stock`, `140-dependency-scanner`, `149-bug-user-state-is-not-perssisted`
+  * Some earlier branches use the `<type>/<issue-number>-<short-description>` form (e.g. `feat/21-hifi-mockups`).
+* **Pull request titles:** `[#<issue-number>] <description>`, e.g. `[#105] ToastAdapter: orders, menus and stock`. The `[LLL]` prefix marks [confirm: what LLL PRs are].
+* **Issue titles:** user-story tasks start with `[U-S #<story>]`, bugs with `[BUG]`. Templates for PRs, user stories and bugs live in `.github/` ([0f55517](https://github.com/powr-soen-490/powr/commit/0f55517)).
+* **Commit messages:** [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format, `<type>(<scope>): <description>`, enforced by commitlint ([#135](https://github.com/powr-soen-490/powr/issues/135), [PR #151](https://github.com/powr-soen-490/powr/pull/151)). Types in use: `feat`, `fix`, `docs`, `test`, `chore`, `build`, `ci`, `style`. Release Please reads these to generate the CHANGELOG and version bumps.
 
 ***
 
+### 2. Language & Code Conventions
+The stack selected in [Issue #2](https://github.com/powr-soen-490/powr/issues/2) is **React + TypeScript (Vite)** for the frontend, **Python 3.12 / FastAPI** for the backend, and **PostgreSQL**.
 
-### 3. General Formatting Rules
-* **Components / Classes:** `PascalCase` across all stacks (e.g., `ForecastService`, `InventoryTable`).
-* **Environment Variables & Secrets:** `UPPER_SNAKE_CASE` (e.g., `TOAST_API_KEY`, `DATABASE_URL`).
-* **Formatting Enforcement:** Enforced in CI via standard formatters (`Prettier` for web/JS, `Black` / `Flake8` for Python).
+* **Python (backend):** [PEP 8](https://peps.python.org/pep-0008/), enforced in CI by **Ruff** (lint and format) and type-checked with **mypy**, with complexity limits configured ([19c0468](https://github.com/powr-soen-490/powr/commit/19c0468)).
+* **TypeScript / React (frontend):** [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript) as the reference, enforced by the frontend lint step in CI [confirm: ESLint / Prettier].
+* **Source-file headers:** every source file starts with the AI declaration header defined in `AGENTS.md`. A check script runs in CI and fails the build if a header is missing ([a7426c6](https://github.com/powr-soen-490/powr/commit/a7426c6), [PR #14](https://github.com/powr-soen-490/powr/pull/14)).
+
+***
+
+### 3. Naming Rules
+
+| Element | Convention | Example |
+|---|---|---|
+| Python modules, functions, variables | `snake_case` | `fetch_stock_items` |
+| Python classes | `PascalCase` | `ToastAdapter`, `StockItem`, `MenuItem` |
+| React components | `PascalCase` | `Button`, `AlertBanner` |
+| TypeScript variables and functions | `camelCase` | `restoreSession` |
+| Constants and environment variables | `UPPER_SNAKE_CASE` | `DATABASE_URL`, `ENVIRONMENT` |
+| Database tables | `snake_case`, plural | `users`, `memberships`, `invites` |
+| Python test files | `test_<module>.py` | `test_auth.py` |
