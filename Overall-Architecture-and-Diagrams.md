@@ -9,15 +9,12 @@ The tech stack was finalized in [Issue #2](https://github.com/powr-soen-490/powr
 > Editable sources are in the wiki repo's `diagrams/` folder: the domain model and architecture are draw.io files, and the sequence diagram is PlantUML.
 
 ## Domain Model
-
-
+<img width="1521" height="1097" alt="r2-domainmodel" src="https://github.com/user-attachments/assets/30e74ef5-64ea-4b6b-96b8-7fc4b5ea2c8f" />
 
 ## System Architecture
-
-
+<img width="1128" height="986" alt="r2-systemarchitecture" src="https://github.com/user-attachments/assets/b5a71ee1-a89a-4543-b8ca-959ca255b9e6" />
 
 ## System Sequence Diagram (Happy Path)
-
 
 
 ## Iteration 1 Diagrams
