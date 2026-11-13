@@ -5,9 +5,6 @@ The tech stack was finalized in [Issue #2](https://github.com/powr-soen-490/powr
 2. **System Architecture**: the major components (frontend, backend, database, external services) and how they communicate.
 3. **System Sequence Diagram (Happy Path)**: the main success scenario from the user's perspective.
 
-> Green elements are built in Release 1; grey elements are planned for Release 2 (see each diagram's legend).
-> Editable sources are in the wiki repo's `diagrams/` folder: the domain model and architecture are draw.io files, and the sequence diagram is PlantUML.
-
 ## Domain Model
 <p align="center">
   <img width="820" alt="Domain model" src="https://github.com/user-attachments/assets/30e74ef5-64ea-4b6b-96b8-7fc4b5ea2c8f" />
