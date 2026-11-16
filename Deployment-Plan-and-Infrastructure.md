@@ -1,13 +1,14 @@
-### Status: Hosting selected; staging rollout in progress
-Hosting targets are selected under [Issue #5](https://github.com/powr-soen-490/powr/issues/5). Staging setup and automated release documentation are tracked in [Issue #100](https://github.com/powr-soen-490/powr/issues/100).
+### Status: Staging deployed (Release 1)
+Hosting targets were selected under [Issue #5](https://github.com/powr-soen-490/powr/issues/5). Staging deployment and continuous delivery were completed in [Issue #100](https://github.com/powr-soen-490/powr/issues/100) ([PR #141](https://github.com/powr-soen-490/powr/pull/141), merged October 28, 2026).
 
-### Baseline Requirements (TBD)
+### Baseline Requirements
 * **Zero-Cost Operation:** Leverage reliable free-tier cloud platforms (e.g., Vercel/Netlify for web client, Render/Railway for backend, Supabase/Neon for PostgreSQL) matching the project budget.
 * **Containerized Workflows:** Standardized Docker configurations for uniform local development and staging environments.
 * **Automated CI/CD:** Automated builds and pull request preview deployments managed via GitHub Actions.
 
-### Active Tracking
-* Hosting selection and pipeline configuration are tracked under **Issue #5: Spike: Cloud Hosting Evaluation & CI/CD Deployment Pipeline**.
+### Tracking
+* Hosting selection: **Issue #5: Spike: Cloud Hosting Evaluation & CI/CD Deployment Pipeline** (closed).
+* Staging deployment and continuous delivery: **Issue #100** (closed).
 
 ## 1. Context
 
@@ -16,7 +17,7 @@ Hosting targets are selected under [Issue #5](https://github.com/powr-soen-490/p
 | Frontend | React (TypeScript) |
 | Backend | Python, FastAPI |
 | Database | PostgreSQL (POS orders, recipes/BOM, inventory mappings) |
-| Budget |  |
+| Budget | $0 for hosting (free tiers); see [[Budget]] |
 | Team size | 11 contributors |
 | Special needs | POS OAuth callbacks (Square, Toast, Clover, Cluster), scheduled forecasting jobs |
 
@@ -121,7 +122,7 @@ Render's free service may sleep when idle, so the first request can take about a
 4. The staging verification workflow waits for `/health` to report the deployed commit, checks that the API and database are healthy, and checks that the frontend responds.
 5. The GitHub `staging` environment records the workflow deployment. For a tagged release, the workflow adds the deployment version, commit, environment, UTC date, outcome, and run link to the corresponding GitHub Release.
 
-**Current rollout note (26 October 2026):** The Render service and Vercel frontend are live and the Render `/health` endpoint reports a healthy Neon connection. Render is currently deployed from the feature branch; the automated `master` deployment and verification flow takes effect after its pull request is merged and the Render branch/auto-deploy settings are updated.
+**Rollout note (updated November 2026):** The automated `master` deployment and verification flow has been active since [PR #141](https://github.com/powr-soen-490/powr/pull/141) was merged on October 28, 2026. The `deploy-staging` workflow passed on `master` up to November 11 ([run 8](https://github.com/powr-soen-490/powr/actions/runs/42936655137)). The two runs after that, including the commit tagged `Release1` ([run 10](https://github.com/powr-soen-490/powr/actions/runs/42951875542)), failed at the "Wait for the backend to serve this commit" step: Render did not serve the new commit within 10 minutes.
 
 ### Secrets and deployment configuration
 
@@ -140,5 +141,5 @@ Releases use Conventional Commits and release-please to prepare versioned GitHub
 
 Production promotion is a future step, not part of the current staging deployment. Do not use real restaurant or customer data in staging.
 
-## Acknowlgment
+## Acknowledgment
 This page was drafted with assistance from Claude to summarise free-tier limits.
