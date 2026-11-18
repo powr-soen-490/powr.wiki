@@ -204,4 +204,4 @@ Action items | 5 min
 
 * Add the `stakeholder sign-off` label and a sign-off comment to issues #38, #114, #10, #52 and #60 *(Daniel)*, by **November 17**
 * Close the review and sign-off issue ([#22](https://github.com/powr-soen-490/powr/issues/22)) *(Daniel)*, by **November 17**
-* Release 1 notes: *(Maria)*
+* Release 1 notes: *(Maria)* by **November 17**
