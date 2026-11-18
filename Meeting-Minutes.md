@@ -165,7 +165,6 @@ Action items | 5 min
 * **Time:** 6:00 – 7:00
 * **Attendance:** 10 members + John (stakeholder)
 * **Note taker:** Daniel
-* **Link to the recording**: <link>
 
 ### Notes
 
