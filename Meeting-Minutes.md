@@ -158,4 +158,50 @@ Action items | 5 min
 * Moved unfinished tasks from iteration 3 into sprint plan for iteration 4
 * Added user stories #3 (toast sales history) and #4 (recipe mapping) to iteration 4 plan
 * Assigned tasks to team members based on sprint capacity
-* Assigned reviewers to all 6 open PRs with the goal to close all of the open ones by the end of the week
+* Assigned reviewers to all 6 open PRs of closing all of the open ones by the end of the week
+
+## Meeting 7: Release 1 Stakeholder Sign-off
+* **Date:** November 17, 2026
+* **Time:** 6:00 – 7:00
+* **Attendance:** 10 members + John (stakeholder)
+* **Note taker:** Daniel
+* **Link to the recording**: <link>
+
+### Notes
+
+**Sign-off process**
+
+* Demoed the first 5 user stories to John and asked for his approval on each one.
+* John confirmed his approval by email using our sign-off form (CC'd to the professor).
+
+**U-S #1: Sign up and log in ([#38](https://github.com/powr-soen-490/powr/issues/38))**
+
+* **Approved**, no comments.
+
+**U-S #2: Invite a kitchen manager with limited permissions ([#114](https://github.com/powr-soen-490/powr/issues/114))**
+
+* **Approved.** We also walked him through each page of the dashboard:
+  * **Dashboard:** All good. He liked the week/month/year filter on cost avoided. **Approved**
+  * **Recommended orders:** He'd like to see previous weeks' orders to compare price changes, for example, the line total showing +/- a percentage from the previous order, or a new column for it. He'd also like a notification when an ingredient goes down in price. **Approved**
+  * **Forecast:** Likes our idea. **Approved**
+  * **Menu mapping:** The same ingredients are used across different plates, so he'd like to create sub-recipes or sides that act as ingredients (homemade foods like feta and tzatziki). Items like soda don't need to be mapped. **Approved**
+  * **Inventory & vendors:** Nice, clean layout. **Approved**
+  * **Settings:** **Approved**
+
+**U-S #3: Connect the restaurant's Toast POS ([#10](https://github.com/powr-soen-490/powr/issues/10))**
+
+* **Approved**
+
+**U-S #4: Import Toast menu and sales history ([#52](https://github.com/powr-soen-490/powr/issues/52))**
+
+* **Approved**
+
+**U-S #5: Recipe builder ([#60](https://github.com/powr-soen-490/powr/issues/60))**
+
+* **Approved**
+
+### Action Items
+
+* Add the `stakeholder sign-off` label and a sign-off comment to issues #38, #114, #10, #52 and #60 *(Daniel)*, by **November 17**
+* Close the review and sign-off issue ([#22](https://github.com/powr-soen-490/powr/issues/22)) *(Daniel)*, by **November 17**
+* Release 1 notes: *(Maria)*
