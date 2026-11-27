@@ -31,3 +31,11 @@
 * [[User consent and end‐user license agreement]]
 * [[Diversity statement]]
 
+
+***
+
+## Grades
+
+[Grades](https://liveconcordia.sharepoint.com/:f:/t/SOEN490CapstoneF26-W27/IgCoJkpby6PlQKzqBw0osQdzASXASHfWLqMa4WyjrbS0dPg?e=ztJ5P7)
+
+You must log in using your Concordia credentials.
