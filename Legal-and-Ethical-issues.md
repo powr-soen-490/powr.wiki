@@ -1,5 +1,3 @@
-### Status: MIT licence and signed stakeholder agreement in place (IP opt-out not required with MIT)
-
 ## Legal Documentation & Agreements
 * **Software License:** [MIT License (Root Repo)](https://github.com/powr-soen-490/powr/blob/master/LICENSE) — Selected to assign IP/copyright to the POWR Contributors while waiving all developer liability for software defects or ordering miscalculations.
 * **Concordia IP Opt-Out:** Not required. The course structure document states that the IP opt-out does not need to be included when the project uses the MIT License, which POWR does (see above). Our stakeholder is external to Concordia, so the MIT License alone lets the team and the stakeholder use the software freely.
