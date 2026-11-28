@@ -40,3 +40,28 @@
   * Algorithmic tools that act as "black boxes" without allowing kitchen staff to override or adjust values.
 * **POWR Value Proposition:** Generates near-term recommended purchase quantities respecting vendor minimums, offers a streamlined recipe-mapping interface, and ensures the kitchen manager retains final manual override control over every order.
 <img width=100% alt="UX Persona(1)" src="https://github.com/user-attachments/assets/8c2c9c47-c4c6-4fb9-b965-5af34d9de581" />
+
+---
+
+### Persona 3: The Café Owner on Square (not based on our stakeholder)
+
+*Built from the target market in [[Economic]] and the Square pilot story ([U-S #31](https://github.com/powr-soen-490/powr/issues/45)), not from Mykonos Grill. We plan to validate it with at least one Square-based restaurant in Release 2.*
+
+* **Name:** Amira
+* **Archetype:** Owner of a small independent café-bistro (one location, about 12 seats, breakfast and lunch only)
+* **Environment & Tech Literacy:** Uses Square POS on an iPad. No kitchen manager: she does the ordering herself after closing. Comfortable with apps, not with spreadsheets or reports.
+* **Behaviors & Daily Habits:**
+  * Orders from 2–3 local suppliers by text message, usually from memory.
+  * Throws out unsold baked goods and dairy at the end of the day.
+  * Has a small menu (about 25 items) that changes with the season.
+* **Core Goals:**
+  * Spend less than 10 minutes a day on ordering.
+  * Cut daily waste of perishables (milk, pastries, fresh produce).
+  * Know before the weekend how much to order for the Saturday rush.
+* **Pain Points & Frustrations:**
+  * No time for a long setup: mapping every recipe up front would stop her from using the tool.
+  * Most inventory tools are built for Toast or for chains.
+  * A forecast she can't understand ("why 14 litres of milk?") won't be trusted.
+* **POWR Value Proposition:** Connects to Square in a few clicks, lets her map only her top-selling items first, and gives a short order list per supplier with the reason behind each quantity.
+* **What this persona changes:** it supports the Square adapter (U-S #31), mapping the highest-revenue items first (the coverage endpoint in U-S #5), and explaining each recommendation (epic #13, Trust & explainability).
+
