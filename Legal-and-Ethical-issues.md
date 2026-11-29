@@ -1,7 +1,7 @@
 ## Legal Documentation & Agreements
 * **Software License:** [MIT License (Root Repo)](https://github.com/powr-soen-490/powr/blob/master/LICENSE) — Selected to assign IP/copyright to the POWR Contributors while waiving all developer liability for software defects or ordering miscalculations.
 * **Concordia IP Opt-Out:** Not required. The course structure document states that the IP opt-out does not need to be included when the project uses the MIT License, which POWR does (see above). Our stakeholder is external to Concordia, so the MIT License alone lets the team and the stakeholder use the software freely.
-* **Stakeholder Agreement:** [Signed Stakeholder Responsibilities and Liability Limitation agreement - Mr. John Kavadas, Mykonos Grill LLC](https://github.com/powr-soen-490/powr/blob/master/Stakeholder%20Responsibilities%20and%20Liability%20Limitation%20SIGNED.pdf) — Contains the required liability limitation clause protecting the student development team.
+* **Stakeholder Agreement:** [Signed Stakeholder Responsibilities and Liability Limitation agreement - Mr. John Kavadas, Mykonos Grill LLC](https://github.com/powr-soen-490/powr/blob/master/docs/legal/stakeholder-agreement-signed.pdf) — Contains the required liability limitation clause protecting the student development team.
 * **Non-Disclosure Agreement (NDA):** N/A — No proprietary NDA was required beyond standard stakeholder developer credential access.
 
 ---
