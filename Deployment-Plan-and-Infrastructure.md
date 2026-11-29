@@ -122,7 +122,21 @@ Render's free service may sleep when idle, so the first request can take about a
 4. The staging verification workflow waits for `/health` to report the deployed commit, checks that the API and database are healthy, and checks that the frontend responds.
 5. The GitHub `staging` environment records the workflow deployment. For a tagged release, the workflow adds the deployment version, commit, environment, UTC date, outcome, and run link to the corresponding GitHub Release.
 
-**Rollout note (updated November 2026):** The automated `master` deployment and verification flow has been active since [PR #141](https://github.com/powr-soen-490/powr/pull/141) was merged on October 28, 2026. The `deploy-staging` workflow passed on `master` up to November 11 ([run 8](https://github.com/powr-soen-490/powr/actions/runs/42936655137)). The two runs after that, including the commit tagged `Release1` ([run 10](https://github.com/powr-soen-490/powr/actions/runs/42951875542)), failed at the "Wait for the backend to serve this commit" step: Render did not serve the new commit within 10 minutes.
+**Rollout note (updated November 27, 2026):** The automated `master` deployment and verification flow has been active since [PR #141](https://github.com/powr-soen-490/powr/pull/141) was merged on October 28, 2026. Of the 21 `deploy-staging` runs so far, 16 passed, including the final Release 1 commit. The 5 failures ([run 9](https://github.com/powr-soen-490/powr/actions/runs/42938005699), [10](https://github.com/powr-soen-490/powr/actions/runs/42951875542), [11](https://github.com/powr-soen-490/powr/actions/runs/43802083934), [18](https://github.com/powr-soen-490/powr/actions/runs/44124265632), [21](https://github.com/powr-soen-490/powr/actions/runs/44446013783)) all ran about 10 minutes, the length of the "Wait for the backend to serve this commit" step: Render did not serve the new commit in time. None of the 5 changed backend code, and the next merge deployed normally each time. Cause still to investigate: Render may skip or delay a rebuild when the backend didn't change.
+
+### Release 1 deployment record
+
+| Field | Value |
+|---|---|
+| Version | Release 1 (final commit of Iteration 4) |
+| Commit | [`1cd5806`](https://github.com/powr-soen-490/powr/commit/1cd5806ece76cad0ed5e467deb2b34bf1999fb91): "[#173] Save and reuse the Toast token, and show Needs reconnect when Toast rejects the login (#179)" |
+| Environment | Staging: frontend on Vercel (https://powr-rho.vercel.app), backend on Render (https://powr-backend-staging.onrender.com), database on Neon |
+| Date (UTC) | 2026-11-17 21:38 |
+| Outcome | Success: `/health` reported this commit with a healthy database, and the frontend responded |
+| Verification run | [deploy-staging #20](https://github.com/powr-soen-490/powr/actions/runs/44181955114) |
+| Stakeholder demo and sign-off | Nov 17, 2026 (Meeting 7 in [[Meeting Minutes]]) |
+
+The `Release1` tag points to an earlier commit (Nov 13); the record above is the version that was demoed and signed off. From Release 2 on, tag each release `v*` on its final commit so the workflow writes this record into the GitHub Release automatically.
 
 ### Secrets and deployment configuration
 
