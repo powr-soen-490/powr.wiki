@@ -10,11 +10,11 @@ POWR (Predictive Ordering Waste Reduction) is licensed under the MIT License (re
 By authenticating a Point of Sale (POS) account (e.g., Toast, Square, Clover) and using POWR, the user consents to the following data practices:
 
 ### Data Ingestion & Usage
-* **Historical & Real-Time Sales Data:** Retrieval of itemized sales history, dish quantities sold, order timestamps, and check data via POS OAuth integration.
+* **Historical & Real-Time Sales Data:** Retrieval of itemized sales history, dish quantities sold, order timestamps, and check data through the POS API connection the owner sets up.
 * **Menu & Recipe Mappings:** Ingestion and storage of menu items, custom ingredient lists, and unit conversion ratios configured by the kitchen staff.
 * **Vendor & Inventory Parameters:** User-entered pack sizes, vendor minimum thresholds, and on-hand stock records.
 
 ### Data Privacy & Storage
 * **Operational Scope:** Data ingested from the restaurant is utilized solely to train and run the demand-forecasting and order-generation models for that establishment.
-* **Credentials Security:** POS API tokens and OAuth access tokens are securely managed using industry-standard environment secret practices and are never committed to public repositories.
+* **Credentials Security:** the POS client secret and access token are encrypted at rest (AES-256-GCM), never returned to the browser, never logged, and never committed to the repository.
 * **No Consumer PII:** POWR ingests dish itemization and aggregate check sales metrics. POWR does not ingest, store, or process consumer credit card details, customer names, or personal patron identification.
