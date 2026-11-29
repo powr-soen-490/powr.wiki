@@ -5,12 +5,12 @@ This page summarizes every release and iteration: what we planned, what we deliv
 | | Dates | Status | Official notes | Tag |
 |---|---|---|---|---|
 | **Release 1** | Sep 9 – Nov 17, 2026 | Delivered, signed off by the stakeholder on Nov 17 | [Release 1](https://github.com/powr-soen-490/powr/releases/tag/Release1) | `Release1` (see note below) |
-| Iteration 1 | Sep 9 – Oct 6 | Done | [below](#iteration-1-sep-9--oct-6) | [`Iteration1`](https://github.com/powr-soen-490/powr/tree/Iteration1) |
-| Iteration 2 | Oct 7 – Oct 20 | Done | [below](#iteration-2-oct-7--oct-20) | [`Iteration2`](https://github.com/powr-soen-490/powr/tree/Iteration2) |
-| Iteration 3 | Oct 21 – Nov 3 | Done | [below](#iteration-3-oct-21--nov-3) | [`Iteration3`](https://github.com/powr-soen-490/powr/tree/Iteration3) |
-| Iteration 4 | Nov 4 – Nov 17 | Done | [below](#iteration-4-nov-4--nov-17) | [`Iteration4`](https://github.com/powr-soen-490/powr/tree/Iteration4) (see note below) |
+| Iteration 1 | Sep 9 – Oct 6 | Done | [Iteration 1 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration1) · [summary below](#iteration-1-sep-9--oct-6) | [`Iteration1`](https://github.com/powr-soen-490/powr/tree/Iteration1) |
+| Iteration 2 | Oct 7 – Oct 20 | Done | [Iteration 2 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration2) · [summary below](#iteration-2-oct-7--oct-20) | [`Iteration2`](https://github.com/powr-soen-490/powr/tree/Iteration2) |
+| Iteration 3 | Oct 21 – Nov 3 | Done | [Iteration 3 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration3) · [summary below](#iteration-3-oct-21--nov-3) | [`Iteration3`](https://github.com/powr-soen-490/powr/tree/Iteration3) |
+| Iteration 4 | Nov 4 – Nov 17 | Done | [Iteration 4 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration4) · [summary below](#iteration-4-nov-4--nov-17) | [`Iteration4`](https://github.com/powr-soen-490/powr/tree/Iteration4) (see note below) |
 | **Release 2** | Nov 18, 2026 – | In progress | — | — |
-| Iteration 5 | Nov 18 – Dec 1 | In progress | [below](#iteration-5-nov-18--dec-1) | `Iteration5` (on Dec 1) |
+| Iteration 5 | Nov 18 – Dec 1 | In progress | [summary below](#iteration-5-nov-18--dec-1); release published on Dec 1 | `Iteration5` (on the last commit of Dec 1) |
 
 **Note on the Release 1 tags:** `Release1` and `Iteration4` point to a Nov 10 commit; the version demoed and signed off on Nov 17 is commit [`1cd5806`](https://github.com/powr-soen-490/powr/commit/1cd5806ece76cad0ed5e467deb2b34bf1999fb91) (see the deployment record on [[Deployment Plan and Infrastructure]]).
 
@@ -117,13 +117,13 @@ Opened at the start of the iteration (Nov 18), following the Release 1 retrospec
 | [#195](https://github.com/powr-soen-490/powr/pull/195) | Hi-fi mockups of every screen (Canva) and the brand identity / Dashboard v2 UI proposal, in `docs/design/` (input for [#190](https://github.com/powr-soen-490/powr/issues/190)) | katzmaria |
 | [#196](https://github.com/powr-soen-490/powr/pull/196) | `AI_USAGE.md`: AI tools, AI-assisted features, how AI code was checked, problems found (Release 1 feedback, category 8) | katzmaria |
 | [#197](https://github.com/powr-soen-490/powr/pull/197) | Code-quality refactor: dead code removed, one shared Toast adapter lookup, credential save/update merged (Release 1 feedback, category 3) | katzmaria |
+| [#198](https://github.com/powr-soen-490/powr/pull/198) | Repository layout (part 1 of [#194](https://github.com/powr-soen-490/powr/issues/194)): root 18 → 10 files, configs into `.github/`, `e2e/` and `infra/`, docs by topic, tests next to their code, new Forecast and Settings tests, `docs/retrospectives/` for the Release 3 LLL | katzmaria |
 
 ### In review / in progress
 | PR | What | Author | Status |
 |---|---|---|---|
-| [#198](https://github.com/powr-soen-490/powr/pull/198) | Repository layout (part 1 of [#194](https://github.com/powr-soen-490/powr/issues/194)): root 18 → 9 files, configs into `.github/`, `e2e/` and `infra/`, docs by topic, tests next to their code, new Forecast and Settings tests | katzmaria | Changes requested, fixed, waiting for re-review |
 | [#181](https://github.com/powr-soen-490/powr/pull/181) | Recipe builder backend (U-S #5) | gabrielshufelt | Draft |
-| [#166](https://github.com/powr-soen-490/powr/pull/166) | Invite flow for kitchen managers (U-S #2) | katzmaria | Draft |
+| [#166](https://github.com/powr-soen-490/powr/pull/166) | Invite flow for kitchen managers (U-S #2): merge conflicts fixed, 511 tests pass | katzmaria | Ready to mark for review |
 
 ### Meetings
 See [[Meeting Minutes]]: frontend design meeting on the Dashboard v2 designs ([#190](https://github.com/powr-soen-490/powr/issues/190)).
