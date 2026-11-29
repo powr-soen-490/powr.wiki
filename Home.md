@@ -4,17 +4,25 @@
 
 * **Repository:** [powr-soen-490/powr](https://github.com/powr-soen-490/powr)
 * **Tech stack:** React (TypeScript), Python (FastAPI), PostgreSQL
+* **Staging:** https://powr-rho.vercel.app
+* **Current status:** Release 1 delivered and signed off by the stakeholder on Nov 17, 2026 (U-S #1, #3, #4). Release 2 in planning.
 
 ***
 
 ### 1. Project & Planning
+* [[Iterations and Releases]] (velocity, retrospectives, next iteration plan)
+* [[Engineering Notebook]] (dated log of decisions and experiments)
 * [[Personas]]
 * [[Risks]]
 * [[Meeting Minutes]]
 * [[Missing knowledge and Independent Learning]]
+* [Release 1 notes (GitHub Release)](https://github.com/powr-soen-490/powr/releases/tag/Release1)
+* [Project board](https://github.com/orgs/powr-soen-490/projects/2)
 
 ### 2. Architecture & Design
 * [[Overall Architecture and Diagrams]]
+* [[UX and Mockups]]
+* [[Brand Identity]]
 * [[Name Conventions]]
 * [[Performance]]
 * [[Security]]
