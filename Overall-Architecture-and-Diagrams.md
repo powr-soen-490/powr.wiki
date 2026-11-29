@@ -82,7 +82,7 @@ The happy path, step by step:
 5. *(Release 2)* POWR forecasts dish sales for the next 14 days and converts them into ingredient demand (U-S #6, U-S #7).
 6. *(Release 2)* POWR recommends an order per vendor; the kitchen manager reviews, edits and approves it (U-S #10).
 
-Steps 1–3 are built and signed off by the stakeholder; steps 4–6 are the Release 2 plan ([[Iteration and Release Notes]]).
+Steps 1–3 are built and signed off by the stakeholder; steps 4–6 are the Release 2 plan ([[Iterations and Releases]]).
 
 ## Iteration 1 Diagrams
 The original diagrams from Iteration 1 are kept below for reference.
