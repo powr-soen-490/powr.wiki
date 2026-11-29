@@ -1,133 +1,128 @@
 # Capstone Team: Meeting Minutes
 
-## Meeting 1: Initial Brainstorming & Topic Selection
+Meetings are grouped by iteration (dates from [[Iterations and Releases]]). Each meeting lists the date, who attended, the notes and the action items.
 
-* **Date:** September 9, 2026
-* **Time:** 8:00 PM – 9:00 PM
+| Iteration | Meeting | Date | Type |
+|---|---|---|---|
+| 1 (Sep 9 – Oct 6) | 1. Initial brainstorming and topic selection | Sep 9 | Team |
+| | 2. First task assignments | Oct 4 | Team |
+| 2 (Oct 7 – Oct 20) | 3. First team-wide meeting with the stakeholder | Oct 13 | Stakeholder |
+| | 4. Stakeholder debrief and sprint planning | Oct 13 | Team |
+| 3 (Oct 21 – Nov 3) | 5. Progress check and Release 1 planning | Oct 27 | Team |
+| 4 (Nov 4 – Nov 17) | 6. Sprint planning for Iteration 4 | Nov 4 | Team |
+| | 7. Release 1 stakeholder sign-off | Nov 17 | Stakeholder |
+| 5 (Nov 18 – Dec 1) | 8. Dashboard improvements based on stakeholder feedback | Nov 19 | Frontend team |
+| | 9. First machine learning meeting | Nov 24 | ML team |
+
+***
+
+## Iteration 1 (Sep 9 – Oct 6, 2026)
+
+### Meeting 1: Initial Brainstorming & Topic Selection
+
+* **Date:** September 9, 2026, 8:00 PM – 9:00 PM
 * **Attendance:** All 11 members
 * **Note taker:** Gabriel
 
-### Notes
+**Notes**
 
 * Held the first team coordination call on Discord to brainstorm potential capstone topics.
 * Discussed early concepts, including city road maintenance/pothole tracking and B2B SaaS tooling.
 * Agreed that each member would draft at least one project idea in a shared document by the following evening.
 
-### Action Items
+**Action items**
 
 * Submit project proposals to the shared Google Doc by **Sept 10 at 9:00 PM** *(All members)*
 * Contact Dr. Morales about the technical and regulatory viability of the city road tracking idea *(Gabriel)*
 * Set up a Google Form poll for the team to vote on the final proposal *(Gabriel)*
 
-## Meeting 2: First Task Assignments
+### Meeting 2: First Task Assignments
 
-* **Date:** October 4, 2026
-* **Time:** 9:00 PM – 10:00 PM
-* **Attendance:** 8 members (Backend, POS, and Documentation teams, with Gabriel and Sitherankan)
+* **Date:** October 4, 2026, 9:00 PM – 10:00 PM
+* **Attendance:** 8 members (Backend, POS and Documentation teams, with Gabriel and Sitherankan)
 * **Note taker:** Daniel
 
-### Notes
+**Notes**
 
-**Sub-team assignments**
+* **Sub-teams:**
+  * **Backend:** app architecture and foundations
+  * **POS & Integrations:** POS provider outreach, sandbox research, Toast POS access
+  * **Documentation:** architecture diagram, system sequence diagram, domain diagram
+* **Tech stack** (finalized after a Discord poll and team consensus): React (TypeScript) for the frontend, Python (FastAPI) for the backend, PostgreSQL for the database.
+* **Repository:** discussed the project structure for the repository.
 
-* **Backend:** App architecture and foundations
-* **POS & Integrations:** POS provider outreach, sandbox research, Toast POS access
-* **Documentation:** Architecture diagram, system sequence diagram, domain diagram
+**Action items**
 
-**Tech stack** (finalized after a Discord poll and team consensus)
-
-* **Frontend:** React (TypeScript)
-* **Backend:** Python (FastAPI)
-* **Database:** PostgreSQL
-
-**Repository**
-
-* Discussed the project structure setup for the repository.
-
-### Action Items
-
-* Create a sub-issue under #4 for the domain model, system sequence, and architecture diagrams, then close #4 *(Daniel, Maria)*
+* Create a sub-issue under #4 for the domain model, system sequence and architecture diagrams, then close #4 *(Daniel, Maria)*
 * Start repository scaffolding (#8) and create infrastructure issues for the app foundations *(Ahmad, Maria, Yassine)*
 * Reach out to POS providers and coordinate Toast POS access with the stakeholder *(Jeremy, Hawad)*
 
-## Meeting 3: First team-wide meeting with stakeholder
-* **Date:** October 13, 2026
-* **Time:** 10:00 AM – 11:00 AM
-* **Attendance:** 8 members 
-* **Note taker:** Gabriel & Daniel
-* **Link to the recording**: https://drive.google.com/drive/folders/1vcQ4qMf9BbruiVLEnUsP48cDUZVStAcg
-* **Meeting minutes document**: https://docs.google.com/document/d/1jHpwd5JIylhd2wtB4_hDHoDZlwheL1p5MyAxGYkL1rA/edit?tab=t.36s4alemppm6
+***
 
-## Meeting 4: Stakeholder Debrief & Sprint Planning
+## Iteration 2 (Oct 7 – Oct 20, 2026)
 
-* **Date:** October 13, 2026
-* **Time:** 8:00 PM – 9:30 PM
-* **Attendance:** 10 members 
+### Meeting 3: First Team-wide Meeting with the Stakeholder
+
+* **Date:** October 13, 2026, 10:00 AM – 11:00 AM
+* **Attendance:** 8 members + John (stakeholder)
+* **Note takers:** Gabriel and Daniel
+* **Recording:** [Google Drive folder](https://drive.google.com/drive/folders/1vcQ4qMf9BbruiVLEnUsP48cDUZVStAcg)
+* **Minutes:** [Google Doc](https://docs.google.com/document/d/1jHpwd5JIylhd2wtB4_hDHoDZlwheL1p5MyAxGYkL1rA/edit?tab=t.36s4alemppm6) (summary in the debrief, Meeting 4)
+
+### Meeting 4: Stakeholder Debrief & Sprint Planning
+
+* **Date:** October 13, 2026, 8:00 PM – 9:30 PM
+* **Attendance:** 10 members
 * **Note taker:** Maria
-* **Meeting minutes (original document)**: https://docs.google.com/document/d/1OHRTQ9eJ7IfKHYHDL9dJOWRNFDcpmcANbR98ymmTxdk/edit?tab=t.36s4alemppm6
-### Notes
-**Debrief: morning meeting with John** *(recording uploaded for the team)*
+* **Original minutes:** [Google Doc](https://docs.google.com/document/d/1OHRTQ9eJ7IfKHYHDL9dJOWRNFDcpmcANbR98ymmTxdk/edit?tab=t.36s4alemppm6)
 
-* Introduced the team, presented our product vision, and walked him through a rough roadmap.
-* Confirmed how to reach him. He is still waiting on his Toast POS credentials.
-* He is busy this week but will be available starting Monday, October 19.
-* **Key pain point:** Ordering is driven by uncertainty (weather, trends, unexpected catering events, etc.), so he prefers to under-order rather than over-order.
-* **Feature requests:** A marketplace-style page to browse ingredients from local vendors and compare prices, plus notifications when a deal is available.
-* Agreed to biweekly stakeholder meetings on **Tuesdays at 6:00 PM** (subject to change).
+**Notes**
 
-**Code conventions & workflow**
+* **Debrief of the morning meeting with John** *(recording uploaded for the team)*
+  * Introduced the team, presented our product vision and walked him through a rough roadmap.
+  * Confirmed how to reach him. He is still waiting on his Toast POS credentials.
+  * He is busy this week but available starting Monday, October 19.
+  * **Key pain point:** ordering is driven by uncertainty (weather, trends, unexpected catering events), so he prefers to under-order rather than over-order.
+  * **Feature requests:** a marketplace-style page to browse ingredients from local vendors and compare prices, plus notifications when a deal is available.
+  * Agreed on biweekly stakeholder meetings on **Tuesdays at 6:00 PM** (subject to change).
+* **Code conventions and workflow**
+  * Open branches directly from the GitHub issue being worked on.
+  * One branch per user story, which acts as that story's development branch.
+  * Each task or sub-issue is either its own commit or its own feature branch off the user story branch.
+* **Sprint planning:** went through the GitHub project board to plan the next sprint.
+* **Rough sketches:** reviewed the rough UI sketches together and shared feedback.
 
-* Open branches directly from the GitHub issue being worked on.
-* One branch per user story, which acts as that story's development branch.
-* Each task or sub-issue is either its own commit or its own feature branch off the user story branch.
-
-**Sprint planning**
-
-* Went through the GitHub project board to plan the upcoming sprint.
-
-**Rough sketches**
-
-* Reviewed the rough UI sketches together and shared feedback.
-
-### Action Items
+**Action items**
 
 * Message John to ask how he wants to manage permissions
 * Add a UI task to issue #10
 
-## Meeting 5: Progress Check & Release 1 Planning
+***
 
-* **Date:** October 27, 2026
-* **Time:** 8:00 PM – 9:00
+## Iteration 3 (Oct 21 – Nov 3, 2026)
+
+### Meeting 5: Progress Check & Release 1 Planning
+
+* **Date:** October 27, 2026, 8:00 PM – 9:00 PM
 * **Attendance:** 9 members
 * **Note taker:** Daniel
 
-### Notes
+**Notes**
 
-**Progress tracking**
+* **Progress tracking:** went around the team to check progress on current issues.
+* **Conventional Commits:** discussed whether the team needs to follow Conventional Commits for commit messages.
+* **Mandatory CEAB LLL tracking:** went over the course requirement for Life-Long Learning (LLL) tracking.
+  * Each LLL item needs its own issue linked to the **Release 1** milestone.
+  * **Issue title format:** `[LLL] [Architecture: <Subsystem/Module Name>] Spike – <Technical Unknown>`
+  * **Issue body must include:**
+    1. **Architectural Context:** the component, layer or non-functional requirement from the System Architecture Document that the spike addresses
+    2. **Knowledge Gap:** why the team's current academic background doesn't cover this task
+    3. **Targeted Learning Plan:** the professional or primary sources to study (official docs, specifications, RFCs)
+    4. **Definition of Done:** a measurable proof-of-concept success criterion (e.g. a local compiled sandbox or a benchmark threshold)
+  * Open question: whether the LLL tag applies to all issues or only current ones (to confirm with the professor).
+* **Mockup feedback:** reviewed the hi-fi mockups (#21) and shared feedback.
 
-* Went around the team to check progress on current issues.
-
-**Conventional Commits**
-
-* Discussed whether the team needs to follow Conventional Commits for commit messages.
-
-**Mandatory CEAB LLL tracking**
-
-* Went over the course requirement for Lifelong Learning (LLL) tracking.
-* Each LLL item needs a dedicated issue linked to the **Release 1** milestone.
-* **Issue title format:** `[LLL] [Architecture: <Subsystem/Module Name>] Spike – <Technical Unknown>`
-* **Issue body must include:**
-  1. **Architectural Context:** the component, layer or non-functional requirement from the System Architecture Document that the spike addresses
-  2. **Knowledge Gap:** why the team's current academic background doesn't cover this task
-  3. **Targeted Learning Plan:** the professional or primary sources to study (official docs, specifications, RFCs)
-  4. **Definition of Done:** a measurable proof-of-concept success criterion (e.g. a local compiled sandbox or a benchmark threshold)
-* Open questions: whether the LLL tag applies to all issues or only current ones (to confirm with the professor).
-
-**Mockup feedback**
-
-* Reviewed the hi-fi mockups (#21) and shared feedback.
-
-### Action Items
+**Action items**
 
 * Finish deployment and continuous delivery, and add a dependency scanner *(Sitherankan, Dylan)*, by **Release 1**
 * Set up the Release Please CHANGELOG *(Ahmad)*, by **Release 1**
@@ -135,107 +130,104 @@
 * Update the PR and issue templates for the LLL tag *(Gabriel)*
 * Email the professor to clarify deadlines, ask whether LLL applies to all issues or only current ones, ask about the demo, and confirm the LLL spike issue requirements *(Gabriel)*, by **October 28**
 
+***
 
-## Meeting 6: Sprint planning for iteration 4
-* **Date:** November 4, 2026
-* **Time:** 8:00 PM – 9:00 PM
+## Iteration 4 (Nov 4 – Nov 17, 2026)
+
+### Meeting 6: Sprint Planning for Iteration 4
+
+* **Date:** November 4, 2026, 8:00 PM – 9:00 PM
 * **Attendance:** 9 members
 * **Note taker:** Gabriel
-* [Link to meeting notes](https://docs.google.com/document/d/1DCFS9qJzZACctA2eSBAi6glbTnhY8sOhcgywhBcmYNA/edit?tab=t.36s4alemppm6)
+* **Notes document:** [Google Doc](https://docs.google.com/document/d/1DCFS9qJzZACctA2eSBAi6glbTnhY8sOhcgywhBcmYNA/edit?tab=t.36s4alemppm6)
 
-### Agenda
-Topic | Time
--- | --
-Revisit last week’s action items | 5 min
-GitHub project board updates | 5 min
-Stakeholder signoffs | 5 min
-GitHub release branches & versioning | 5 min
-Pull requests | 5 min
-Sprint planning | 30 minutes
-Action items | 5 min
+**Agenda**
 
-### Notes
-* Moved unfinished tasks from iteration 3 into sprint plan for iteration 4
-* Added user stories #3 (toast sales history) and #4 (recipe mapping) to iteration 4 plan
-* Assigned tasks to team members based on sprint capacity
-* Assigned reviewers to all 6 open PRs of closing all of the open ones by the end of the week
+| Topic | Time |
+|---|---|
+| Revisit last week's action items | 5 min |
+| GitHub project board updates | 5 min |
+| Stakeholder sign-offs | 5 min |
+| GitHub release branches and versioning | 5 min |
+| Pull requests | 5 min |
+| Sprint planning | 30 min |
+| Action items | 5 min |
 
-## Meeting 7: Release 1 Stakeholder Sign-off
-* **Date:** November 17, 2026
-* **Time:** 6:00 – 7:00
+**Notes**
+
+* Moved unfinished tasks from Iteration 3 into the Iteration 4 plan.
+* Added user stories #3 (Toast sales history) and #4 (recipe mapping) to the Iteration 4 plan.
+* Assigned tasks to team members based on sprint capacity.
+* Assigned reviewers to all 6 open PRs, with the goal of closing all of them by the end of the week.
+
+### Meeting 7: Release 1 Stakeholder Sign-off
+
+* **Date:** November 17, 2026, 6:00 PM – 7:00 PM
 * **Attendance:** 10 members + John (stakeholder)
 * **Note taker:** Daniel
 
-### Notes
+**Notes**
 
-**Sign-off process**
+* **Sign-off process:** demoed the first 5 user stories to John and asked for his approval on each one. John confirmed his approval by email using our sign-off form (CC'd to the professor).
 
-* Demoed the first 5 user stories to John and asked for his approval on each one.
-* John confirmed his approval by email using our sign-off form (CC'd to the professor).
+| User story | Result | John's comments |
+|---|---|---|
+| U-S #1: Sign up and log in ([#38](https://github.com/powr-soen-490/powr/issues/38)) | Approved | None |
+| U-S #2: Invite a kitchen manager with limited permissions ([#114](https://github.com/powr-soen-490/powr/issues/114)) | Approved | We also walked him through each dashboard page (below) |
+| U-S #3: Connect the restaurant's Toast POS ([#10](https://github.com/powr-soen-490/powr/issues/10)) | Approved | None |
+| U-S #4: Import Toast menu and sales history ([#52](https://github.com/powr-soen-490/powr/issues/52)) | Approved | None |
+| U-S #5: Recipe builder ([#60](https://github.com/powr-soen-490/powr/issues/60)) | Approved | None |
 
-**U-S #1: Sign up and log in ([#38](https://github.com/powr-soen-490/powr/issues/38))**
+**Dashboard pages (all approved):**
 
-* **Approved**, no comments.
+* **Dashboard:** all good. He liked the week/month/year filter on cost avoided.
+* **Recommended orders:** he'd like to see previous weeks' orders to compare price changes, for example the line total showing +/- a percentage from the previous order, or a new column for it. He'd also like a notification when an ingredient goes down in price.
+* **Forecast:** likes our idea.
+* **Menu mapping:** the same ingredients are used across different plates, so he'd like to create sub-recipes or sides that act as ingredients (homemade foods like feta and tzatziki). Items like soda don't need to be mapped.
+* **Inventory & vendors:** nice, clean layout.
+* **Settings:** approved.
 
-**U-S #2: Invite a kitchen manager with limited permissions ([#114](https://github.com/powr-soen-490/powr/issues/114))**
-
-* **Approved.** We also walked him through each page of the dashboard:
-  * **Dashboard:** All good. He liked the week/month/year filter on cost avoided. **Approved**
-  * **Recommended orders:** He'd like to see previous weeks' orders to compare price changes, for example, the line total showing +/- a percentage from the previous order, or a new column for it. He'd also like a notification when an ingredient goes down in price. **Approved**
-  * **Forecast:** Likes our idea. **Approved**
-  * **Menu mapping:** The same ingredients are used across different plates, so he'd like to create sub-recipes or sides that act as ingredients (homemade foods like feta and tzatziki). Items like soda don't need to be mapped. **Approved**
-  * **Inventory & vendors:** Nice, clean layout. **Approved**
-  * **Settings:** **Approved**
-
-**U-S #3: Connect the restaurant's Toast POS ([#10](https://github.com/powr-soen-490/powr/issues/10))**
-
-* **Approved**
-
-**U-S #4: Import Toast menu and sales history ([#52](https://github.com/powr-soen-490/powr/issues/52))**
-
-* **Approved**
-
-**U-S #5: Recipe builder ([#60](https://github.com/powr-soen-490/powr/issues/60))**
-
-* **Approved**
-
-### Action Items
+**Action items**
 
 * Add the `stakeholder sign-off` label and a sign-off comment to issues #38, #114, #10, #52 and #60 *(Daniel)*, by **November 17**
 * Close the review and sign-off issue ([#22](https://github.com/powr-soen-490/powr/issues/22)) *(Daniel)*, by **November 17**
-* Release 1 notes: *(Maria)* by **November 17**
+* Write the Release 1 notes *(Maria)*, by **November 17**
 
-## Meeting 8: Dashboard improvement based on stakeholder
-* **Date:** November 19, 2026
-* **Time:** 8:00 PM – 9:00 PM
+***
+
+## Iteration 5 (Nov 18 – Dec 1, 2026)
+
+### Meeting 8: Dashboard Improvements Based on Stakeholder Feedback
+
+* **Date:** November 19, 2026, 8:00 PM – 9:00 PM
 * **Attendance:** 4 members (Frontend team)
 * **Note taker:** Daniel
 
-### Notes
+**Notes**
 
-* Talked about improvement the dashboard for the app (such as adding images and using a similar color palette as the restaurant).
+* Talked about improving the app's dashboard (for example, adding images and using a color palette similar to the restaurant's).
 * Suggested some design ideas for the logo.
 
-### Action Items
+**Action items**
 
-* Design some logo and update the dashboard.
-* Send an email to stakeholder to get feedback on improving the dashboard
-* Get some feedback/suggestions from other team members regarding the logo and dashboard.
+* Design a logo and update the dashboard
+* Email the stakeholder to get feedback on the dashboard improvements
+* Get feedback and suggestions from the other team members on the logo and dashboard
 
-## Meeting 9: Initial Machine learning talk
-* **Date:** November 24, 2026
-* **Time:** 7:45 PM – 9:00 PM
-* **Attendance:** 4 members (Machine learning team + Gab)
+### Meeting 9: First Machine Learning Meeting
+
+* **Date:** November 24, 2026, 7:45 PM – 9:00 PM
+* **Attendance:** 4 members (Machine learning team + Gabriel)
 * **Note taker:** Paul
 
-### Notes
+**Notes**
 
-* XGBoost documentation
-* Number of model to be used (decided to have 1 big model for most and fine tune some specific model for like the top 10 dish)
-* Watched a video on using XGBoost (https://www.youtube.com/watch?v=vV12dGe_Fho&t=695s)
+* Went over the XGBoost documentation.
+* Number of models: decided on one big model for most dishes, with separately fine-tuned models for specific dishes such as the top 10.
+* Watched a video on using XGBoost ([YouTube](https://www.youtube.com/watch?v=vV12dGe_Fho&t=695s)).
 
-### Action Items
+**Action items**
 
-* Do research on XGBoost
-* Collect Toast sale data (to be used to train model)
-* Try to start a model (does not have to be accurate for now, just need to see if it works properly)
+* Research XGBoost
+* Collect Toast sales data to train the model
+* Start a first model (it doesn't need to be accurate yet, just to check that it works)
