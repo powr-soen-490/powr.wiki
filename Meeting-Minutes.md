@@ -204,3 +204,20 @@ Action items | 5 min
 * Add the `stakeholder sign-off` label and a sign-off comment to issues #38, #114, #10, #52 and #60 *(Daniel)*, by **November 17**
 * Close the review and sign-off issue ([#22](https://github.com/powr-soen-490/powr/issues/22)) *(Daniel)*, by **November 17**
 * Release 1 notes: *(Maria)* by **November 17**
+
+## Meeting 8: Dashboard improvement based on stakeholder
+* **Date:** November 19, 2026
+* **Time:** 8:00 PM – 9:00
+* **Attendance:** 4 members (Frontend team)
+* **Note taker:** Daniel
+
+### Notes
+
+* Talked about improvement the dashboard for the app (such as adding images and using a similar color palette as the restaurant).
+* Suggested some design ideas for the logo.
+
+### Action Items
+
+* Design some logo and update the dashboard.
+* Send an email to stakeholder to get feedback on improving the dashboard
+* Get some feedback/suggestions from other team members regarding the logo and dashboard.
