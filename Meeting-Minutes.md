@@ -207,7 +207,7 @@ Action items | 5 min
 
 ## Meeting 8: Dashboard improvement based on stakeholder
 * **Date:** November 19, 2026
-* **Time:** 8:00 PM – 9:00
+* **Time:** 8:00 PM – 9:00 PM
 * **Attendance:** 4 members (Frontend team)
 * **Note taker:** Daniel
 
@@ -221,3 +221,21 @@ Action items | 5 min
 * Design some logo and update the dashboard.
 * Send an email to stakeholder to get feedback on improving the dashboard
 * Get some feedback/suggestions from other team members regarding the logo and dashboard.
+
+## Meeting 9: Initial Machine learning talk
+* **Date:** November 24, 2026
+* **Time:** 7:45 PM – 9:00 PM
+* **Attendance:** 4 members (Machine learning team + Gab)
+* **Note taker:** Paul
+
+### Notes
+
+* XGBoost documentation
+* Number of model to be used (decided to have 1 big model for most and fine tune some specific model for like the top 10 dish)
+* Watched a video on using XGBoost (https://www.youtube.com/watch?v=vV12dGe_Fho&t=695s)
+
+### Action Items
+
+* Do research on XGBoost
+* Collect Toast sale data (to be used to train model)
+* Try to start a model (does not have to be accurate for now, just need to see if it works properly)
