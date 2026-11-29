@@ -2,10 +2,10 @@
 Testing tooling and CI pipelines are set up and run on every pull request to `master`. They were built on the stack decided in [Issue #2](https://github.com/powr-soen-490/powr/issues/2) and the project structure from [Issue #8](https://github.com/powr-soen-490/powr/issues/8).
 
 ### 1. Testing Strategy
-* **Frontend Unit Testing (Vitest):** Component and logic tests using Vitest, React Testing Library, and jsdom. Examples include form validation for the sign-up and login pages and the logout flow. Tests live in `frontend/tests/`.
+* **Frontend Unit Testing (Vitest):** Component and logic tests using Vitest, React Testing Library, and jsdom. Examples include form validation for the sign-up and login pages, the logout flow, the Toast connection page and the sales import page. Tests live next to the code they test in `frontend/src/` (`*.test.ts`, `*.test.tsx`), so the TypeScript check covers them too ([#198](https://github.com/powr-soen-490/powr/pull/198)).
 * **Backend Unit Testing (pytest):** Fast tests with no database, covering core logic such as password hashing and policy rules, configuration, and the health endpoint. Tests live in `backend/tests/unit/`.
 * **Backend Integration Testing (pytest):** Tests that run against a real PostgreSQL database, covering the authentication flow, authorization rules, the auth tables, and tenant isolation (one restaurant can never read another restaurant's data). Tests live in `backend/tests/integration/`.
-* **End-to-End Testing (Playwright):** Full user flows in a Chromium browser, such as signing up, logging in, and being redirected from protected pages. Playwright starts the frontend and a test backend automatically. Tests live in `e2e/`.
+* **End-to-End Testing (Playwright):** Full user flows in a Chromium browser: signing up, logging out (and checking the session is gone on the server), logging back in, and being redirected from protected pages. An end-to-end test for connecting Toast and running an import with recorded Toast data is planned. Playwright starts the frontend and a test backend automatically. Tests, their configuration and their own `package.json` live in `e2e/`.
 * **POS Ingestion Testing (Mocks):** Because third-party POS APIs have rate limits and authentication restrictions, automated tests run against saved Toast responses rather than live API calls. CI never calls Toast directly.
 * **UI/Manual Verification:** Kitchen workflows (reviewing recommended orders, updating stock counts) are also verified manually on preview deployments before merging.
 
@@ -37,4 +37,4 @@ A pull request can only be merged into `master` once:
 | Backend unit tests | `backend/` | `pytest tests/unit` |
 | Backend integration tests | `backend/` (PostgreSQL running) | `pytest tests/integration` |
 | Backend lint and type check | `backend/` | `ruff check .`, `ruff format --check .`, `mypy` |
-| End-to-end tests | repository root | `npm ci`, `npx playwright install --with-deps chromium`, `npx playwright test` |
+| End-to-end tests | `e2e/` | `npm ci`, `npx playwright install --with-deps chromium`, `npm test` |
