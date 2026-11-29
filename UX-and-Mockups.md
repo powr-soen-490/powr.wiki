@@ -1,5 +1,3 @@
-### Status: Hi-fi mockups of every screen done in Canva (Nov 2026); Dashboard v1 built with mock data; Dashboard v2 in planning ([#190](https://github.com/powr-soen-490/powr/issues/190), [#191](https://github.com/powr-soen-490/powr/issues/191))
-
 This page shows how the dashboard was designed: from requirements, to rough sketches, to design foundations, to clickable hi-fi mockups, and how stakeholder feedback changed it.
 
 ## Design process
