@@ -14,7 +14,13 @@ We compared two 14-day forecasts using 12 weekly historical starting points:
 |Seasonal naive | 52.1%|
 |Moving average | 40.0%|
 
+## Knowledge:
+* WAPE measures total error relative to total actual sales. A WAPE of 40% means the total absolute error was 40% of total units sold. Lower is better.
+* Bias shows whether forecasts tend to be too high or too low. Positive means over-forecasting; negative means under-forecasting. Closer to zero is better, but high and low errors can cancel each other out.
+* MASE compares forecast error with a simple baseline. In our script, below 1 means the error is smaller than the typical seasonal-naive error in the training history.
 
 Lower WAPE is better. These are preliminary results, not an XGBoost comparison.
 
 
+## As of november 29 : 
+<img width="559" height="379" alt="image" src="https://github.com/user-attachments/assets/558d248b-9443-44b4-b2d5-bbeed01bbadb" />
