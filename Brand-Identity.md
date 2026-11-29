@@ -1,4 +1,4 @@
-The full proposal, with the problem analysis, before/after pictures, icon comparison and mood board, is in the repository: [`docs/design/brand/POWR-UI-improvements-and-brand-identity.pdf`](https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/brand/POWR-UI-improvements-and-brand-identity.pdf). The screens that apply it are on [[UX and Mockups]].
+This is the team's brand and UI proposal for the Dashboard v2 design meeting ([#190](https://github.com/powr-soen-490/powr/issues/190)). The hi-fi mockups apply it; the app doesn't use it yet. The full proposal, with the problem analysis, before/after pictures, icon comparison and mood board, is in the repository: [`docs/design/brand/POWR-UI-improvements-and-brand-identity.pdf`](https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/brand/POWR-UI-improvements-and-brand-identity.pdf). The screens that apply it are on [[UX and Mockups]].
 
 ## Why we are changing the look
 
