@@ -1,6 +1,4 @@
-### Status: Active (add an entry for every decision, experiment or surprise)
-
-A dated log of the engineering decisions we made, the experiments we ran, and what we learned. Each entry links to the issue, PR or commit where the work happened. Newest entries go at the bottom of each month.
+A dated log of the engineering decisions we made, the experiments we ran, and what we learned. Each entry links to the issue, PR or commit where the work happened. Newest entries go at the bottom of each month. Add an entry whenever you make a decision, run an experiment, or something fails.
 
 **Entry format:** date · what we were trying to find out or decide · what we did · result · link.
 
@@ -40,7 +38,7 @@ A dated log of the engineering decisions we made, the experiments we ran, and wh
 
 **Nov 16 · Business days, not calendar days.** A 1 a.m. sale belongs to the previous night's service. Changed the import to fetch one business day at a time and store `business_date`, and saved a bookmark after each day so a failed import resumes where it stopped. A unique key on (restaurant, provider, order ID) prevents duplicates on a re-run. *([046225c](https://github.com/powr-soen-490/powr/commit/046225c), [PR #171](https://github.com/powr-soen-490/powr/pull/171))*
 
-**Nov 17 · Toast login limits.** Toast recommends at most 2 logins per hour. Logging in on every request would break that. Result: powr saves the access token and only logs in again when it expires; when Toast rejects the login, the connection is flagged "Needs reconnect". *([PR #179](https://github.com/powr-soen-490/powr/pull/179), `docs/toast-integration.md`)*
+**Nov 17 · Toast login limits.** Toast recommends at most 2 logins per hour. Logging in on every request would break that. Result: powr saves the access token and only logs in again when it expires; when Toast rejects the login, the connection is flagged "Needs reconnect". *([PR #179](https://github.com/powr-soen-490/powr/pull/179), `docs/integrations/toast.md`)*
 
 **Nov 17 · PII in imported data.** A test claimed to check that no customer data is stored, but it skipped the mapper it was meant to test. Caught in review and fixed, so the test now goes through the real allow-list mapper. *([PR #177](https://github.com/powr-soen-490/powr/pull/177))*
 
