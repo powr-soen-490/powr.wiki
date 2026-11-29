@@ -15,3 +15,27 @@ These estimates are very realistic and also with buffers with a "worst case" est
 This is subject to change, but it is a very conservative estimate and will likely be in the lower end.
 
 *(Note: In accordance with course guidelines, original itemized receipts and corresponding credit card statements will be preserved for all project purchases to ensure eligibility for course reimbursement.)*
+
+---
+
+### Actual infrastructure spend (Release 1)
+* **Hosting, database, CI:** $0. Vercel, Render and Neon are on free tiers, and GitHub Actions is free for this repository.
+* **Toast API access:** paid by the stakeholder (Mykonos Grill upgraded their Toast subscription to enable API access), so $0 to the team.
+* **Domain:** not purchased yet; staging uses the free `vercel.app` and `onrender.com` domains.
+
+### Labour estimate
+Student time is unpaid, but we estimate what the same work would cost if a contractor did it, using the ideal hours written in our issues.
+
+**Formula:** ideal hours × $50/h (junior contractor rate, our assumption) + 15% overhead for meetings, stakeholder communication, code review and project management + infrastructure ($0).
+
+| Period | Ideal hours | Labour | Overhead (15%) | Total |
+|---|---|---|---|---|
+| Iteration 1 | 19 | $950 | $142.50 | $1,092.50 |
+| Iteration 2 | 48 | $2,400 | $360.00 | $2,760.00 |
+| Iteration 3 | 36 | $1,800 | $270.00 | $2,070.00 |
+| Iteration 4 | 57 | $2,850 | $427.50 | $3,277.50 |
+| **Release 1** | **160** | **$8,000** | **$1,200.00** | **$9,200.00** |
+
+Ideal hours are estimates, not hours actually worked, so this is a lower bound. Source: [Release 1 notes](https://github.com/powr-soen-490/powr/releases/tag/Release1).
+
+**Release 2 projection:** at our Release 1 average of about 40 ideal hours per iteration, each Release 2 iteration costs about **$2,300** (40 h × $50 + 15%); four iterations would come to about **160 ideal hours, or $9,200**. The stories planned for Release 2 are in [[Iterations and Releases]].
