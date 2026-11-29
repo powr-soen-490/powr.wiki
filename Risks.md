@@ -3,7 +3,7 @@
 | # | Risk | Severity | Status | Code that attacks it |
 |---|---|---|---|---|
 | 1 | **Restricted POS API access:** no itemized sales data means no forecasts | Critical | Attacked | [#46 POSAdapter](https://github.com/powr-soen-490/powr/pull/139), [#48 credential vault](https://github.com/powr-soen-490/powr/issues/48), [#49 integrations page](https://github.com/powr-soen-490/powr/issues/49), [#105 ToastAdapter](https://github.com/powr-soen-490/powr/pull/147), [#106 recorded-response tests](https://github.com/powr-soen-490/powr/pull/153), [#117 Toast data audit](https://github.com/powr-soen-490/powr/issues/117) |
-| 2 | **Cross-restaurant data leak** | High | Attacked | [#41 restaurant scoping](https://github.com/powr-soen-490/powr/pull/131), [#44 cross-restaurant integration tests](https://github.com/powr-soen-490/powr/pull/134) |
+| 2 | **Cross-restaurant data leak** | High | Partly (POS credentials not yet scoped, see [[Security]]) | [#41 restaurant scoping](https://github.com/powr-soen-490/powr/pull/131), [#44 cross-restaurant integration tests](https://github.com/powr-soen-490/powr/pull/134) |
 | 3 | **Leaked POS credentials** | High | Attacked | [#48 AES-256-GCM vault](https://github.com/powr-soen-490/powr/issues/48) |
 | 4 | **Toast rate limits break the sync** | Medium | Attacked | [#106 backoff](https://github.com/powr-soen-490/powr/pull/153), [weekly windows with paging](https://github.com/powr-soen-490/powr/commit/6a50165) |
 | 5 | **A bad deploy breaks the app for the stakeholder** | Medium | Attacked | [#100 staging CD](https://github.com/powr-soen-490/powr/pull/141), [#101 feature toggles](https://github.com/powr-soen-490/powr/pull/145) |
