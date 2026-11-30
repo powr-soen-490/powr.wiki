@@ -22,13 +22,10 @@ From the Release 1 walkthrough with John (Mykonos Grill, Nov 17, 2026). Full not
 
 | Page | Feedback |
 |---|---|
-| Dashboard | Liked the week / month / year filter on cost avoided |
 | Recommended orders | Show previous weeks' orders to compare price changes (e.g. line total +/- % from the previous order, or a new column) |
 | Recommended orders | Notification when an ingredient goes down in price |
-| Forecast | Likes the idea |
 | Menu mapping | Create sub-recipes or sides as ingredients for homemade foods (e.g. feta, tzatziki), since the same ingredients are used in different plates |
 | Menu mapping | Items like soda don't need to be mapped |
-| Inventory & vendors | Nice, clean layout |
 
 ## Colours
 
