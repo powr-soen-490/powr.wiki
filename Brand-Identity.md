@@ -33,9 +33,15 @@ From the team's mood board (Greek blue and cream with a touch of gold), plus a g
 **Readability check:** every text colour was checked against its background for contrast. All pairs pass except gold text, which is why gold is never used for text. Light and dark mode use the same colour tokens, so dark mode comes almost for free.
 
 ## Fonts
-* **Playfair Display** (serif): big page titles only, e.g. "Hello, John".
-* **Montserrat**: everything else (menus, numbers, tables, buttons).
-* Numbers use **tabular digits** so they line up in columns.
+| Style | Font | Size / line height | Weight |
+|---|---|---|---|
+| Page title | Playfair Display | 28 px | 600 |
+| Section title | Montserrat | 22 / 28 px | 600 |
+| Card title | Montserrat | 18 / 24 px | 600 |
+| KPI number | Montserrat | 34 / 40 px | 600 |
+| Body | Montserrat | 15 / 22 px | 400 |
+| Label | Montserrat | 14 px | 400 |
+| Caption | Montserrat | 13 / 18 px | 400 |
 
 ## Logo
 * The proposal kept the mood board's logo (the leaf inside the O) and dropped the wheat icon from the first AI mockup.
