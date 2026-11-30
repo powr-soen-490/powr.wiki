@@ -17,7 +17,7 @@
   * Software tools that require manual duplicate data entry across multiple disconnected platforms.
 * **POWR Value Proposition:** Delivers an executive overview tracking predicted vs. actual orders, estimated cost avoided, and inventory metrics synced automatically from POS sales history.
 
-<img width=100% alt="UX Persona" src="https://github.com/user-attachments/assets/ce8db7cf-ca1f-4a40-95ad-5e28c020ad06" />
+<img width=100% alt="UX Persona #1" src="https://github.com/user-attachments/assets/ce8db7cf-ca1f-4a40-95ad-5e28c020ad06" />
 
 ---
 
@@ -39,7 +39,7 @@
   * Cumbersome onboarding workflows that demand hours of recipe data entry.
   * Algorithmic tools that act as "black boxes" without allowing kitchen staff to override or adjust values.
 * **POWR Value Proposition:** Generates near-term recommended purchase quantities respecting vendor minimums, offers a streamlined recipe-mapping interface, and ensures the kitchen manager retains final manual override control over every order.
-<img width=100% alt="UX Persona(1)" src="https://github.com/user-attachments/assets/8c2c9c47-c4c6-4fb9-b965-5af34d9de581" />
+<img width=100% alt="UX Persona #2" src="https://github.com/user-attachments/assets/8c2c9c47-c4c6-4fb9-b965-5af34d9de581" />
 
 ---
 
@@ -64,4 +64,6 @@
   * A forecast she can't understand ("why 14 litres of milk?") won't be trusted.
 * **POWR Value Proposition:** Connects to Square in a few clicks, lets her map only her top-selling items first, and gives a short order list per supplier with the reason behind each quantity.
 * **What this persona changes:** it supports the Square adapter (U-S #31), mapping the highest-revenue items first (the coverage endpoint in U-S #5), and explaining each recommendation (epic #13, Trust & explainability).
+<img width=100% alt="UX Persona #3" src="https://github.com/user-attachments/assets/11ec7521-8742-4304-9637-6bc502c00524" />
+
 
