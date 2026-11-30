@@ -16,6 +16,20 @@ The Release 1 dashboard works, but it looks plain and "made by AI". We want POWR
 | 8 | Over-ordered list sorted by kg, not clickable | Owners care about money lost | Sorted by $ lost, clickable |
 | 9 | Empty space, plain white page | No personality | Warm cream background with white cards |
 
+## Stakeholder feedback
+
+From the Release 1 walkthrough with John (Mykonos Grill, Nov 17, 2026). Full notes: [[Meeting Minutes]], Meeting 7.
+
+| Page | Feedback |
+|---|---|
+| Dashboard | Liked the week / month / year filter on cost avoided |
+| Recommended orders | Show previous weeks' orders to compare price changes (e.g. line total +/- % from the previous order, or a new column) |
+| Recommended orders | Notification when an ingredient goes down in price |
+| Forecast | Likes the idea |
+| Menu mapping | Create sub-recipes or sides as ingredients for homemade foods (e.g. feta, tzatziki), since the same ingredients are used in different plates |
+| Menu mapping | Items like soda don't need to be mapped |
+| Inventory & vendors | Nice, clean layout |
+
 ## Colours
 
 From the team's mood board (Greek blue and cream with a touch of gold), plus a green for good news and a red for urgent, because blue and gold alone can't show danger.
