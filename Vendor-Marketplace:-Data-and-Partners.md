@@ -1,4 +1,4 @@
-## Vendor Marketplace Data & Partners (Spike #185)
+### Spike for #185: Vendor Marketplace Data & Partners
 
 ### Goal
 Determine where powr's vendor marketplace (#186) and supplier/pack data (#67) will source vendors, products, and prices for a Florida restaurant (Mykonos Grill), and establish how vendor pack descriptions map to powr's base ingredient units.
