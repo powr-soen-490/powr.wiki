@@ -43,7 +43,8 @@ The domain model has three groups of entities:
 No customer data is part of the model: orders hold items, quantities, prices and dates only.
 
 ### Current database schema (Release 1)
-TO DO
+<img height="2000" alt="Untitled" src="https://github.com/user-attachments/assets/ec164126-dc34-4a8a-ac6f-23bc12882fb1" />
+
 
 ## System Architecture
 <p align="center">
