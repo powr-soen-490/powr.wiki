@@ -136,11 +136,13 @@ The latest design for every screen. Source: [Canva design](https://www.canva.com
   <a href="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/09-sign-up.png"><img width="49%" alt="Sign up mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/09-sign-up.png?raw=true" /></a>
 </p>
 
-**How the Home page changed** (compare with the [earlier version](https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/02-home-earlier-version.png)):
+**How the Home page changed between the two Canva versions** (compare with the [earlier version](https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/02-home-earlier-version.png)):
 * **Savings first:** the money and food saved this month ($610, 42 kg) moved from two small metric cards into a large banner at the top, with the weekly over-ordering trend, so the value of POWR is the first thing the owner sees.
 * **Running out ranked above everything else:** "Eggs run out Saturday" now comes before "orders to approve", because the stakeholder fears running out more than over-ordering (see [[Risks]] #9).
 * **Concrete wording:** "Forecast needs 18 dozen more than you have" became "You have 60 eggs. The forecast needs 81 by Saturday night", and the action names the supplier ("Add to Costco order").
 * **Navigation:** Inventory and Vendors merged into one page, Settings moved into the main menu, and the new POWR logo and Greek-key pattern replaced the placeholder brand.
+
+After building Dashboard v2, the team decided the earlier version works better for Home (clearer "Needs attention" list and KPI cards), so Home is reworked in Iteration 6 (see [Next](#next)).
 
 ## Brand identity
 
@@ -199,6 +201,20 @@ From the first stakeholder meeting (Oct 13, Meeting 4): he asked for a marketpla
 
 ## Next
 
+### Iteration 6: a new Home page
+The team prefers the **earlier Home mockup** below to the Home built in Dashboard v2, so in Iteration 6 we will rework Home to match it:
+
+<p align="center">
+  <a href="https://github.com/powr-soen-490/powr/blob/master/docs/design/mockups/02-home-earlier-version.png"><img width="85%" alt="Home mockup chosen for Iteration 6" src="https://github.com/powr-soen-490/powr/blob/master/docs/design/mockups/02-home-earlier-version.png?raw=true" /></a>
+</p>
+
+* **"Needs attention" first:** one list of what to do today (orders to review with their due date, ingredients running out, unmapped dishes), each with its own button (Review orders, Add to order, Map items).
+* **"How POWR is doing":** four KPI cards (waste avoided, cost avoided, forecast accuracy, food cost against its 28–32% target) with a Week / Month / Year filter, which the stakeholder liked at the Release 1 sign-off.
+* **Two charts side by side:** ordered vs. actually used per week, and the most over-ordered ingredients sorted by money lost.
+* **Toast sync status** at the top right, with a "Sync now" button.
+* **Adapted to our decisions:** this mockup was drawn before the stakeholder dropped inventory, so we keep its layout but without stock. "Forecast needs 18 dozen more than you have in stock" becomes a message based on the forecast and the next delivery, the "Inventory" menu item and the "See all in Inventory" link are left out, and the alerts use the brand colours from [[Brand Identity]].
+
+### Also planned
 * **Loading states and micro-animations** ([#193](https://github.com/powr-soen-490/powr/issues/193)): skeletons instead of blank areas, and subtle animations that respect the system's reduced-motion setting. This closes U-S #16 ([#191](https://github.com/powr-soen-490/powr/issues/191)).
 * **Real data on every page:** Forecast and Recommended Orders still use sample data until the forecast (U-S #7), ingredient usage (U-S #6) and recommended orders (U-S #10) are built in Iterations 6 to 8.
 * **Stakeholder review of Dashboard v2** at the next meeting, recorded in [[Meeting Minutes]].
