@@ -3,7 +3,7 @@
 * **Project Tracking:** GitHub Projects (Kanban board synced to milestones and user stories)
 * **Documentation & Wiki:** GitHub Wiki (architecture, [[Iterations and Releases]], [[Engineering Notebook]] for decisions)
 * **Team Communication:** Discord (Asynchronous announcements, team polling, and task coordination)
-* **UI Design & Prototyping:** Figma for the design foundations and component library; hi-fi screens built as clickable React pages (see [[UX and Mockups]])
+* **UI Design & Prototyping:** Figma for the design foundations and component library; hi-fi screens built as clickable React pages for Release 1, then redesigned in Canva in Iteration 5 (see [[UX and Mockups]])
 
 ### 2. Core Application Stack (Finalized)
 Following a team-wide Discord poll, the core stack was finalized in [Issue #2 - Spike: Tech Stack Evaluation & Framework Selection](https://github.com/powr-soen-490/powr/issues/2):
@@ -23,12 +23,22 @@ Criteria, from Issue #2: (1) team familiarity across 11 contributors, (2) static
 
 Decision record: Issue #2 ([poll result comment](https://github.com/powr-soen-490/powr/issues/2#issuecomment-5985013827)) and the [[Engineering Notebook]].
 
+#### Release 2 choices (Iteration 5)
+
+| Need | Options considered | Chosen | Why | Why not the others |
+|---|---|---|---|---|
+| Icons | Lucide (Release 1), Phosphor, Hugeicons, Tabler, Iconoir, Untitled UI | **Phosphor** (`@phosphor-icons/react`) | About 1,500 icons with a soft, consistent style and a duotone variant for the menu; MIT licence | Lucide is the default of many generated UIs and made the app look "AI-made"; the others had fewer icons or no duotone style ([[Brand Identity]]) |
+| Fonts | System fonts, Inter, Montserrat + Playfair Display | **Montserrat + Playfair Display** (self-hosted with `@fontsource`) | Matches the brand mood board; tabular digits keep numbers aligned; self-hosting avoids a call to Google Fonts | System fonts look different on every device |
+| Vendor and price data | USDA Market News API, USDA Local Food Directories, Sysco / US Foods, ordering platforms (Choco, Cut+Dry, BlueCart…), Google Places + curated seed | **Curated local vendors + CSV import**, USDA Market News as an optional price benchmark | No partner agreement or NDA needed, so U-S #8 and U-S #9 could start right away | Distributor catalogs and ordering platforms require business partnerships; USDA directories are too sparse for items like feta and olive oil ([[Vendor Marketplace: Data and Partners]]) |
+| First forecasts | Seasonal naive, moving average, then XGBoost | **Baselines first** (`ml/baselines.py`), XGBoost next | A simple baseline tells us how good XGBoost must be before we spend time tuning it | Starting with XGBoost alone would give a number with nothing to compare it to ([[Forecasting: Data Exploration and Baselines]]) |
+| Schema changes | SQL scripts run on every start (today), Alembic | **Alembic, planned** ([#204](https://github.com/powr-soen-490/powr/issues/204)) | Real up/down migrations and a version per database | The script runner can't undo most changes and relies on every script being safe to repeat |
+
 ### 3. Data & POS Integration Services
 * **Primary POS Ingestion:** Toast POS Developer API (Sandbox & Stakeholder Merchant Instance)
 * **Secondary POS Targets:** Square (planned pilot option, [U-S #31](https://github.com/powr-soen-490/powr/issues/45)); Clover not started
 * **API Exploration & Testing:** Postman (exploring Toast API endpoints, testing authentication, and saving example responses used as test fixtures)
 * **Database (Relational):** PostgreSQL on Neon Serverless free tier (chosen over Supabase, see [[Deployment Plan and Infrastructure]])
-* **Forecasting Environment (Release 2):** Python (pandas, scikit-learn, XGBoost), trained on a schedule with GitHub Actions ([#164](https://github.com/powr-soen-490/powr/issues/164))
+* **Forecasting Environment (Release 2):** Python; the baseline backtest (`ml/baselines.py`, standard library and `Decimal` only) is merged ([PR #200](https://github.com/powr-soen-490/powr/pull/200)); XGBoost training and a scheduled forecast job come next ([#183](https://github.com/powr-soen-490/powr/issues/183), [#202](https://github.com/powr-soen-490/powr/issues/202), [#164](https://github.com/powr-soen-490/powr/issues/164))
 * **Feature flags:** Flagsmith, to turn features on per environment without a deploy ([PR #145](https://github.com/powr-soen-490/powr/pull/145))
 * **Local database admin:** pgAdmin in Docker Compose ([PR #170](https://github.com/powr-soen-490/powr/pull/170))
 
