@@ -13,6 +13,7 @@ Meetings are grouped by iteration (dates from [[Iterations and Releases]]). Each
 | | 7. Release 1 stakeholder sign-off | Nov 17 | Stakeholder |
 | 5 (Nov 18 – Dec 1) | 8. Dashboard improvements based on stakeholder feedback | Nov 19 | Frontend team |
 | | 9. First machine learning meeting | Nov 24 | ML team |
+| | 10. Release 1 review | Dec 1 | Team |
 
 ***
 
@@ -200,7 +201,7 @@ Meetings are grouped by iteration (dates from [[Iterations and Releases]]). Each
 ### Meeting 8: Dashboard Improvements Based on Stakeholder Feedback
 
 * **Date:** November 19, 2026, 8:00 PM – 9:00 PM
-* **Attendance:** 4 members (Frontend team)
+* **Attendance:** Daniel, Jeremy, Paul, Maria
 * **Note taker:** Daniel
 
 **Notes**
@@ -217,7 +218,7 @@ Meetings are grouped by iteration (dates from [[Iterations and Releases]]). Each
 ### Meeting 9: First Machine Learning Meeting
 
 * **Date:** November 24, 2026, 7:45 PM – 9:00 PM
-* **Attendance:** 4 members (Machine learning team + Gabriel)
+* **Attendance:** Dylan, Sith, Paul, Gabriel
 * **Note taker:** Paul
 
 **Notes**
@@ -231,3 +232,24 @@ Meetings are grouped by iteration (dates from [[Iterations and Releases]]). Each
 * Research XGBoost
 * Collect Toast sales data to train the model
 * Start a first model (it doesn't need to be accurate yet, just to check that it works)
+
+### Meeting 10: Release 1 Retrospective
+
+* **Date:** December 1, 2026, 8:00 PM – 9:45 PM
+* **Attendance:** All 11 members (Hawad, Daniel, Maria, Jeremy F., Yassine, Dylan, Jeremy O., Paul, Ahmad, Gabriel, Sitherankan)
+* **Note taker:** Paul
+
+**Notes**
+* GitHub conventions (project board, record demo, estimations, priority, contributions)
+* Review grade (improvements for next release)
+* Dashboard V2 mockup feedback
+
+**Action items**
+* Contributions per iteration
+* Grade feedback
+* Onboarding V1
+* Landing page V1
+* Epic #6 (Demand forecasting)
+* Dashboard V2 finalization (animations)
+* Release 1 Corrections
+
