@@ -1,4 +1,4 @@
-This page shows how the dashboard was designed: from requirements, to rough sketches, to design foundations, to clickable hi-fi mockups, and how stakeholder feedback changed it.
+This page shows how the dashboard was designed and how it evolved: from requirements, to rough sketches, to design foundations, to the first clickable mockups (Dashboard v1, Release 1), and how stakeholder feedback and the Iteration 5 design work turned it into Dashboard v2.
 
 ## Design process
 
@@ -11,8 +11,67 @@ This page shows how the dashboard was designed: from requirements, to rough sket
 | 5. Hi-fi mockups | Clickable React pages for every v1 screen, with empty, loading and error states, using mock data | Oct 24–27 | [#21](https://github.com/powr-soen-490/powr/issues/21), [PR #133](https://github.com/powr-soen-490/powr/pull/133), [#119](https://github.com/powr-soen-490/powr/issues/119)–[#124](https://github.com/powr-soen-490/powr/issues/124) |
 | 6. Stakeholder walkthrough | Walked John through every page at Release 1 sign-off | Nov 17 | Meeting 7 in [[Meeting Minutes]] |
 | 7. Hi-fi mockups in Canva | Redesigned every screen with the POWR brand, real Mykonos Grill menu items, and stakeholder feedback (e.g. marking Toast extras such as soda as "Not an ingredient"); added a 3-step onboarding (sign up, connect Toast, map best sellers) | Nov 2026 | [Canva design](https://www.canva.com/d/hZ3DfgDPUiAvLcl), [`docs/design/mockups/`](https://github.com/powr-soen-490/powr/tree/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups) |
+| 8. Design meeting | Brand identity and in/out/later decisions for Dashboard v2, from the Canva mockups and the stakeholder's feedback | Nov 19 (Iteration 5) | [#190](https://github.com/powr-soen-490/powr/issues/190), [[Brand Identity]], Meeting 8 in [[Meeting Minutes]] |
+| 9. Dashboard v2 built | The redesign implemented in the app: brand on every page, accessible dark theme, no stock, price changes, pictures | Dec 1 (Iteration 5) | [#192](https://github.com/powr-soen-490/powr/issues/192), [PR #206](https://github.com/powr-soen-490/powr/pull/206) |
 
 The hi-fi mockups are React components rather than static images, so the stakeholder can click through them on staging: https://powr-rho.vercel.app
+
+## Dashboard v1: the first mockups (Release 1)
+
+The first clickable version of every page (step 5), built in React with mock data and walked through with the stakeholder at the Release 1 sign-off. It proved the page structure, but it used a generic look (default icons and colours, text-only menu), showed stock levels the stakeholder later dropped, and had no real data behind it.
+
+### Home
+<img width="1893" height="877" alt="Dashboard v1: Home" src="https://github.com/user-attachments/assets/b1ee9003-89ce-4c1e-af17-0c282f06aae8" />
+
+### Recommended Orders
+<img width="1901" height="891" alt="Dashboard v1: Recommended Orders" src="https://github.com/user-attachments/assets/20a16a4c-e98d-45a8-89f8-40ff2bf2bc36" />
+
+### Forecast
+<img width="1894" height="895" alt="Dashboard v1: Forecast" src="https://github.com/user-attachments/assets/340319d7-33f3-4dde-bbd6-6f35bdd43658" />
+
+### Menu Mapping
+<img width="1879" height="906" alt="Dashboard v1: Menu Mapping" src="https://github.com/user-attachments/assets/8fc618fe-c0e5-49ec-b8bf-b8484c93722a" />
+
+### Inventory & Vendors
+<img width="1898" height="900" alt="Dashboard v1: Inventory and Vendors" src="https://github.com/user-attachments/assets/f83500f8-1d77-4f53-9c6b-82a0a652384f" />
+
+### Settings
+<img width="1891" height="860" alt="Dashboard v1: Settings" src="https://github.com/user-attachments/assets/0e98a9ae-64a8-415c-b80f-7e95f66416aa" />
+
+## Iteration 5: how we improved it
+
+In Iteration 5 (Nov 18 – Dec 1) we redesigned every screen in three steps:
+
+1. **Hi-fi mockups in Canva** ([PR #195](https://github.com/powr-soen-490/powr/pull/195)): every screen redrawn with the POWR brand, real Mykonos Grill menu items and the Release 1 feedback (shown below).
+2. **Design meeting** ([#190](https://github.com/powr-soen-490/powr/issues/190)): the team agreed on the brand identity and on what goes into Dashboard v2, recorded on [[Brand Identity]].
+3. **Dashboard v2 built** ([PR #206](https://github.com/powr-soen-490/powr/pull/206), Daniel2534 and fuji2828): the design implemented in the app.
+
+| What changed | Dashboard v1 (Release 1) | Dashboard v2 (Iteration 5) | Why |
+|---|---|---|---|
+| Look | Default colours and icons, text-only menu | POWR logo, brand colours, Montserrat and Playfair Display fonts, Phosphor icons, dark menu | Our own identity instead of a generic "template" look ([[Brand Identity]]) |
+| POS status | Small grey text | Toast sync status in the menu | Everything depends on sales data, so the manager must see when it last synced |
+| Stock | Stock on hand, "Below forecast" and "Out of stock" badges | Removed from every page; Forecast compares usage with last week | The stakeholder dropped inventory |
+| Home | Generic greeting | Welcome banner with the restaurant's name and the user's first name, money saved first | Personal and shows the value first |
+| Recommended Orders | Quantities and totals only | Weekly price change per pack (red ▲ up, green ▼ down, "—" with no price last week) | Stakeholder request at the Release 1 sign-off |
+| Pictures | None | Menu item pictures, ingredient pictures (catalog or drag-and-drop), restaurant photo in the menu | Easier to scan; requested in the design meeting |
+| Accessibility | Light theme only | Light and dark theme; a test checks 32 text/background pairs for WCAG AA contrast (4.5:1) in both | Kitchens and offices have very different lighting |
+| Menu Mapping | Mock data | Restyled on the real recipe builder (U-S #5): progress card, To do / To check / Done filters | Built on real data from [PR #181](https://github.com/powr-soen-490/powr/pull/181) |
+
+### Dashboard v2 in the app (Dec 1)
+
+| Home | Recommended Orders |
+|---|---|
+| <img width="1440" alt="Dashboard v2: Home" src="https://github.com/user-attachments/assets/616b95e2-ae91-44d4-8024-038dd8e1353f" /> | <img width="1440" alt="Dashboard v2: Recommended Orders" src="https://github.com/user-attachments/assets/508914cf-4ed8-4c26-9f16-0a3ae7ee3330" /> |
+
+| Forecast | Menu Mapping |
+|---|---|
+| <img width="1440" alt="Dashboard v2: Forecast" src="https://github.com/user-attachments/assets/1db93402-97c1-4719-a5fb-a67e61bcb300" /> | <img width="1440" alt="Dashboard v2: Menu Mapping" src="https://github.com/user-attachments/assets/c919b6a8-9550-43df-9cf7-e55fa0a81efa" /> |
+
+| Vendors | Settings |
+|---|---|
+| <img width="1440" alt="Dashboard v2: Vendors" src="https://github.com/user-attachments/assets/83c8440d-7b77-4a2c-981c-393281763cda" /> | <img width="1440" alt="Dashboard v2: Settings" src="https://github.com/user-attachments/assets/926fd0ff-baf0-4801-a256-0dd837bcc672" /> |
+
+Before/after screenshots of every page are in [PR #206](https://github.com/powr-soen-490/powr/pull/206).
 
 ## Hi-fi mockups (Canva)
 
@@ -101,14 +160,16 @@ From the Release 1 walkthrough with John (Nov 17, Meeting 7):
 | Page | Feedback | Result |
 |---|---|---|
 | Dashboard | Liked the week/month/year filter on cost avoided | Approved, no change |
-| Recommended orders | Wants to compare with previous weeks' orders: line total with +/- % from the last order, or a new column; notification when an ingredient's price drops | Planned for Release 2 (U-S #10, [#92](https://github.com/powr-soen-490/powr/issues/92)) |
+| Recommended orders | Wants to compare with previous weeks' orders: line total with +/- % from the last order, or a new column; notification when an ingredient's price drops | **Done in Iteration 5:** weekly price change per pack ([PR #206](https://github.com/powr-soen-490/powr/pull/206)). The price-drop notification is still planned |
 | Forecast | Likes the idea | Approved |
-| Menu mapping | The same ingredients are used across plates, so he wants sub-recipes for homemade items (feta, tzatziki) that act as ingredients; items like soda don't need mapping | Planned for U-S #5 (recipe builder) |
-| Inventory & vendors | Clean layout | Approved |
+| Menu mapping | The same ingredients are used across plates, so he wants sub-recipes for homemade items (feta, tzatziki) that act as ingredients; items like soda don't need mapping | **Iteration 5:** the recipe builder (U-S #5, [PR #181](https://github.com/powr-soen-490/powr/pull/181)) and the restyled Menu Mapping page are done |
+| Inventory & vendors | Clean layout | Approved. **Iteration 5:** stock removed after the stakeholder dropped inventory; the Vendors page now runs on real vendors, pack sizes and prices (U-S #8, [PR #203](https://github.com/powr-soen-490/powr/pull/203)) |
 | Settings | — | Approved |
 
-From the first stakeholder meeting (Oct 13, Meeting 4): he asked for a marketplace page to browse local vendors and compare prices, which became U-S #9 ([#186](https://github.com/powr-soen-490/powr/issues/186)).
+From the first stakeholder meeting (Oct 13, Meeting 4): he asked for a marketplace page to browse local vendors and compare prices, which became U-S #9 ([#186](https://github.com/powr-soen-490/powr/issues/186)); its first version is in review ([PR #207](https://github.com/powr-soen-490/powr/pull/207)).
 
-## Next: Dashboard v2
+## Next
 
-A design meeting on brand identity and UX ([#190](https://github.com/powr-soen-490/powr/issues/190)) comes before Dashboard v2 ([#191](https://github.com/powr-soen-490/powr/issues/191)), which replaces the mock data with real forecasts, recipes and orders.
+* **Loading states and micro-animations** ([#193](https://github.com/powr-soen-490/powr/issues/193)): skeletons instead of blank areas, and subtle animations that respect the system's reduced-motion setting. This closes U-S #16 ([#191](https://github.com/powr-soen-490/powr/issues/191)).
+* **Real data on every page:** Forecast and Recommended Orders still use sample data until the forecast (U-S #7), ingredient usage (U-S #6) and recommended orders (U-S #10) are built in Iterations 6 to 8.
+* **Stakeholder review of Dashboard v2** at the next meeting, recorded in [[Meeting Minutes]].
