@@ -4,15 +4,18 @@ This page summarizes every release and iteration: what we planned, what we deliv
 
 | | Dates | Status | Official notes | Tag |
 |---|---|---|---|---|
-| **Release 1** | Sep 9 – Nov 17, 2026 | Delivered, signed off by the stakeholder on Nov 17 | [Release 1](https://github.com/powr-soen-490/powr/releases/tag/Release1) | `Release1` (see note below) |
+| **Release 1** | Sep 9 – Nov 17, 2026 | Delivered, signed off by the stakeholder on Nov 17 | [Release 1](https://github.com/powr-soen-490/powr/releases/tag/Release1) | [`Release1`](https://github.com/powr-soen-490/powr/tree/Release1) |
 | Iteration 1 | Sep 9 – Oct 6 | Done | [Iteration 1 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration1) · [summary below](#iteration-1-sep-9--oct-6) | [`Iteration1`](https://github.com/powr-soen-490/powr/tree/Iteration1) |
 | Iteration 2 | Oct 7 – Oct 20 | Done | [Iteration 2 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration2) · [summary below](#iteration-2-oct-7--oct-20) | [`Iteration2`](https://github.com/powr-soen-490/powr/tree/Iteration2) |
 | Iteration 3 | Oct 21 – Nov 3 | Done | [Iteration 3 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration3) · [summary below](#iteration-3-oct-21--nov-3) | [`Iteration3`](https://github.com/powr-soen-490/powr/tree/Iteration3) |
-| Iteration 4 | Nov 4 – Nov 17 | Done | [Iteration 4 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration4) · [summary below](#iteration-4-nov-4--nov-17) | [`Iteration4`](https://github.com/powr-soen-490/powr/tree/Iteration4) (see note below) |
-| **Release 2** | Nov 18, 2026 – | In progress | — | — |
-| Iteration 5 | Nov 18 – Dec 1 | In progress | [summary below](#iteration-5-nov-18--dec-1); release published on Dec 1 | `Iteration5` (on the last commit of Dec 1) |
+| Iteration 4 | Nov 4 – Nov 17 | Done | [Iteration 4 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration4) · [summary below](#iteration-4-nov-4--nov-17) | [`Iteration4`](https://github.com/powr-soen-490/powr/tree/Iteration4) |
+| **Release 2** | Nov 18, 2026 – Feb 5, 2027 | In progress | — | — |
+| Iteration 5 | Nov 18 – Dec 1 | Done | [Iteration 5 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration5) · [summary below](#iteration-5-nov-18--dec-1) | [`Iteration5`](https://github.com/powr-soen-490/powr/tree/Iteration5) |
+| Iteration 6 | Dec 2 – Dec 15 | In progress | [plan below](#next-iteration-plan-iteration-6-dec-2--dec-15) | `Iteration6` (on the last commit of Dec 15) |
+| Iteration 7 | Dec 16 – Jan 19 | Planned | — | — |
+| Iteration 8 | Jan 20 – Feb 5 | Planned (Release 2 ships Feb 5) | — | — |
 
-**Note on the Release 1 tags:** `Release1` and `Iteration4` point to a Nov 10 commit; the version demoed and signed off on Nov 17 is commit [`1cd5806`](https://github.com/powr-soen-490/powr/commit/1cd5806ece76cad0ed5e467deb2b34bf1999fb91) (see the deployment record on [[Deployment Plan and Infrastructure]]).
+**Note on the Release 1 tags:** `Release1` and `Iteration4` first pointed to a Nov 10 commit. On Nov 30 we moved them to [`1cd5806`](https://github.com/powr-soen-490/powr/commit/1cd5806ece76cad0ed5e467deb2b34bf1999fb91), the version demoed and signed off on Nov 17 (see the deployment record on [[Deployment Plan and Infrastructure]]).
 
 ## Release 1 at a glance
 
@@ -30,7 +33,7 @@ This page summarizes every release and iteration: what we planned, what we deliv
 | Story points | 8 | 13 | 5 | 11 | **37** |
 | Ideal hours | 19 | 48 | 36 | 57 | **160** |
 | Issues closed | 7 | 8 | 12 | 25 | **52** |
-| Code changes | [Iteration1](https://github.com/powr-soen-490/powr/commits/Iteration1) | [compare](https://github.com/powr-soen-490/powr/compare/Iteration1...Iteration2) | [compare](https://github.com/powr-soen-490/powr/compare/Iteration2...Iteration3) | [compare](https://github.com/powr-soen-490/powr/compare/Iteration3...1cd5806) | |
+| Code changes | [Iteration1](https://github.com/powr-soen-490/powr/commits/Iteration1) | [compare](https://github.com/powr-soen-490/powr/compare/Iteration1...Iteration2) | [compare](https://github.com/powr-soen-490/powr/compare/Iteration2...Iteration3) | [compare](https://github.com/powr-soen-490/powr/compare/Iteration3...Iteration4) | |
 
 Story points come from closed stories and spikes that have an estimate in their issue. Ideal hours come from the estimates on closed tasks. Epics and issues closed as "not planned" are not counted. U-S #1 and U-S #4 have no story-point estimate, so their work only shows up in ideal hours.
 
@@ -79,59 +82,36 @@ These come from the Iteration 4 retrospective:
 5. **Commit checks:** commitlint runs in CI ([#135](https://github.com/powr-soen-490/powr/issues/135)).
 6. **Spread the load:** balance assignments at planning.
 
-## Next iteration plan (Release 2)
-
-Order follows the dependencies between stories. Owners are the current assignees on GitHub.
-
-| Order | Story | Depends on | Owners |
-|---|---|---|---|
-| 1 | U-S #5 Recipe builder: tasks [#61](https://github.com/powr-soen-490/powr/issues/61), [#63](https://github.com/powr-soen-490/powr/issues/63), [#65](https://github.com/powr-soen-490/powr/issues/65) | U-S #4 (done) | gabrielshufelt, Daniel2534 |
-| 1 | U-S #2 Invite a kitchen manager: [#42](https://github.com/powr-soen-490/powr/issues/42), [#115](https://github.com/powr-soen-490/powr/issues/115), [#116](https://github.com/powr-soen-490/powr/issues/116) | U-S #1 (done) | katzmaria |
-| 1 | Forecasting data exploration spike [#51](https://github.com/powr-soen-490/powr/issues/51) | U-S #4 (done) | RedSquirrels, darkexcution, dmoos42 |
-| 2 | U-S #6 Ingredient translation [#80](https://github.com/powr-soen-490/powr/issues/80), [#184](https://github.com/powr-soen-490/powr/issues/184) | U-S #5 | rol3293, JeremyOroc |
-| 2 | U-S #7 14-day XGBoost forecast [#73](https://github.com/powr-soen-490/powr/issues/73), [#183](https://github.com/powr-soen-490/powr/issues/183) | #51 | RedSquirrels, darkexcution, gabrielshufelt, dmoos42 |
-| 3 | U-S #8 Vendors, pack sizes and order rules [#67](https://github.com/powr-soen-490/powr/issues/67) | — | Riasy7, yassinehajou, katzmaria |
-| 3 | U-S #10 Recommended order per vendor [#92](https://github.com/powr-soen-490/powr/issues/92) | U-S #6, U-S #7, U-S #8 | — |
-| 3 | U-S #16 Dashboard v2 [#191](https://github.com/powr-soen-490/powr/issues/191) | design spike [#190](https://github.com/powr-soen-490/powr/issues/190) | fuji2828, RedSquirrels, Daniel2534 |
-
-Also planned: the security fix that scopes POS credentials to each restaurant (see [[Security]]).
-
----
-
 # Release 2 (in progress)
 
 ## Iteration 5 (Nov 18 – Dec 1)
 
-### Planned
-Opened at the start of the iteration (Nov 18), following the Release 1 retrospective ("start with what unblocks others", "at most 2 user stories per iteration"):
-* **Dashboard v2 design:** design meeting spike [#190](https://github.com/powr-soen-490/powr/issues/190) (fuji2828, RedSquirrels, katzmaria, Daniel2534), U-S #16 Dashboard v2 [#191](https://github.com/powr-soen-490/powr/issues/191), UI/UX changes [#192](https://github.com/powr-soen-490/powr/issues/192)
-* **Recipes:** U-S #5 recipe builder backend ([draft PR #181](https://github.com/powr-soen-490/powr/pull/181), gabrielshufelt)
-* **Forecasting:** 14-day XGBoost forecast [#183](https://github.com/powr-soen-490/powr/issues/183) (RedSquirrels, darkexcution, gabrielshufelt, dmoos42), data exploration spike [#51](https://github.com/powr-soen-490/powr/issues/51)
-* **Vendors:** marketplace data spike [#185](https://github.com/powr-soen-490/powr/issues/185) (Riasy7, yassinehajou, katzmaria), U-S #9 vendor marketplace [#186](https://github.com/powr-soen-490/powr/issues/186) (rol3293, JeremyOroc)
-* **Accounts:** U-S #2 invite flow ([draft PR #166](https://github.com/powr-soen-490/powr/pull/166), katzmaria)
-* **Release 1 feedback:** repository cleanup chore [#194](https://github.com/powr-soen-490/powr/issues/194) and the code-quality fixes
+Official notes: [Iteration 5 release](https://github.com/powr-soen-490/powr/releases/tag/Iteration5) · code: [Iteration4...Iteration5](https://github.com/powr-soen-490/powr/compare/Iteration4...Iteration5) (119 commits, last commit [`8bd5149`](https://github.com/powr-soen-490/powr/commit/8bd5149) on Dec 1)
 
-### Delivered (merged)
-| PR | What | Author |
-|---|---|---|
-| [#195](https://github.com/powr-soen-490/powr/pull/195) | Hi-fi mockups of every screen (Canva) and the brand identity / Dashboard v2 UI proposal, in `docs/design/` (input for [#190](https://github.com/powr-soen-490/powr/issues/190)) | katzmaria |
-| [#196](https://github.com/powr-soen-490/powr/pull/196) | `AI_USAGE.md`: AI tools, AI-assisted features, how AI code was checked, problems found (Release 1 feedback, category 8) | katzmaria |
-| [#197](https://github.com/powr-soen-490/powr/pull/197) | Code-quality refactor: dead code removed, one shared Toast adapter lookup, credential save/update merged (Release 1 feedback, category 3) | katzmaria |
-| [#198](https://github.com/powr-soen-490/powr/pull/198) | Repository layout (part 1 of [#194](https://github.com/powr-soen-490/powr/issues/194)): root 18 → 10 files, configs into `.github/`, `e2e/` and `infra/`, docs by topic, tests next to their code, new Forecast and Settings tests, `docs/retrospectives/` for the Release 3 LLL | katzmaria |
+* **Planned (milestone):** the Dashboard v2 design spike ([#190](https://github.com/powr-soen-490/powr/issues/190)) and the repository clean-up ([#194](https://github.com/powr-soen-490/powr/issues/194)). Both done.
+* **Also delivered, ahead of plan:**
+  * U-S #5 recipe builder ([PR #181](https://github.com/powr-soen-490/powr/pull/181); planned for Iteration 6)
+  * U-S #8 vendors, pack sizes and order rules ([PR #203](https://github.com/powr-soen-490/powr/pull/203); planned for Iteration 7)
+  * the Dashboard v2 redesign ([#192](https://github.com/powr-soen-490/powr/issues/192), [PR #206](https://github.com/powr-soen-490/powr/pull/206); see [[UX and Mockups]])
+  * the forecasting baselines spike ([#51](https://github.com/powr-soen-490/powr/issues/51), [PR #200](https://github.com/powr-soen-490/powr/pull/200)) and the vendor data spike ([#185](https://github.com/powr-soen-490/powr/issues/185))
+  * the Release 1 feedback fixes: `AI_USAGE.md` ([PR #196](https://github.com/powr-soen-490/powr/pull/196), [#199](https://github.com/powr-soen-490/powr/pull/199)), the code-quality refactor ([PR #197](https://github.com/powr-soen-490/powr/pull/197)) and the clean-up ([PR #198](https://github.com/powr-soen-490/powr/pull/198), [#201](https://github.com/powr-soen-490/powr/pull/201))
+* **Dropped:** U-S #2 (invite a kitchen manager, [#114](https://github.com/powr-soen-490/powr/issues/114)). On Nov 30 the stakeholder told us he is the only user, so the story and its tasks were closed as not planned; its backend ([PR #166](https://github.com/powr-soen-490/powr/pull/166)) was already merged.
+* **In review at the end:** U-S #9 vendor marketplace ([PR #207](https://github.com/powr-soen-490/powr/pull/207)).
+* **Velocity:** 2 user stories (U-S #5, U-S #8); at least 75 ideal hours of estimated tasks; at least $4,312.50 at our contractor rate (see [[Budget]]).
+* **Retrospective in short:** we did a lot early, which protects the holiday iteration, but four feature PRs were merged on the last day; we will confirm each story with the stakeholder before building it, and merge small PRs during the iteration.
 
-### In review / in progress
-| PR | What | Author | Status |
+## Next iteration plan: Iteration 6 (Dec 2 – Dec 15)
+
+Planned and estimated at the sprint planning meeting on Dec 1 (story points, priority and risk are on each issue and the [project board](https://github.com/orgs/powr-soen-490/projects/2)).
+
+| Work | Issues | Owners | Why now |
 |---|---|---|---|
-| [#181](https://github.com/powr-soen-490/powr/pull/181) | Recipe builder backend (U-S #5) | gabrielshufelt | Draft |
-| [#166](https://github.com/powr-soen-490/powr/pull/166) | Invite flow for kitchen managers (U-S #2): merge conflicts fixed, 511 tests pass | katzmaria | Ready to mark for review |
+| U-S #7 14-day forecast: model and backtest, scheduled forecast job and Forecast page | [#73](https://github.com/powr-soen-490/powr/issues/73), [#183](https://github.com/powr-soen-490/powr/issues/183), [#202](https://github.com/powr-soen-490/powr/issues/202) | RedSquirrels, dmoos42, darkexcution | Unblocked by #51; must beat the 40% WAPE baseline ([[Performance]]) |
+| Schema to Alembic migrations, models in `app/models/` | [#204](https://github.com/powr-soen-490/powr/issues/204) | ⟨owner⟩ | Left over from the clean-up (#194) |
+| Onboarding models: users, restaurants and POS connections | [#205](https://github.com/powr-soen-490/powr/issues/205) | ⟨owner⟩ | Prepares a second pilot restaurant |
+| Security: POS credentials per restaurant, trusted client IP, logouts in the database | Release 1 feedback, [LLL #174](https://github.com/powr-soen-490/powr/issues/174) | yassinehajou | Security was our lowest Release 1 score ([[Security]]) |
+| U-S #9 vendor marketplace (review and merge) | [#186](https://github.com/powr-soen-490/powr/issues/186), [PR #207](https://github.com/powr-soen-490/powr/pull/207) | JeremyOroc | Opened at the end of Iteration 5 |
+| Loading states and micro-animations (closes U-S #16) | [#193](https://github.com/powr-soen-490/powr/issues/193) | katzmaria | Finishes Dashboard v2 |
+| LLL spikes | [#172](https://github.com/powr-soen-490/powr/issues/172), [#174](https://github.com/powr-soen-490/powr/issues/174) | Riasy7, yassinehajou | Release 2 Life-Long Learning |
 
-### Meetings
-See [[Meeting Minutes]]: frontend design meeting on the Dashboard v2 designs ([#190](https://github.com/powr-soen-490/powr/issues/190)).
-
-### To complete on Dec 1 (when the iteration closes)
-* **Velocity:** story points and ideal hours of the issues closed in the iteration, and the contractor estimate (ideal hours × $50 + 15%).
-* **Did we do what we planned?** What slipped to Iteration 6 and why.
-* **Retrospective:** what went well, what went wrong, what we will improve.
-* **Breakdown by individual:** each member's own description, with links.
-* **Official notes:** the "Iteration 5" GitHub Release (pre-release) with the tag `Iteration5` on the last commit of the iteration; link it in the table at the top.
-
+**Then:** Iteration 7 (Dec 16 – Jan 19), ingredient usage (U-S #6, [#184](https://github.com/powr-soen-490/powr/issues/184)); Iteration 8 (Jan 20 – Feb 5), recommended orders per vendor (U-S #10, [#189](https://github.com/powr-soen-490/powr/issues/189)) and the Release 2 package.
