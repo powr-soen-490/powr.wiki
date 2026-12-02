@@ -47,3 +47,26 @@ A dated log of the engineering decisions we made, the experiments we ran, and wh
 **Nov (Release 1 feedback) · Shared POS credentials.** The grader found that `pos_credentials` has no `restaurant_id`, so any owner could read or replace the shared Toast login. The reviewer on [PR #144](https://github.com/powr-soen-490/powr/pull/144) had requested this change and it wasn't made. Planned fix: add `restaurant_id`, filter every query by it, and add a tenant isolation test. Lesson: don't approve a PR while its requested changes are unanswered.
 
 **Nov 30 · Vendor marketplace data sources.** Evaluated USDA MARS API, USDA Local Food Directories, broadline distributor portals (Sysco), ordering platforms (Choco, Cut+Dry, BlueCart), and Places discovery for Mykonos Grill. **Result:** Release 2 will build on curated local Florida vendor data plus CSV/manual vendor catalogs (`vendor_items` normalized to base units), using USDA MARS only as an optional produce reference benchmark; live distributor APIs are deferred post-capstone. See [Vendor Marketplace: Data and Partners](Vendor-Marketplace:-Data-and-Partners). (#185)
+
+**Nov 18 · Release 2 planning.** After the Release 1 retrospective ("at most 2 user stories per iteration"), we wrote the Release 2 issues (#183–#194) and spread them over Iterations 6 to 8, following the chain recipes → forecast → ingredient usage → recommended orders. Iteration 5 was kept for the Release 1 feedback and the design spike. *(#183–#194)*
+
+**Nov 19 · Dashboard v2 design.** The frontend team reviewed the Canva mockups and the brand proposal. What was then built in Dashboard v2 (PR #206): our own colours, fonts and logo, Phosphor icons instead of the default Lucide set (a big reason the app looked "AI-made"), no big food photos, and no stock anywhere. *([#190](https://github.com/powr-soen-490/powr/issues/190), [[Brand Identity]], Meeting 8)*
+
+**Nov 29 · Rate limit on public invite links.** A review of the invite flow pointed out that the public accept endpoint could be used to guess links. Even though a link is 32 random bytes, we added a limit (10 invalid links per client IP in 15 minutes) and a check that the accepted EULA version is the current one. *([PR #166](https://github.com/powr-soen-490/powr/pull/166))*
+
+**Nov 29 · Forecast metric hidden by one flat dish.** Reviewing the forecasting baselines, we found that one dish with flat sales in its training window set MASE to `null` for every dish, which would have hidden the metric on real data. Fixed: those dish/start combinations are skipped and counted; multi-dish tests added. Lesson: test with more than one item. *([PR #200](https://github.com/powr-soen-490/powr/pull/200))*
+
+**Nov 30 · Stakeholder drops multi-user accounts.** John told us he is the only person who will use powr at his restaurant. We closed U-S #2 (invite a kitchen manager) and its tasks as not planned, although its backend was already merged. Lesson: confirm a story with the stakeholder before building it. *(#114, #42, #115, #116)*
+
+**Nov 30 · Wrong error on sign-up.** Moving the sign-up SQL into `modules/auth`, every database error was turned into "account exists" (409), hiding real failures. A review caught it; now only a taken email gives 409, and the case of two sign-ups with the same email at the same time was tested on a real database. *([PR #201](https://github.com/powr-soen-490/powr/pull/201))*
+
+## December 2026
+
+**Dec 1 · Vendors and pack sizes.** Vendor pack descriptions ("Case of 6 x 1 kg") are converted to the ingredient's base unit (g, mL or each) when they are entered or imported from CSV, instead of being parsed at run time. A CSV import reports each bad row instead of failing the whole file. *([PR #203](https://github.com/powr-soen-490/powr/pull/203), [#185](https://github.com/powr-soen-490/powr/issues/185))*
+
+**Dec 1 · Versioned recipes.** A recipe change creates a new version with an effective date, so past sales keep the recipe that was used at the time and ingredient usage can be recomputed correctly. Ingredients are archived, never deleted, so old versions keep pointing at them. *([PR #181](https://github.com/powr-soen-490/powr/pull/181))*
+
+**Dec 1 · Contrast tested, not eyeballed.** For the dark theme, a test checks 32 text/background colour pairs against the WCAG AA ratio (4.5:1) in both themes, so a later colour change can't silently break readability. *([PR #206](https://github.com/powr-soen-490/powr/pull/206))*
+
+**Dec 1 · Iteration 6 planning.** The team estimated every Iteration 6 task with story points, priority and risk before starting it, which the Release 1 grading found missing. *(Sprint planning, Dec 1)*
+
