@@ -18,13 +18,9 @@ The hi-fi mockups are React components rather than static images, so the stakeho
 
 ## Dashboard v1: the first mockups (Release 1)
 
-The first clickable version of every page (step 5), built in React with mock data and walked through with the stakeholder at the Release 1 sign-off. It proved the page structure, but it used a generic look (default icons and colours, text-only menu), showed stock levels the stakeholder later dropped, and had no real data behind it.
+The first clickable version of every page (step 5), built in React with mock data and walked through with the stakeholder at the Release 1 sign-off (Nov 17). Click a screen to see it full size.
 
-## Dashboard v1: the first mockups (Release 1)
-
-The first clickable version of every page (step 5), built in React with mock data and walked through with the stakeholder at the Release 1 sign-off (Nov 17).
-
-| ✅ What it proved | ⚠️ What it was missing |
+| What it proved | What it was missing |
 |---|---|
 | The page structure and navigation | Our own look: default icons and colours, text-only menu |
 | What each page must show, from the personas and user stories | Real data: every number was mock data |
@@ -34,36 +30,36 @@ The first clickable version of every page (step 5), built in React with mock dat
   <tr>
     <td width="50%" align="center">
       <b>Home</b><br>
-      <img alt="Dashboard v1: Home" src="https://github.com/user-attachments/assets/b1ee9003-89ce-4c1e-af17-0c282f06aae8" /><br>
+      <a href="https://github.com/user-attachments/assets/b1ee9003-89ce-4c1e-af17-0c282f06aae8"><img alt="Dashboard v1: Home" src="https://github.com/user-attachments/assets/b1ee9003-89ce-4c1e-af17-0c282f06aae8" /></a><br>
       <sub>KPIs, alerts and sales trends, all from mock data</sub>
     </td>
     <td width="50%" align="center">
       <b>Recommended Orders</b><br>
-      <img alt="Dashboard v1: Recommended Orders" src="https://github.com/user-attachments/assets/20a16a4c-e98d-45a8-89f8-40ff2bf2bc36" /><br>
+      <a href="https://github.com/user-attachments/assets/20a16a4c-e98d-45a8-89f8-40ff2bf2bc36"><img alt="Dashboard v1: Recommended Orders" src="https://github.com/user-attachments/assets/20a16a4c-e98d-45a8-89f8-40ff2bf2bc36" /></a><br>
       <sub>One order per vendor, editable before approval</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <b>Forecast</b><br>
-      <img alt="Dashboard v1: Forecast" src="https://github.com/user-attachments/assets/340319d7-33f3-4dde-bbd6-6f35bdd43658" /><br>
+      <a href="https://github.com/user-attachments/assets/340319d7-33f3-4dde-bbd6-6f35bdd43658"><img alt="Dashboard v1: Forecast" src="https://github.com/user-attachments/assets/340319d7-33f3-4dde-bbd6-6f35bdd43658" /></a><br>
       <sub>14-day demand compared with stock on hand</sub>
     </td>
     <td width="50%" align="center">
       <b>Menu Mapping</b><br>
-      <img alt="Dashboard v1: Menu Mapping" src="https://github.com/user-attachments/assets/8fc618fe-c0e5-49ec-b8bf-b8484c93722a" /><br>
+      <a href="https://github.com/user-attachments/assets/8fc618fe-c0e5-49ec-b8bf-b8484c93722a"><img alt="Dashboard v1: Menu Mapping" src="https://github.com/user-attachments/assets/8fc618fe-c0e5-49ec-b8bf-b8484c93722a" /></a><br>
       <sub>Each dish mapped to its ingredients and modifiers</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <b>Inventory & Vendors</b><br>
-      <img alt="Dashboard v1: Inventory and Vendors" src="https://github.com/user-attachments/assets/f83500f8-1d77-4f53-9c6b-82a0a652384f" /><br>
+      <a href="https://github.com/user-attachments/assets/f83500f8-1d77-4f53-9c6b-82a0a652384f"><img alt="Dashboard v1: Inventory & Vendors" src="https://github.com/user-attachments/assets/f83500f8-1d77-4f53-9c6b-82a0a652384f" /></a><br>
       <sub>Stock levels and vendors (stock removed in v2)</sub>
     </td>
     <td width="50%" align="center">
       <b>Settings</b><br>
-      <img alt="Dashboard v1: Settings" src="https://github.com/user-attachments/assets/0e98a9ae-64a8-415c-b80f-7e95f66416aa" /><br>
+      <a href="https://github.com/user-attachments/assets/0e98a9ae-64a8-415c-b80f-7e95f66416aa"><img alt="Dashboard v1: Settings" src="https://github.com/user-attachments/assets/0e98a9ae-64a8-415c-b80f-7e95f66416aa" /></a><br>
       <sub>Restaurant, Toast connection and preferences</sub>
     </td>
   </tr>
@@ -90,17 +86,19 @@ In Iteration 5 (Nov 18 – Dec 1) we redesigned every screen in three steps:
 
 ### Dashboard v2 in the app (Dec 1)
 
+Click a screen to see it full size.
+
 | Home | Recommended Orders |
 |---|---|
-| <img width="1440" alt="Dashboard v2: Home" src="https://github.com/user-attachments/assets/616b95e2-ae91-44d4-8024-038dd8e1353f" /> | <img width="1440" alt="Dashboard v2: Recommended Orders" src="https://github.com/user-attachments/assets/508914cf-4ed8-4c26-9f16-0a3ae7ee3330" /> |
+| <a href="https://github.com/user-attachments/assets/616b95e2-ae91-44d4-8024-038dd8e1353f"><img width="1440" alt="Dashboard v2: Home" src="https://github.com/user-attachments/assets/616b95e2-ae91-44d4-8024-038dd8e1353f" /></a> | <a href="https://github.com/user-attachments/assets/508914cf-4ed8-4c26-9f16-0a3ae7ee3330"><img width="1440" alt="Dashboard v2: Recommended Orders" src="https://github.com/user-attachments/assets/508914cf-4ed8-4c26-9f16-0a3ae7ee3330" /></a> |
 
 | Forecast | Menu Mapping |
 |---|---|
-| <img width="1440" alt="Dashboard v2: Forecast" src="https://github.com/user-attachments/assets/1db93402-97c1-4719-a5fb-a67e61bcb300" /> | <img width="1440" alt="Dashboard v2: Menu Mapping" src="https://github.com/user-attachments/assets/c919b6a8-9550-43df-9cf7-e55fa0a81efa" /> |
+| <a href="https://github.com/user-attachments/assets/1db93402-97c1-4719-a5fb-a67e61bcb300"><img width="1440" alt="Dashboard v2: Forecast" src="https://github.com/user-attachments/assets/1db93402-97c1-4719-a5fb-a67e61bcb300" /></a> | <a href="https://github.com/user-attachments/assets/c919b6a8-9550-43df-9cf7-e55fa0a81efa"><img width="1440" alt="Dashboard v2: Menu Mapping" src="https://github.com/user-attachments/assets/c919b6a8-9550-43df-9cf7-e55fa0a81efa" /></a> |
 
 | Vendors | Settings |
 |---|---|
-| <img width="1440" alt="Dashboard v2: Vendors" src="https://github.com/user-attachments/assets/83c8440d-7b77-4a2c-981c-393281763cda" /> | <img width="1440" alt="Dashboard v2: Settings" src="https://github.com/user-attachments/assets/926fd0ff-baf0-4801-a256-0dd837bcc672" /> |
+| <a href="https://github.com/user-attachments/assets/83c8440d-7b77-4a2c-981c-393281763cda"><img width="1440" alt="Dashboard v2: Vendors" src="https://github.com/user-attachments/assets/83c8440d-7b77-4a2c-981c-393281763cda" /></a> | <a href="https://github.com/user-attachments/assets/926fd0ff-baf0-4801-a256-0dd837bcc672"><img width="1440" alt="Dashboard v2: Settings" src="https://github.com/user-attachments/assets/926fd0ff-baf0-4801-a256-0dd837bcc672" /></a> |
 
 Before/after screenshots of every page are in [PR #206](https://github.com/powr-soen-490/powr/pull/206).
 
@@ -119,23 +117,23 @@ The latest design for every screen. Source: [Canva design](https://www.canva.com
 | [Log in](https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/08-login.png), [Sign up](https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/09-sign-up.png), [Toast connection](https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/10-toast-connection.png) | 3-step onboarding: create the account, connect Toast, map the best sellers | [#125](https://github.com/powr-soen-490/powr/issues/125), [#49](https://github.com/powr-soen-490/powr/issues/49) |
 
 <p align="center">
-  <img width="100%" alt="Home mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/01-home.png?raw=true" />
+  <a href="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/01-home.png"><img width="100%" alt="Home mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/01-home.png?raw=true" /></a>
 </p>
 <p align="center">
-  <img width="49%" alt="Recommended orders mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/03-recommended-orders.png?raw=true" />
-  <img width="49%" alt="Forecast mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/04-forecast.png?raw=true" />
+  <a href="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/03-recommended-orders.png"><img width="49%" alt="Recommended orders mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/03-recommended-orders.png?raw=true" /></a>
+  <a href="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/04-forecast.png"><img width="49%" alt="Forecast mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/04-forecast.png?raw=true" /></a>
 </p>
 <p align="center">
-  <img width="49%" alt="Inventory and vendors mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/05-inventory-and-vendors.png?raw=true" />
-  <img width="49%" alt="Menu mapping mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/06-menu-mapping.png?raw=true" />
+  <a href="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/05-inventory-and-vendors.png"><img width="49%" alt="Inventory and vendors mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/05-inventory-and-vendors.png?raw=true" /></a>
+  <a href="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/06-menu-mapping.png"><img width="49%" alt="Menu mapping mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/06-menu-mapping.png?raw=true" /></a>
 </p>
 <p align="center">
-  <img width="49%" alt="Settings mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/07-settings.png?raw=true" />
-  <img width="49%" alt="Toast connection mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/10-toast-connection.png?raw=true" />
+  <a href="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/07-settings.png"><img width="49%" alt="Settings mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/07-settings.png?raw=true" /></a>
+  <a href="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/10-toast-connection.png"><img width="49%" alt="Toast connection mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/10-toast-connection.png?raw=true" /></a>
 </p>
 <p align="center">
-  <img width="49%" alt="Log in mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/08-login.png?raw=true" />
-  <img width="49%" alt="Sign up mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/09-sign-up.png?raw=true" />
+  <a href="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/08-login.png"><img width="49%" alt="Log in mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/08-login.png?raw=true" /></a>
+  <a href="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/09-sign-up.png"><img width="49%" alt="Sign up mockup" src="https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/09-sign-up.png?raw=true" /></a>
 </p>
 
 **How the Home page changed** (compare with the [earlier version](https://github.com/powr-soen-490/powr/blob/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups/02-home-earlier-version.png)):
@@ -156,7 +154,7 @@ PDFs in the repository:
 * [Interactive components](https://github.com/powr-soen-490/powr/blob/master/docs/design/foundations/POWR_Interactive_Components.pdf): buttons, inputs, alerts
 
 Design principles, from the [[Personas]] and the [[Diversity statement]]:
-* **Fast to scan in a busy kitchen:** colour-coded stock alerts, large numbers, little text.
+* **Fast to scan in a busy kitchen:** colour-coded alerts, large numbers, little text.
 * **The manager stays in control:** every recommended quantity can be edited before an order is approved.
 * **Tablet-friendly:** large touch targets, high contrast for kitchen lighting.
 
@@ -170,18 +168,18 @@ Design principles, from the [[Personas]] and the [[Diversity statement]]:
 | Menu mapping | [#123](https://github.com/powr-soen-490/powr/issues/123) | [v1](https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Menu_Mapping_1.png), [v2](https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Menu_Mapping_2.png), [updated](https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Menu_Mapping_1_Updated.jpg) | `frontend/src/pages/MenuMapping.tsx` |
 | Inventory & vendors | [#124](https://github.com/powr-soen-490/powr/issues/124) | [v1](https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Inventory_1.png), [v2](https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Inventory_2.png), [updated](https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Inventory_1_Updated.jpg) | `frontend/src/pages/Inventory.tsx` |
 | Settings | [#122](https://github.com/powr-soen-490/powr/issues/122) | [v1](https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Settings_1.jpg), [v2](https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Settings_2.jpg), [v3](https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Settings_3.jpg) | `frontend/src/pages/Settings.tsx` |
-| Sign up / log in | [#125](https://github.com/powr-soen-490/powr/issues/125) | — | `SignupPage.tsx`, `LoginPage.tsx` |
-| Toast connection / sales import | U-S #3, U-S #4 | — | `ToastSettingsPage.tsx`, `SalesImport.tsx` |
+| Sign up / log in | [#125](https://github.com/powr-soen-490/powr/issues/125) | — | `Signup.tsx`, `Login.tsx` |
+| Toast connection / sales import | U-S #3, U-S #4 | — | `ToastSettings.tsx`, `SalesImport.tsx` |
 
 ### Example sketches
 
 <p align="center">
-  <img width="45%" alt="Dashboard sketch (updated)" src="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Dashboard_1_updated.jpg?raw=true" />
-  <img width="45%" alt="Recommended orders by vendor sketch" src="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Recommended_Orders_by_vendor.jpg?raw=true" />
+  <a href="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Dashboard_1_updated.jpg"><img width="45%" alt="Dashboard sketch (updated)" src="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Dashboard_1_updated.jpg?raw=true" /></a>
+  <a href="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Recommended_Orders_by_vendor.jpg"><img width="45%" alt="Recommended orders by vendor sketch" src="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Recommended_Orders_by_vendor.jpg?raw=true" /></a>
 </p>
 <p align="center">
-  <img width="45%" alt="Menu mapping sketch (updated)" src="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Menu_Mapping_1_Updated.jpg?raw=true" />
-  <img width="45%" alt="Inventory sketch (updated)" src="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Inventory_1_Updated.jpg?raw=true" />
+  <a href="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Menu_Mapping_1_Updated.jpg"><img width="45%" alt="Menu mapping sketch (updated)" src="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Menu_Mapping_1_Updated.jpg?raw=true" /></a>
+  <a href="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Inventory_1_Updated.jpg"><img width="45%" alt="Inventory sketch (updated)" src="https://github.com/powr-soen-490/powr/blob/7ed919485e751ca067920eb46ace4ff2f3fedb8e/docs/design/sketches/Inventory_1_Updated.jpg?raw=true" /></a>
 </p>
 
 ## Stakeholder feedback and what it changes
