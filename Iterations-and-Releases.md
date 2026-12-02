@@ -111,6 +111,7 @@ Planned and estimated at the sprint planning meeting on Dec 1 (story points, pri
 | Onboarding models: users, restaurants and POS connections | [#205](https://github.com/powr-soen-490/powr/issues/205) | ⟨owner⟩ | Prepares a second pilot restaurant |
 | Security: POS credentials per restaurant, trusted client IP, logouts in the database | Release 1 feedback, [LLL #174](https://github.com/powr-soen-490/powr/issues/174) | yassinehajou | Security was our lowest Release 1 score ([[Security]]) |
 | U-S #9 vendor marketplace (review and merge) | [#186](https://github.com/powr-soen-490/powr/issues/186), [PR #207](https://github.com/powr-soen-490/powr/pull/207) | JeremyOroc | Opened at the end of Iteration 5 |
+| New Home page from the earlier Home mockup ("Needs attention" list, KPI cards, two charts), without stock | ⟨issue⟩ | ⟨owner⟩ | The team prefers this design ([[UX and Mockups]]) |
 | Loading states and micro-animations (closes U-S #16) | [#193](https://github.com/powr-soen-490/powr/issues/193) | katzmaria | Finishes Dashboard v2 |
 | LLL spikes | [#172](https://github.com/powr-soen-490/powr/issues/172), [#174](https://github.com/powr-soen-490/powr/issues/174) | Riasy7, yassinehajou | Release 2 Life-Long Learning |
 
