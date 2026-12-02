@@ -20,23 +20,54 @@ The hi-fi mockups are React components rather than static images, so the stakeho
 
 The first clickable version of every page (step 5), built in React with mock data and walked through with the stakeholder at the Release 1 sign-off. It proved the page structure, but it used a generic look (default icons and colours, text-only menu), showed stock levels the stakeholder later dropped, and had no real data behind it.
 
-### Home
-<img width="1893" height="877" alt="Dashboard v1: Home" src="https://github.com/user-attachments/assets/b1ee9003-89ce-4c1e-af17-0c282f06aae8" />
+## Dashboard v1: the first mockups (Release 1)
 
-### Recommended Orders
-<img width="1901" height="891" alt="Dashboard v1: Recommended Orders" src="https://github.com/user-attachments/assets/20a16a4c-e98d-45a8-89f8-40ff2bf2bc36" />
+The first clickable version of every page (step 5), built in React with mock data and walked through with the stakeholder at the Release 1 sign-off (Nov 17).
 
-### Forecast
-<img width="1894" height="895" alt="Dashboard v1: Forecast" src="https://github.com/user-attachments/assets/340319d7-33f3-4dde-bbd6-6f35bdd43658" />
+| ✅ What it proved | ⚠️ What it was missing |
+|---|---|
+| The page structure and navigation | Our own look: default icons and colours, text-only menu |
+| What each page must show, from the personas and user stories | Real data: every number was mock data |
+| The stakeholder approved every page | It still showed stock levels, which the stakeholder later dropped |
 
-### Menu Mapping
-<img width="1879" height="906" alt="Dashboard v1: Menu Mapping" src="https://github.com/user-attachments/assets/8fc618fe-c0e5-49ec-b8bf-b8484c93722a" />
-
-### Inventory & Vendors
-<img width="1898" height="900" alt="Dashboard v1: Inventory and Vendors" src="https://github.com/user-attachments/assets/f83500f8-1d77-4f53-9c6b-82a0a652384f" />
-
-### Settings
-<img width="1891" height="860" alt="Dashboard v1: Settings" src="https://github.com/user-attachments/assets/0e98a9ae-64a8-415c-b80f-7e95f66416aa" />
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <b>Home</b><br>
+      <img alt="Dashboard v1: Home" src="https://github.com/user-attachments/assets/b1ee9003-89ce-4c1e-af17-0c282f06aae8" /><br>
+      <sub>KPIs, alerts and sales trends, all from mock data</sub>
+    </td>
+    <td width="50%" align="center">
+      <b>Recommended Orders</b><br>
+      <img alt="Dashboard v1: Recommended Orders" src="https://github.com/user-attachments/assets/20a16a4c-e98d-45a8-89f8-40ff2bf2bc36" /><br>
+      <sub>One order per vendor, editable before approval</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>Forecast</b><br>
+      <img alt="Dashboard v1: Forecast" src="https://github.com/user-attachments/assets/340319d7-33f3-4dde-bbd6-6f35bdd43658" /><br>
+      <sub>14-day demand compared with stock on hand</sub>
+    </td>
+    <td width="50%" align="center">
+      <b>Menu Mapping</b><br>
+      <img alt="Dashboard v1: Menu Mapping" src="https://github.com/user-attachments/assets/8fc618fe-c0e5-49ec-b8bf-b8484c93722a" /><br>
+      <sub>Each dish mapped to its ingredients and modifiers</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>Inventory & Vendors</b><br>
+      <img alt="Dashboard v1: Inventory and Vendors" src="https://github.com/user-attachments/assets/f83500f8-1d77-4f53-9c6b-82a0a652384f" /><br>
+      <sub>Stock levels and vendors (stock removed in v2)</sub>
+    </td>
+    <td width="50%" align="center">
+      <b>Settings</b><br>
+      <img alt="Dashboard v1: Settings" src="https://github.com/user-attachments/assets/0e98a9ae-64a8-415c-b80f-7e95f66416aa" /><br>
+      <sub>Restaurant, Toast connection and preferences</sub>
+    </td>
+  </tr>
+</table>
 
 ## Iteration 5: how we improved it
 
