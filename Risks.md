@@ -8,10 +8,13 @@
 | 4 | **Toast rate limits break the sync** | Medium | Attacked | [#106 backoff](https://github.com/powr-soen-490/powr/pull/153), [weekly windows with paging](https://github.com/powr-soen-490/powr/commit/6a50165) |
 | 5 | **A bad deploy breaks the app for the stakeholder** | Medium | Attacked | [#100 staging CD](https://github.com/powr-soen-490/powr/pull/141), [#101 feature toggles](https://github.com/powr-soen-490/powr/pull/145) |
 | 6 | **Vulnerable dependencies** | Medium | Attacked | [#140 dependency scanner](https://github.com/powr-soen-490/powr/pull/146) |
-| 7 | **Cold start:** short or noisy sales history | High | Partly | Stakeholder history covers 2024–2026; [#117 Toast data audit](https://github.com/powr-soen-490/powr/issues/117). Forecasting model in Release 2 |
-| 8 | **Onboarding friction** in menu-to-ingredient mapping | High | Partly | Clickable menu-mapping mockup with ingredient editor, to validate the flow with the stakeholder ([PR #133](https://github.com/powr-soen-490/powr/pull/133)). Implementation in Release 2 |
-| 9 | **Under-ordering** during a rush | High | Not yet | Forecasting and recommended orders in Release 2 |
-| 10 | **Manager distrust** of recommendations | Medium | Partly | Recommended orders are reviewed and approved by the manager before ordering ([hi-fi mockup](https://github.com/powr-soen-490/powr/commit/681b334)) |
+| 7 | **Cold start:** short or noisy sales history | High | Partly | Stakeholder history covers 2024–2026; [#117 Toast data audit](https://github.com/powr-soen-490/powr/issues/117); baselines tested on 2.6 years of sales for 10 dishes ([PR #200](https://github.com/powr-soen-490/powr/pull/200)). XGBoost in Iteration 6 |
+| 8 | **Onboarding friction** in menu-to-ingredient mapping | High | Attacked | Recipe builder with unit conversion and versioned recipes ([PR #181](https://github.com/powr-soen-490/powr/pull/181)); Menu Mapping page with progress, To do / To check / Done filters and ingredient search ([PR #206](https://github.com/powr-soen-490/powr/pull/206)) |
+| 9 | **Under-ordering** during a rush | High | Partly | Forecast baselines measured ([PR #200](https://github.com/powr-soen-490/powr/pull/200)); pack sizes and order rules per vendor ([PR #203](https://github.com/powr-soen-490/powr/pull/203)). Forecast (U-S #7) and recommended orders with safety stock (U-S #10) in Iterations 6–8 |
+| 10 | **Manager distrust** of recommendations | Medium | Partly | Every quantity can be edited before approval, and the weekly price change is shown per pack ([PR #206](https://github.com/powr-soen-490/powr/pull/206)). A "why" per order line comes with U-S #10 |
+| 11 | **Holidays cut Iteration 7** (Dec 16 – Jan 19), where the forecast, ingredient usage and vendors were planned | High | Attacked | Vendors (U-S #8) and the Dashboard v2 UI were done early in Iteration 5 ([PR #203](https://github.com/powr-soen-490/powr/pull/203), [PR #206](https://github.com/powr-soen-490/powr/pull/206)), so Iteration 7 has less to do |
+| 12 | **Forecast not accurate enough** to save money | High | Partly | Baselines give the bar to beat: 40% WAPE ([[Forecasting: Data Exploration and Baselines]]); success criterion on [[Performance]] |
+| 13 | **Building features the stakeholder doesn't need** | Medium | Attacked | Each story is confirmed with the stakeholder before it starts; on Nov 30 this dropped U-S #2 (multi-user), which he doesn't need |
 
 **1. Restricted POS API access.** This is the main existential risk. Most POS platforms require partner certification or a paid merchant account for API access, and food distributors don't offer open public APIs. Without itemized sales endpoints, the forecasting pipeline receives no data.
 
@@ -23,6 +26,12 @@
 
 **10. Manager distrust.** A kitchen manager used to ordering by feel may ignore automated purchase suggestions.
 
+**11. Holidays.** Iteration 7 spans the winter break and finals, when most of the team works less. Anything late in the chain recipes → forecast → usage → orders delays the recommended orders of Release 2.
+
+**12. Forecast accuracy.** If the forecast is not clearly better than a simple average, the recommended orders save less money than our economic model assumes ([[Economic]]).
+
+**13. Unneeded features.** With one stakeholder, building what we assumed instead of what he needs wastes our limited time.
+
 ***
 
 ### Most Significant Risk & How We Attacked It
@@ -30,7 +39,7 @@ The main existential risk to POWR is POS API access. If we can't retrieve authen
 
 1. **Real data access.** Our stakeholder, Mykonos Grill, upgraded their Toast subscription to enable API access to their live instance (over $1M in sales history, 2024–2026). We use read-only endpoints only, so we never interfere with the restaurant's live operations.
 2. **Secure connection.** Owners connect Toast from the integrations page ([#49](https://github.com/powr-soen-490/powr/issues/49)); credentials are encrypted at rest and the app detects when a token needs reconnecting ([#48](https://github.com/powr-soen-490/powr/issues/48)).
-3. **Vendor-independent design.** All POS access goes through the `POSAdapter` interface ([PR #139](https://github.com/powr-soen-490/powr/pull/139)). `ToastAdapter` is the first implementation and fetches orders, menus and stock ([PR #147](https://github.com/powr-soen-490/powr/pull/147)); Square or Clover can be added as another adapter without touching the rest of the app.
+3. **Vendor-independent design.** All POS access goes through the `POSAdapter` interface ([PR #139](https://github.com/powr-soen-490/powr/pull/139)). `ToastAdapter` is the first implementation and fetches orders and menus ([PR #147](https://github.com/powr-soen-490/powr/pull/147); stock reading was removed in Iteration 5 since inventory was dropped); Square or Clover can be added as another adapter without touching the rest of the app.
 4. **Testable without live access.** Toast is tested against a fake Toast server and recorded responses, so CI never depends on partner access ([834702a](https://github.com/powr-soen-490/powr/commit/834702a), [PR #153](https://github.com/powr-soen-490/powr/pull/153)).
 5. **Decoupled vendor ordering.** The MVP generates recommended order sheets from inventory lists instead of placing orders with food vendors automatically.
 
