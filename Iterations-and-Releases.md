@@ -129,8 +129,6 @@ Planned at the sprint planning meeting on Dec 1 and updated on Dec 2 with the [O
 
 ### Gantt chart and critical path
 
-Target dates, worked out from the blocked-by links on each issue. Red bars are the critical path: [#205](https://github.com/powr-soen-490/powr/issues/205) → [#215](https://github.com/powr-soen-490/powr/issues/215) → [#220](https://github.com/powr-soen-490/powr/issues/220) → [#226](https://github.com/powr-soen-490/powr/issues/226) → [#219](https://github.com/powr-soen-490/powr/issues/219), joined by John's sign-off on the onboarding mockups on Dec 9. There is almost no slack on it, so [#205](https://github.com/powr-soen-490/powr/issues/205) should move to P0.
-
 ```mermaid
 gantt
     title Iteration 6 (Dec 2 – Dec 15): target dates
@@ -167,7 +165,3 @@ gantt
     172 and 174 LLL spikes                :lll, 2026-12-02, 14d
     Review and Iteration6 tag             :milestone, crit, done6, 2026-12-15, 0d
 ```
-
-**Changed since the Dec 1 plan:** U-S #9 vendor marketplace is done ([#186](https://github.com/powr-soen-490/powr/issues/186), [PR #207](https://github.com/powr-soen-490/powr/pull/207)); U-S #6 moved up from Iteration 7; loading states ([#193](https://github.com/powr-soen-490/powr/issues/193)) and the new Home page are not on the Iteration 6 board.
-
-**Then:** Iteration 7 (Dec 16 – Jan 19) is not planned on the board yet; Iteration 8 (Jan 20 – Feb 5) keeps recommended orders per vendor (U-S #10, [#189](https://github.com/powr-soen-490/powr/issues/189)) and the Release 2 package.
