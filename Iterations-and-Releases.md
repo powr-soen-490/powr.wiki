@@ -102,17 +102,29 @@ Official notes: [Iteration 5 release](https://github.com/powr-soen-490/powr/rele
 
 ## Next iteration plan: Iteration 6 (Dec 2 – Dec 15)
 
-Planned and estimated at the sprint planning meeting on Dec 1 (story points, priority and risk are on each issue and the [project board](https://github.com/orgs/powr-soen-490/projects/2)).
+Planned at the sprint planning meeting on Dec 1 and updated on Dec 2 with the [Onboarding v1](https://github.com/powr-soen-490/powr/issues/108) and [Landing page v1](https://github.com/powr-soen-490/powr/issues/31) epics. Items are ordered by priority, then by what blocks what. Story points, priority and owners come from the [project board](https://github.com/orgs/powr-soen-490/projects/2/views/2); sub-issues are in brackets.
 
-| Work | Issues | Owners | Why now |
-|---|---|---|---|
-| U-S #7 14-day forecast: model and backtest, scheduled forecast job and Forecast page | [#73](https://github.com/powr-soen-490/powr/issues/73), [#183](https://github.com/powr-soen-490/powr/issues/183), [#202](https://github.com/powr-soen-490/powr/issues/202) | RedSquirrels, dmoos42, darkexcution | Unblocked by #51; must beat the 40% WAPE baseline ([[Performance]]) |
-| Schema to Alembic migrations, models in `app/models/` | [#204](https://github.com/powr-soen-490/powr/issues/204) | ⟨owner⟩ | Left over from the clean-up (#194) |
-| Onboarding models: users, restaurants and POS connections | [#205](https://github.com/powr-soen-490/powr/issues/205) | ⟨owner⟩ | Prepares a second pilot restaurant |
-| Security: POS credentials per restaurant, trusted client IP, logouts in the database | Release 1 feedback, [LLL #174](https://github.com/powr-soen-490/powr/issues/174) | yassinehajou | Security was our lowest Release 1 score ([[Security]]) |
-| U-S #9 vendor marketplace (review and merge) | [#186](https://github.com/powr-soen-490/powr/issues/186), [PR #207](https://github.com/powr-soen-490/powr/pull/207) | JeremyOroc | Opened at the end of Iteration 5 |
-| New Home page from the earlier Home mockup ("Needs attention" list, KPI cards, two charts), without stock | ⟨issue⟩ | ⟨owner⟩ | The team prefers this design ([[UX and Mockups]]) |
-| Loading states and micro-animations (closes U-S #16) | [#193](https://github.com/powr-soen-490/powr/issues/193) | katzmaria | Finishes Dashboard v2 |
-| LLL spikes | [#172](https://github.com/powr-soen-490/powr/issues/172), [#174](https://github.com/powr-soen-490/powr/issues/174) | Riasy7, yassinehajou | Release 2 Life-Long Learning |
+| # | Priority | Work | Issues | Points | Owners | Blocked by |
+|---|---|---|---|---|---|---|
+| 1 | P0 | U-S #7 14-day dish forecast with XGBoost (in progress) | [#73](https://github.com/powr-soen-490/powr/issues/73) ([#183](https://github.com/powr-soen-490/powr/issues/183), [#202](https://github.com/powr-soen-490/powr/issues/202)) | 8 | RedSquirrels, gabrielshufelt, dmoos42, darkexcution | — |
+| 2 | P0 | Release 1 feedback fixes: POS code quality, security and CI, model selection, frontend, traceability | [#210](https://github.com/powr-soen-490/powr/issues/210), [#211](https://github.com/powr-soen-490/powr/issues/211), [#212](https://github.com/powr-soen-490/powr/issues/212), [#213](https://github.com/powr-soen-490/powr/issues/213), [#214](https://github.com/powr-soen-490/powr/issues/214) | 8 | See each issue | — |
+| 3 | P2* | Onboarding models: users, restaurants and POS connections | [#205](https://github.com/powr-soen-490/powr/issues/205) | 3 | yassinehajou, Riasy7 | — |
+| 4 | P0 | Transactional email service | [#215](https://github.com/powr-soen-490/powr/issues/215) | 2 | dmoos42, darkexcution | [#205](https://github.com/powr-soen-490/powr/issues/205) |
+| 5 | P0 | U-S #24 Onboarding v1 hi-fi mockups | [#218](https://github.com/powr-soen-490/powr/issues/218) ([#223](https://github.com/powr-soen-490/powr/issues/223)) | 3 | gabrielshufelt | [#205](https://github.com/powr-soen-490/powr/issues/205) |
+| 6 | P0 | U-S #17 Control who gets into powr | [#217](https://github.com/powr-soen-490/powr/issues/217) ([#220](https://github.com/powr-soen-490/powr/issues/220)) | 5 | RedSquirrels, katzmaria | [#205](https://github.com/powr-soen-490/powr/issues/205), [#215](https://github.com/powr-soen-490/powr/issues/215) |
+| 7 | P0 | U-S #28 Set up my restaurant in powr | [#219](https://github.com/powr-soen-490/powr/issues/219) ([#226](https://github.com/powr-soen-490/powr/issues/226), [#227](https://github.com/powr-soen-490/powr/issues/227), [#228](https://github.com/powr-soen-490/powr/issues/228)) | 8 | yassinehajou, Riasy7 | [#205](https://github.com/powr-soen-490/powr/issues/205), [#217](https://github.com/powr-soen-490/powr/issues/217), [#218](https://github.com/powr-soen-490/powr/issues/218) |
+| 8 | P0 | U-S #6 Translate dish sales and forecasts into ingredients | [#80](https://github.com/powr-soen-490/powr/issues/80) ([#184](https://github.com/powr-soen-490/powr/issues/184)) | 5 | rol3293, JeremyOroc | Forecasts from [#73](https://github.com/powr-soen-490/powr/issues/73) |
+| 9 | P0 | Move the dashboard to `/app` | [#229](https://github.com/powr-soen-490/powr/issues/229) | 2 | yassinehajou, rol3293 | — |
+| 10 | P1 | U-S #20 Request access from the landing page | [#231](https://github.com/powr-soen-490/powr/issues/231) ([#234](https://github.com/powr-soen-490/powr/issues/234)) | 2 | dmoos42, darkexcution | [#215](https://github.com/powr-soen-490/powr/issues/215), [#220](https://github.com/powr-soen-490/powr/issues/220) |
+| 11 | P1 | Forgot password: emailed reset link | [#216](https://github.com/powr-soen-490/powr/issues/216) | 1 | rol3293, JeremyOroc | [#205](https://github.com/powr-soen-490/powr/issues/205), [#215](https://github.com/powr-soen-490/powr/issues/215) |
+| 12 | P2 | U-S #19 Discover powr on the landing page | [#230](https://github.com/powr-soen-490/powr/issues/230) ([#232](https://github.com/powr-soen-490/powr/issues/232), [#233](https://github.com/powr-soen-490/powr/issues/233)) | 8 | RedSquirrels, gabrielshufelt, fuji2828 | [#229](https://github.com/powr-soen-490/powr/issues/229) |
+| 13 | P2 | Schema to Alembic migrations, models in `app/models/` | [#204](https://github.com/powr-soen-490/powr/issues/204) | 3 | gabrielshufelt | — |
+| 14 | — | LLL spikes | [#172](https://github.com/powr-soen-490/powr/issues/172), [#174](https://github.com/powr-soen-490/powr/issues/174) | — | Riasy7, yassinehajou | — |
 
-**Then:** Iteration 7 (Dec 16 – Jan 19), ingredient usage (U-S #6, [#184](https://github.com/powr-soen-490/powr/issues/184)); Iteration 8 (Jan 20 – Feb 5), recommended orders per vendor (U-S #10, [#189](https://github.com/powr-soen-490/powr/issues/189)) and the Release 2 package.
+**Total: 58 story points** (8 in progress, 50 not started). The LLL spikes are not pointed.
+
+\* [#205](https://github.com/powr-soen-490/powr/issues/205) is P2 on the board, but every Onboarding v1 item depends on it, so it is scheduled early.
+
+**Changed since the Dec 1 plan:** U-S #9 vendor marketplace is done ([#186](https://github.com/powr-soen-490/powr/issues/186), [PR #207](https://github.com/powr-soen-490/powr/pull/207)); U-S #6 moved up from Iteration 7; loading states ([#193](https://github.com/powr-soen-490/powr/issues/193)) and the new Home page are not on the Iteration 6 board.
+
+**Then:** Iteration 7 (Dec 16 – Jan 19) is not planned on the board yet; Iteration 8 (Jan 20 – Feb 5) keeps recommended orders per vendor (U-S #10, [#189](https://github.com/powr-soen-490/powr/issues/189)) and the Release 2 package.
