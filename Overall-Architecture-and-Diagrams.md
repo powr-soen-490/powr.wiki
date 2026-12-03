@@ -1,4 +1,4 @@
-### Status: Updated for Release 2 (Iteration 5, Dec 1)
+### Status: Updated for Release 2 (Iteration 6, Dec 3): domain model and schema redrawn from the code
 The tech stack was finalized in [Issue #2](https://github.com/powr-soen-490/powr/issues/2) (React + FastAPI + PostgreSQL; see the alternatives in [[Infrastructure and tools]]) and the first diagrams were produced in Iteration 1 under [Issue #4 - Spike: System Architecture & Domain Model Design](https://github.com/powr-soen-490/powr/issues/4). They have been updated to reflect what was built for Release 1 and, in [Changes in Release 2](#changes-in-release-2-iteration-5), in Iteration 5:
 
 1. **Domain Model**: the key entities, their attributes, and their associations.
@@ -27,7 +27,7 @@ The course asks us to describe only what changed in existing diagrams. Compared 
 | Accounts | Not in the first schema | `users`, `restaurant_memberships` with a role (`owner`, `kitchen_manager`), `invites`, `eula_acceptances` | U-S #1 and U-S #2 need roles, invitations and a recorded EULA acceptance ([#39](https://github.com/powr-soen-490/powr/issues/39)) |
 | Vendors and ingredients | `vendors`, `ingredients` | Unchanged in Release 1; extended in Release 2 (below) | — |
 
-The Release 1 domain model image below still shows some Iteration 1 names (`POSIntegration`, `POSOrder.subtotal`); the database schema diagram under it reflects the code and will replace it when the image is redrawn.
+The [domain model](#domain-model) and the [database schema](#database-schema-dec-3-2026) below were redrawn on Dec 3, 2026 from the SQL files, so they use these names.
 
 ## Changes in Release 2 (Iteration 5)
 
@@ -42,62 +42,385 @@ What changed in the design while building Iteration 5, compared with Release 1:
 | Unused schema | `pos_integrations` table | Removed | Replaced by `pos_connections` and `pos_credentials`; nothing used it ([PR #201](https://github.com/powr-soen-490/powr/pull/201)) |
 | Forecasting | Planned | Baseline backtest script in `ml/` (seasonal naive and moving average), outside the app | Gives the accuracy XGBoost must beat before the model goes into `modules/forecasting` ([PR #200](https://github.com/powr-soen-490/powr/pull/200)) |
 
-### Release 2 schema: recipes and vendors
+### Database schema (Dec 3, 2026)
 
-Generated from `backend/db/07_recipes.sql` and `backend/db/09_vendors_and_vendor_items.sql` on `master` (Dec 1). Every table also has a `restaurant_id`; composite foreign keys make a recipe line point only at an ingredient of the same restaurant.
+All 24 tables in `backend/db/` on `master`, with their keys and main columns. Every table with a `restaurant_id` belongs to one restaurant, and deleting the restaurant deletes its rows (`ON DELETE CASCADE`). Recipe lines use composite foreign keys on `(id, restaurant_id)`, so a recipe can only point at an ingredient or modifier of the same restaurant. There is no table for customers: orders hold items, quantities, prices and dates only.
 
 ```mermaid
 erDiagram
-    RESTAURANTS ||--o{ MENU_ITEMS : sells
-    MENU_ITEMS ||--o| RECIPES : "has"
-    RECIPES ||--|{ RECIPE_VERSIONS : "changes over time"
+    RESTAURANTS ||--o{ RESTAURANT_MEMBERSHIPS : has
+    USERS ||--o{ RESTAURANT_MEMBERSHIPS : has
+    RESTAURANTS ||--o{ INVITES : sends
+    USERS ||--o{ EULA_ACCEPTANCES : accepts
+    RESTAURANTS ||--o{ POS_CONNECTIONS : "connects (one per provider)"
+    RESTAURANTS ||--o{ SYNC_JOBS : runs
+    RESTAURANTS ||--o{ MENU_ITEMS : has
+    RESTAURANTS ||--o{ MENU_MODIFIERS : has
+    RESTAURANTS ||--o{ SALES_ORDERS : has
+    SALES_ORDERS ||--|{ SALES_ORDER_LINES : contains
+    MENU_ITEMS ||--o| RECIPES : "mapped by"
+    RECIPES ||--|{ RECIPE_VERSIONS : "dated versions"
     RECIPE_VERSIONS ||--o{ RECIPE_LINES : uses
-    RECIPE_VERSIONS ||--o{ RECIPE_MODIFIER_LINES : "adjusts with"
-    MENU_MODIFIERS ||--o{ RECIPE_MODIFIER_LINES : "triggers"
-    INGREDIENTS ||--o{ RECIPE_LINES : "measured in base unit"
-    INGREDIENTS ||--o{ RECIPE_MODIFIER_LINES : "added or removed"
+    RECIPE_VERSIONS ||--o{ RECIPE_MODIFIER_LINES : adjusts
+    MENU_MODIFIERS ||--o{ RECIPE_MODIFIER_LINES : triggers
+    INGREDIENTS ||--o{ RECIPE_LINES : "used in"
+    INGREDIENTS ||--o{ RECIPE_MODIFIER_LINES : "used in"
+    USERS |o--o{ RECIPE_VERSIONS : "created by"
+    RESTAURANTS ||--o{ INGREDIENTS : has
+    RESTAURANTS ||--o{ VENDORS : has
     VENDORS ||--o{ VENDOR_ITEMS : sells
     INGREDIENTS ||--o{ VENDOR_ITEMS : "bought as"
+    MARKETPLACE_VENDORS ||--o{ MARKETPLACE_PRODUCTS : lists
+    MARKETPLACE_VENDORS |o--o{ VENDORS : "copied into"
+    MARKETPLACE_PRODUCTS |o--o{ VENDOR_ITEMS : "copied into"
+
+    RESTAURANTS {
+        uuid id PK
+        varchar name
+        varchar address_line1
+        varchar city
+        varchar region
+        varchar postal_code
+        varchar country "US or CA"
+    }
+    USERS {
+        uuid id PK
+        varchar email UK "lower-case"
+        varchar password_hash "Argon2id"
+    }
+    RESTAURANT_MEMBERSHIPS {
+        uuid id PK
+        uuid user_id FK
+        uuid restaurant_id FK
+        varchar role "owner or kitchen_manager"
+    }
+    INVITES {
+        uuid id PK
+        uuid restaurant_id FK
+        varchar email
+        varchar role
+        varchar token_hash UK
+        timestamptz expires_at
+        timestamptz accepted_at
+        timestamptz revoked_at
+    }
+    EULA_ACCEPTANCES {
+        uuid id PK
+        uuid user_id FK
+        varchar eula_version
+        timestamptz accepted_at
+    }
+    POS_CREDENTIALS {
+        uuid id PK
+        varchar pos_name UK
+        text client_id
+        text client_secret "AES-256-GCM"
+        text access_token "AES-256-GCM"
+        timestamptz expires_at
+        boolean needs_reconnect
+    }
+    POS_CONNECTIONS {
+        uuid id PK
+        uuid restaurant_id FK
+        varchar provider
+        varchar location_id
+        varchar location_name
+    }
+    SYNC_JOBS {
+        uuid id PK
+        uuid restaurant_id FK
+        varchar status "running, failed or done"
+        date start_date
+        date end_date
+        date last_completed_date "resume bookmark"
+        int orders_imported
+        int items_imported
+    }
+    MENU_ITEMS {
+        uuid id PK
+        uuid restaurant_id FK
+        varchar pos_item_id
+        varchar name
+        numeric price
+        boolean is_active
+    }
+    MENU_MODIFIERS {
+        uuid id PK
+        uuid restaurant_id FK
+        varchar pos_modifier_id
+        varchar name
+        varchar group_name
+        numeric price
+    }
+    SALES_ORDERS {
+        uuid id PK
+        uuid restaurant_id FK
+        varchar pos_order_id
+        date business_date
+        timestamptz opened_at
+    }
+    SALES_ORDER_LINES {
+        uuid id PK
+        uuid sales_order_id FK
+        varchar pos_item_id
+        varchar item_name
+        numeric quantity
+        numeric price
+        jsonb modifiers
+        boolean is_voided
+    }
+    RECIPES {
+        uuid id PK
+        uuid menu_item_id FK
+    }
     RECIPE_VERSIONS {
-        uuid id
+        uuid id PK
+        uuid recipe_id FK
         timestamptz effective_from
         varchar menu_item_name
         numeric menu_item_price
+        uuid created_by FK
     }
     RECIPE_LINES {
+        uuid id PK
+        uuid recipe_version_id FK
+        uuid ingredient_id FK
         numeric quantity "base unit"
         numeric entered_quantity
         varchar entered_unit
     }
     RECIPE_MODIFIER_LINES {
+        uuid id PK
+        uuid recipe_version_id FK
+        uuid menu_modifier_id FK
+        uuid ingredient_id FK
         varchar effect "add or remove"
         numeric quantity "base unit"
     }
     INGREDIENTS {
+        uuid id PK
+        uuid restaurant_id FK
         varchar name
-        varchar kind
-        varchar base_unit "g, mL or each"
+        varchar kind "mass, volume or count"
+        varchar base_unit "g, ml or each"
+        numeric pack_size
+        numeric pack_price
         boolean is_active
     }
     VENDORS {
+        uuid id PK
+        uuid restaurant_id FK
         varchar name
         numeric order_minimum_amount
+        int lead_time_days
         int_array delivery_weekdays
         time order_cutoff_time
-        varchar source
+        uuid marketplace_vendor_id FK
     }
     VENDOR_ITEMS {
+        uuid id PK
+        uuid vendor_id FK
+        uuid ingredient_id FK
         varchar pack_description
         numeric pack_size_base_unit
         numeric price_per_pack
         boolean is_preferred "one per ingredient"
+        uuid marketplace_product_id FK
+    }
+    MARKETPLACE_VENDORS {
+        uuid id PK
+        varchar slug UK
+        varchar name
+        varchar city
+        text_array delivery_postal_prefixes
+        int_array delivery_weekdays
+    }
+    MARKETPLACE_PRODUCTS {
+        uuid id PK
+        uuid marketplace_vendor_id FK
+        varchar sku
+        varchar product_name
+        numeric pack_size_base_unit
+        numeric price_per_pack
+        varchar price_source
+    }
+    MARKETPLACE_REFERENCE_PRICES {
+        uuid id PK
+        varchar ingredient_name
+        numeric price_low
+        numeric price_high
+        varchar market_name
+        date reported_on
     }
 ```
 
 ## Domain Model
-<p align="center">
-  <img width="820" alt="Domain model" src="https://github.com/user-attachments/assets/30e74ef5-64ea-4b6b-96b8-7fc4b5ea2c8f" />
-</p>
+
+Redrawn on Dec 3, 2026 from the SQL files in `backend/db/` on `master`, so it uses the names in the code (`PosConnection`, `SalesOrder`, `MenuModifier`, `SyncJob`). It replaces the Release 1 image, which still showed Iteration 1 names (`POSIntegration`, `POSOrder.subtotal`). Every class except `User`, `EulaAcceptance`, `PosCredential` and the three marketplace classes belongs to one `Restaurant`, and every query filters by it.
+
+```mermaid
+classDiagram
+    direction LR
+
+    class Restaurant {
+        name
+        address
+    }
+    class User {
+        email
+        passwordHash
+    }
+    class RestaurantMembership {
+        role is owner or kitchen_manager
+    }
+    class Invite {
+        email
+        role
+        tokenHash
+        expiresAt
+        acceptedAt
+        revokedAt
+    }
+    class EulaAcceptance {
+        eulaVersion
+        acceptedAt
+    }
+
+    class PosConnection {
+        provider
+        locationId
+        locationName
+    }
+    class PosCredential {
+        posName
+        clientId
+        clientSecret, encrypted
+        accessToken, encrypted
+        expiresAt
+        needsReconnect
+    }
+    class SyncJob {
+        status is running, failed or done
+        startDate
+        endDate
+        lastCompletedDate, resume bookmark
+        ordersImported
+        itemsImported
+    }
+    class MenuItem {
+        posItemId
+        name
+        price
+        isActive
+    }
+    class MenuModifier {
+        posModifierId
+        name
+        groupName
+        price
+    }
+    class SalesOrder {
+        posOrderId
+        businessDate
+        openedAt
+    }
+    class SalesOrderLine {
+        posItemId
+        itemName
+        quantity
+        price
+        modifiers
+        isVoided
+    }
+
+    class Recipe
+    class RecipeVersion {
+        effectiveFrom
+        menuItemName
+        menuItemPrice
+    }
+    class RecipeLine {
+        quantity in base unit
+        enteredQuantity
+        enteredUnit
+    }
+    class RecipeModifierLine {
+        effect is add or remove
+        quantity in base unit
+    }
+    class Ingredient {
+        name
+        kind is mass, volume or count
+        baseUnit is g, ml or each
+        packSize
+        packPrice
+        isActive
+    }
+
+    class Vendor {
+        name
+        orderMinimum
+        leadTimeDays
+        deliveryWeekdays
+        orderCutoff
+    }
+    class VendorItem {
+        packDescription
+        packSizeBaseUnit
+        pricePerPack
+        isPreferred
+    }
+    class MarketplaceVendor {
+        name
+        city
+        deliveryPostalPrefixes
+        deliveryWeekdays
+    }
+    class MarketplaceProduct {
+        sku
+        productName
+        packSizeBaseUnit
+        pricePerPack
+        priceSource
+    }
+    class MarketplaceReferencePrice {
+        ingredientName
+        priceLow
+        priceHigh
+        marketName
+        reportedOn
+    }
+
+    User "1" -- "*" RestaurantMembership
+    Restaurant "1" -- "*" RestaurantMembership
+    Restaurant "1" -- "*" Invite
+    User "1" -- "*" EulaAcceptance
+
+    Restaurant "1" -- "0..1" PosConnection : Toast today
+    PosConnection ..> PosCredential : signs in with
+    Restaurant "1" -- "*" SyncJob : imports
+    Restaurant "1" -- "*" MenuItem
+    Restaurant "1" -- "*" MenuModifier
+    Restaurant "1" -- "*" SalesOrder
+    SalesOrder "1" *-- "1..*" SalesOrderLine
+    SalesOrderLine ..> MenuItem : matched by posItemId
+
+    MenuItem "1" -- "0..1" Recipe
+    Recipe "1" *-- "1..*" RecipeVersion : dated
+    RecipeVersion "1" *-- "*" RecipeLine
+    RecipeVersion "1" *-- "*" RecipeModifierLine
+    RecipeLine "*" --> "1" Ingredient
+    RecipeModifierLine "*" --> "1" Ingredient
+    RecipeModifierLine "*" --> "1" MenuModifier
+
+    Restaurant "1" -- "*" Ingredient
+    Restaurant "1" -- "*" Vendor
+    Vendor "1" *-- "*" VendorItem
+    VendorItem "*" --> "1" Ingredient
+    Vendor "*" ..> "0..1" MarketplaceVendor : copied from
+    VendorItem "*" ..> "0..1" MarketplaceProduct : copied from
+    MarketplaceVendor "1" *-- "*" MarketplaceProduct
+```
 
 The domain model has three groups of entities:
 
@@ -108,7 +431,7 @@ The domain model has three groups of entities:
 
 No customer data is part of the model: orders hold items, quantities, prices and dates only.
 
-### Current database schema (Release 1)
+### Database schema at Release 1 (image, Dec 1)
 <img height="2000" alt="Untitled" src="https://github.com/user-attachments/assets/ec164126-dc34-4a8a-ac6f-23bc12882fb1" />
 
 
