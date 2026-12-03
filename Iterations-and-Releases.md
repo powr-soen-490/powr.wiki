@@ -102,7 +102,9 @@ Official notes: [Iteration 5 release](https://github.com/powr-soen-490/powr/rele
 
 ## Next iteration plan: Iteration 6 (Dec 2 – Dec 15)
 
-Planned at the sprint planning meeting on Dec 1 and updated on Dec 2 with the [Onboarding v1](https://github.com/powr-soen-490/powr/issues/108) and [Landing page v1](https://github.com/powr-soen-490/powr/issues/31) epics. Items are ordered by priority, then by what blocks what. Story points, priority and owners come from the [project board](https://github.com/orgs/powr-soen-490/projects/2/views/2); sub-issues are in brackets.
+Planned at the sprint planning meeting on Dec 1 and updated on Dec 2 with the [Onboarding v1](https://github.com/powr-soen-490/powr/issues/108) and [Landing page v1](https://github.com/powr-soen-490/powr/issues/31) epics. Items are ordered by priority, then by what blocks what; the timeline and critical path below show when each one should land. Story points, priority and owners come from the [project board](https://github.com/orgs/powr-soen-490/projects/2/views/2); sub-issues are in brackets.
+
+### Prioritized plan
 
 | # | Priority | Work | Issues | Points | Owners | Blocked by |
 |---|---|---|---|---|---|---|
@@ -124,6 +126,22 @@ Planned at the sprint planning meeting on Dec 1 and updated on Dec 2 with the [O
 **Total: 58 story points** (8 in progress, 50 not started). The LLL spikes are not pointed.
 
 \* [#205](https://github.com/powr-soen-490/powr/issues/205) is P2 on the board, but every Onboarding v1 item depends on it, so it is scheduled early.
+
+### Timeline (target dates)
+
+| Dates | Focus | Work |
+|---|---|---|
+| Dec 2 – 4 | Unblock everything | [#205](https://github.com/powr-soen-490/powr/issues/205) onboarding models (starts first: it blocks the whole Onboarding v1 epic), [#229](https://github.com/powr-soen-490/powr/issues/229) dashboard to `/app`, Release 1 feedback fixes ([#210](https://github.com/powr-soen-490/powr/issues/210)–[#214](https://github.com/powr-soen-490/powr/issues/214)), forecast model and backtest ([#183](https://github.com/powr-soen-490/powr/issues/183)) |
+| Dec 5 – 9 | Foundations and mockups | [#215](https://github.com/powr-soen-490/powr/issues/215) email service; onboarding mockups ([#223](https://github.com/powr-soen-490/powr/issues/223)) and landing page mockup ([#232](https://github.com/powr-soen-490/powr/issues/232)), both signed off by John by **Dec 9**; forecast job and page ([#202](https://github.com/powr-soen-490/powr/issues/202)); ingredient usage ([#184](https://github.com/powr-soen-490/powr/issues/184)) on top of the forecasts; backend parts of [#227](https://github.com/powr-soen-490/powr/issues/227) and [#228](https://github.com/powr-soen-490/powr/issues/228), which don't need invites |
+| Dec 10 – 15 | Build and finish | [#220](https://github.com/powr-soen-490/powr/issues/220) access requests, then [#226](https://github.com/powr-soen-490/powr/issues/226) account and restaurant steps; [#219](https://github.com/powr-soen-490/powr/issues/219) wrap-up and demo; [#234](https://github.com/powr-soen-490/powr/issues/234) request access form; [#216](https://github.com/powr-soen-490/powr/issues/216) forgot password; [#233](https://github.com/powr-soen-490/powr/issues/233) landing page build; [#204](https://github.com/powr-soen-490/powr/issues/204) Alembic; LLL spikes. **Dec 15:** review, stakeholder sign-offs and the `Iteration6` tag |
+
+### Critical path
+
+[#205](https://github.com/powr-soen-490/powr/issues/205) models → [#215](https://github.com/powr-soen-490/powr/issues/215) email → [#220](https://github.com/powr-soen-490/powr/issues/220) access requests and invite links → [#226](https://github.com/powr-soen-490/powr/issues/226) account from invite → [#219](https://github.com/powr-soen-490/powr/issues/219) demo and sign-off
+
+- A second branch joins it: the onboarding mockups ([#223](https://github.com/powr-soen-490/powr/issues/223)) must be signed off by Dec 9, or the [#219](https://github.com/powr-soen-490/powr/issues/219) screens can't be built in time.
+- There is almost no slack: a slip on [#205](https://github.com/powr-soen-490/powr/issues/205) or [#215](https://github.com/powr-soen-490/powr/issues/215) pushes U-S #28 (8 points) out of the iteration. To protect it, the backend parts of [#227](https://github.com/powr-soen-490/powr/issues/227) and [#228](https://github.com/powr-soen-490/powr/issues/228) start early, and [#205](https://github.com/powr-soen-490/powr/issues/205) should move to P0.
+- Off the critical path: the landing page ([#229](https://github.com/powr-soen-490/powr/issues/229) → [#232](https://github.com/powr-soen-490/powr/issues/232) → [#233](https://github.com/powr-soen-490/powr/issues/233)) and ingredient usage ([#184](https://github.com/powr-soen-490/powr/issues/184)) can slip a few days without blocking anything else.
 
 **Changed since the Dec 1 plan:** U-S #9 vendor marketplace is done ([#186](https://github.com/powr-soen-490/powr/issues/186), [PR #207](https://github.com/powr-soen-490/powr/pull/207)); U-S #6 moved up from Iteration 7; loading states ([#193](https://github.com/powr-soen-490/powr/issues/193)) and the new Home page are not on the Iteration 6 board.
 
