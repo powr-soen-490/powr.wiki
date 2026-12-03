@@ -1,4 +1,4 @@
-This page shows how the dashboard was designed and how it evolved: from requirements, to rough sketches, to design foundations, to the first clickable mockups (Dashboard v1, Release 1), and how stakeholder feedback and the Iteration 5 design work turned it into Dashboard v2.
+This page shows how the dashboard was designed and how it evolved: from requirements, to rough sketches, to design foundations, to the first clickable mockups (Dashboard v1, Release 1), and how stakeholder feedback and the Iteration 5 design work turned it into Dashboard v2. It also covers the mockups of the public landing page (U-S #19), designed in Iteration 6.
 
 ## Design process
 
@@ -13,6 +13,7 @@ This page shows how the dashboard was designed and how it evolved: from requirem
 | 7. Hi-fi mockups in Canva | Redesigned every screen with the POWR brand, real Mykonos Grill menu items, and stakeholder feedback (e.g. marking Toast extras such as soda as "Not an ingredient"); added a 3-step onboarding (sign up, connect Toast, map best sellers) | Nov 2026 | [Canva design](https://www.canva.com/d/hZ3DfgDPUiAvLcl), [`docs/design/mockups/`](https://github.com/powr-soen-490/powr/tree/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/mockups) |
 | 8. Design meeting | Brand identity and in/out/later decisions for Dashboard v2, from the Canva mockups and the stakeholder's feedback | Nov 19 (Iteration 5) | [#190](https://github.com/powr-soen-490/powr/issues/190), [[Brand Identity]], Meeting 8 in [[Meeting Minutes]] |
 | 9. Dashboard v2 built | The redesign implemented in the app: brand on every page, accessible dark theme, no stock, price changes, pictures | Dec 1 (Iteration 5) | [#192](https://github.com/powr-soen-490/powr/issues/192), [PR #206](https://github.com/powr-soen-490/powr/pull/206) |
+| 10. Landing page mockups | Mockups of the public page at `/`: competitor copy research, three design references, a Claude Design canvas built on the powr design system, exported to PNG | Dec 3 (Iteration 6) | [#230](https://github.com/powr-soen-490/powr/issues/230), [PR #235](https://github.com/powr-soen-490/powr/pull/235), [below](#landing-page-mockups-u-s-19) |
 
 The hi-fi mockups are React components rather than static images, so the stakeholder can click through them on staging: https://powr-rho.vercel.app
 
@@ -144,6 +145,46 @@ The latest design for every screen. Source: [Canva design](https://www.canva.com
 
 After building Dashboard v2, the team decided the earlier version works better for Home (clearer "Needs attention" list and KPI cards), so Home is reworked in Iteration 6 (see [Next](#next)).
 
+## Landing page mockups (U-S #19)
+
+Mockups of the public landing page at `/` for U-S #19 ([#230](https://github.com/powr-soen-490/powr/issues/230)): one scroll that tells John what powr does so he can request access. They were designed on Dec 3 (Iteration 6) on a Claude Design canvas, with the **powr design system** (forest green `#004737`, Geist Light headlines, Inter body text, the chef's-hat wordmark), and added to the repository in [PR #235](https://github.com/powr-soen-490/powr/pull/235). Files: [`docs/design/mockups/landing-page/`](https://github.com/powr-soen-490/powr/tree/f03f444646e27b716fe9b6ce2759c16c21da5a7a/docs/design/mockups/landing-page) (PNGs, the canvas source in `source/`, and `export_pngs.py` to export the PNGs again).
+
+Note: the landing page uses the powr design system, not the Dashboard v2 colours and fonts on [[Brand Identity]] (Prussian blue, Montserrat). The team should decide whether the app follows.
+
+### How we got there
+
+| Step | What we did |
+|---|---|
+| Copy research | Studied the home pages of five food-waste tools: Winnow, Leanpath, Orbisk, KITRO and ClearCOGS. They lead with savings in short two-part headlines, open with a waste statistic, and most of them measure waste at the bin with cameras or scales. powr's angle is to stop waste earlier, at the order, from Toast data, with no hardware: hence the headline **"Stop food waste before it's ordered."** |
+| References | Hero: "Hero Section 1" by Méschac Irung (21st.dev, Tailark): announcement pill, light centred headline, two buttons, a framed product screenshot that fades out, and a sticky top bar. From lapa.ninja: **Mill** (deep green bands on cream), **Sunday** (restaurant tech: a product shot plus one big number) and **REKKI** (ordering for chefs and suppliers: product cards with thin borders). |
+| One sourced stat | 11% of U.S. restaurant and foodservice sales became surplus food in 2024, about $156 billion ([ReFED, foodservice fact sheet, 2024 data](https://refed.org/uploads/by-sector-foodservice-1.pdf)). Note that [[Economic]] still quotes ReFED's older $162B estimate. |
+| No results claims | powr has not measured how much waste it prevents yet, so the page makes no savings or accuracy claims; the dashboard screenshot uses a made-up restaurant (Olive Street Kitchen) and mock Toast data, never Mykonos Grill's sales. |
+
+### What the page shows
+
+| Section | Content |
+|---|---|
+| Sticky top bar | Logo, Features, About, EN/FR toggle (placeholder until the French copy), Log in, Request access. Signed-in visitors see **Profile** (Dashboard, Log out) instead of Log in |
+| Hero | "Stop food waste before it's ordered.", Request access and See how it works buttons, and the dashboard screenshot |
+| The problem | "Most kitchens still order by habit." with the ReFED stat |
+| How it works | 3 steps: Connect Toast, Map your recipes, Approve your orders |
+| Features | 4 cards, Release 2 features only: 14-day dish forecast, Recipe builder, Recommended orders, Vendors and prices |
+| About us | Mission, the SOEN 490 context, the team by role with GitHub handles, and a placeholder for John's quote (shown only with his written OK) |
+| Request access | The U-S #20 form ([#231](https://github.com/powr-soen-490/powr/issues/231)): name, email, restaurant, city, POS (Toast or other), website and note (optional) |
+| Footer | EULA, privacy, GitHub, powrcapstone@gmail.com, and "no third-party trackers, no cookie banner" |
+
+Click a screen to see it full size.
+
+| Desktop (1440 px) | Phone (390 px) |
+|---|---|
+| <a href="https://github.com/powr-soen-490/powr/blob/f03f444646e27b716fe9b6ce2759c16c21da5a7a/docs/design/mockups/landing-page/01-landing-page-desktop.png"><img width="480" alt="Landing page, desktop" src="https://github.com/powr-soen-490/powr/blob/f03f444646e27b716fe9b6ce2759c16c21da5a7a/docs/design/mockups/landing-page/01-landing-page-desktop.png?raw=true" /></a> | <a href="https://github.com/powr-soen-490/powr/blob/f03f444646e27b716fe9b6ce2759c16c21da5a7a/docs/design/mockups/landing-page/02-landing-page-mobile.png"><img width="220" alt="Landing page, phone" src="https://github.com/powr-soen-490/powr/blob/f03f444646e27b716fe9b6ce2759c16c21da5a7a/docs/design/mockups/landing-page/02-landing-page-mobile.png?raw=true" /></a> |
+
+| Hero dashboard (mock Toast data) | Top bar, signed in |
+|---|---|
+| <a href="https://github.com/powr-soen-490/powr/blob/f03f444646e27b716fe9b6ce2759c16c21da5a7a/docs/design/mockups/landing-page/03-hero-dashboard.png"><img width="480" alt="Hero dashboard screenshot" src="https://github.com/powr-soen-490/powr/blob/f03f444646e27b716fe9b6ce2759c16c21da5a7a/docs/design/mockups/landing-page/03-hero-dashboard.png?raw=true" /></a> | <a href="https://github.com/powr-soen-490/powr/blob/f03f444646e27b716fe9b6ce2759c16c21da5a7a/docs/design/mockups/landing-page/04-top-bar-signed-in.png"><img width="480" alt="Top bar for a signed-in visitor" src="https://github.com/powr-soen-490/powr/blob/f03f444646e27b716fe9b6ce2759c16c21da5a7a/docs/design/mockups/landing-page/04-top-bar-signed-in.png?raw=true" /></a> |
+
+**Open items:** John's written OK for his quote; the French copy; whether the signed-in top bar should still show "Request access" (#230 only swaps "Log in" for "Profile").
+
 ## Brand identity
 
 The colours, fonts, logo, icons and writing rules behind these mockups, and the problems with the Release 1 dashboard that they fix, are on [[Brand Identity]] (full proposal: [`docs/design/brand/`](https://github.com/powr-soen-490/powr/tree/5aa431aff9ea0c8d258ecb6730b8ca1c59755ae1/docs/design/brand)).
@@ -216,5 +257,6 @@ The team prefers the **earlier Home mockup** below to the Home built in Dashboar
 
 ### Also planned
 * **Loading states and micro-animations** ([#193](https://github.com/powr-soen-490/powr/issues/193)): skeletons instead of blank areas, and subtle animations that respect the system's reduced-motion setting. This closes U-S #16 ([#191](https://github.com/powr-soen-490/powr/issues/191)).
+* **Landing page built from the mockups:** U-S #19 ([#230](https://github.com/powr-soen-490/powr/issues/230)) in English and French with react-i18next, and its request access form, U-S #20 ([#231](https://github.com/powr-soen-490/powr/issues/231)), before the post-Release 2 outreach.
 * **Real data on every page:** Forecast and Recommended Orders still use sample data until the forecast (U-S #7), ingredient usage (U-S #6) and recommended orders (U-S #10) are built in Iterations 6 to 8.
 * **Stakeholder review of Dashboard v2** at the next meeting, recorded in [[Meeting Minutes]].
