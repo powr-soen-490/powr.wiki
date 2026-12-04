@@ -122,7 +122,7 @@ Render's free service may sleep when idle, so the first request can take about a
 4. The staging verification workflow waits for `/health` to report the deployed commit, checks that the API and database are healthy, and checks that the frontend responds.
 5. The GitHub `staging` environment records the workflow deployment. For a tagged release, the workflow adds the deployment version, commit, environment, UTC date, outcome, and run link to the corresponding GitHub Release.
 
-**Rollout note (updated November 27, 2026):** The automated `master` deployment and verification flow has been active since [PR #141](https://github.com/powr-soen-490/powr/pull/141) was merged on October 28, 2026. Of the 21 `deploy-staging` runs so far, 16 passed, including the final Release 1 commit. The 5 failures ([run 9](https://github.com/powr-soen-490/powr/actions/runs/42938005699), [10](https://github.com/powr-soen-490/powr/actions/runs/42951875542), [11](https://github.com/powr-soen-490/powr/actions/runs/43802083934), [18](https://github.com/powr-soen-490/powr/actions/runs/44124265632), [21](https://github.com/powr-soen-490/powr/actions/runs/44446013783)) all ran about 10 minutes, the length of the "Wait for the backend to serve this commit" step: Render did not serve the new commit in time. None of the 5 changed backend code, and the next merge deployed normally each time. Cause still to investigate: Render may skip or delay a rebuild when the backend didn't change.
+**Rollout note (updated December 3, 2026):** Staging deployments succeeded on November 16 ([run 43971161480](https://github.com/powr-soen-490/powr/actions/runs/43971161480), commit `24404ce705cf62b8a066f80a7a8faa5ad4df22b7`) and November 17 ([run 44181955114](https://github.com/powr-soen-490/powr/actions/runs/44181955114), commit `1cd5806ece76cad0ed5e467deb2b34bf1999fb91`), including the final Release 1 deployment.
 
 ### Release 1 deployment record
 
@@ -136,7 +136,7 @@ Render's free service may sleep when idle, so the first request can take about a
 | Verification run | [deploy-staging #20](https://github.com/powr-soen-490/powr/actions/runs/44181955114) |
 | Stakeholder demo and sign-off | Nov 17, 2026 (Meeting 7 in [[Meeting Minutes]]) |
 
-The `Release1` tag points to an earlier commit (Nov 13); the record above is the version that was demoed and signed off. From Release 2 on, tag each release `v*` on its final commit so the workflow writes this record into the GitHub Release automatically.
+The `Release1` tag now points to the final November 17 commit recorded above. From Release 2 on, tag each release `v*` on its final commit so the workflow writes this record into the GitHub Release automatically.
 
 ### Secrets and deployment configuration
 
