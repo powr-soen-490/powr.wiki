@@ -21,6 +21,16 @@ We compared two 14-day forecasts using 12 weekly historical starting points:
 
 Lower WAPE is better. These are preliminary results, not an XGBoost comparison.
 
-
-## As of november 29 : 
+## As of November 29 : 
 <img width="559" height="379" alt="image" src="https://github.com/user-attachments/assets/558d248b-9443-44b4-b2d5-bbeed01bbadb" />
+
+## Ingredient forecast (issue #184)
+
+The ingredient forecast is built from the dish forecast. For each day, every dish's **P10**, **P50** and **P90** is multiplied by the grams per plate in its recipe, and the results are added up per ingredient. Extras from modifiers use each dish's average over the **28 days** before the forecast starts.
+
+> [!WARNING]
+> **Known limit: the band is too wide.**
+> Adding up the dishes' P10s (and P90s) assumes every dish has a slow (or busy) day at the same time, which rarely happens. So an ingredient's real likely range is narrower than the page shows. The middle estimate (**P50**) is not affected.
+> A narrower band would need a forecast of all dishes together, which the current dish model doesn't give.
+
+Details: [`docs/development/ingredient-usage.md`](https://github.com/powr-soen-490/powr/blob/master/docs/development/ingredient-usage.md)
