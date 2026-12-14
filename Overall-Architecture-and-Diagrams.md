@@ -1,4 +1,4 @@
-### Status: Updated for Release 2 (Iteration 6, Dec 3): domain model and schema redrawn from the code
+### Status: Updated for Release 2 (Iteration 6, Dec 14): domain model and schema redrawn from the code on Dec 3; Iteration 6 changes listed in [Changes in Release 2 (Iteration 6)](#changes-in-release-2-iteration-6)
 The tech stack was finalized in [Issue #2](https://github.com/powr-soen-490/powr/issues/2) (React + FastAPI + PostgreSQL; see the alternatives in [[Infrastructure and tools]]) and the first diagrams were produced in Iteration 1 under [Issue #4 - Spike: System Architecture & Domain Model Design](https://github.com/powr-soen-490/powr/issues/4). They have been updated to reflect what was built for Release 1 and, in [Changes in Release 2](#changes-in-release-2-iteration-5), in Iteration 5:
 
 1. **Domain Model**: the key entities, their attributes, and their associations.
@@ -41,6 +41,21 @@ What changed in the design while building Iteration 5, compared with Release 1:
 | Accounts | Sign-up and login SQL in the router | A `modules/auth` service and repository; invite links built (hashed, one-time, rate-limited) | Routers must not hold SQL ([PR #201](https://github.com/powr-soen-490/powr/pull/201)); multi-user was then dropped by the stakeholder, so no page uses invites (U-S #2 not planned) |
 | Unused schema | `pos_integrations` table | Removed | Replaced by `pos_connections` and `pos_credentials`; nothing used it ([PR #201](https://github.com/powr-soen-490/powr/pull/201)) |
 | Forecasting | Planned | Baseline backtest script in `ml/` (seasonal naive and moving average), outside the app | Gives the accuracy XGBoost must beat before the model goes into `modules/forecasting` ([PR #200](https://github.com/powr-soen-490/powr/pull/200)) |
+
+## Changes in Release 2 (Iteration 6)
+
+What changed in the design while building Iteration 6 (Dec 2 – Dec 15), compared with Iteration 5. The [database schema](#database-schema-dec-3-2026) image is from Dec 3, so the new tables below are not in it yet.
+
+| Area | Iteration 5 | Iteration 6 (built) | Why it changed |
+|---|---|---|---|
+| Accounts and restaurants | Sign-up created the user and the restaurant together | Sign-up creates only the user; a restaurant is added in the setup flow. A session has a *current restaurant* (none, or one of the user's memberships). New `restaurants` module: create, list, details, address, members, archive (`archived_at`, never deleted). `restaurant_onboarding_progress` remembers the setup steps | One account can belong to several restaurants, and an archived restaurant must keep its history ([PR #246](https://github.com/powr-soen-490/powr/pull/246), [PR #254](https://github.com/powr-soen-490/powr/pull/254)) |
+| POS logins | One shared `pos_credentials` login | Each restaurant's login is stored, encrypted, on its own row of `pos_connections`; the POS service was split into `credential_service`, `connection_service`, `sales_service` and `import_service` | Release 1 feedback: credentials were not scoped by restaurant, and the service was past 500 lines ([PR #246](https://github.com/powr-soen-490/powr/pull/246), [PR #255](https://github.com/powr-soen-490/powr/pull/255)) |
+| Security state | Failed logins and logouts kept in memory | `failed_login_attempts` and `revoked_sessions` tables; `users.session_version` ends every session after a password reset | Limits and logouts must survive a restart and be shared across workers ([PR #243](https://github.com/powr-soen-490/powr/pull/243), [PR #252](https://github.com/powr-soen-490/powr/pull/252)) |
+| Email | None | `modules/email`: `send_email(to, template, data)` with templates in the repository; Resend in staging, a fake sender that records emails in tests | Password reset and invites need to email a link; a failed email must not fail the request ([PR #250](https://github.com/powr-soen-490/powr/pull/250)) |
+| Password reset | None | `password_reset_tokens` (hashed, 1 hour, one use) and `password_reset_limits` | Users locked out of their account had no way back in ([PR #252](https://github.com/powr-soen-490/powr/pull/252)) |
+| Joining powr | Anyone could sign up and create a restaurant | `access_requests` and the `access_requests` module: the powr team invites owners, and approves or declines requests. Team pages need `users.is_platform_admin` and answer 404 to everyone else | The stakeholder wants the powr team to approve every restaurant during the pilot ([PR #257](https://github.com/powr-soen-490/powr/pull/257)) |
+| Forecasting | Baseline script in `ml/`, outside the app | `modules/forecasting`: one XGBoost model per dish, calendar and lag features, a restaurant-wide holiday multiplier learned from earlier years, a backtest against the baselines, saved `forecast_runs` and `dish_forecasts`. `forecast_schedules` (daily or weekly) is run by a separate worker process (`powr-forecast-staging` in `infra/render.yaml`) | Forecasts must be ready when the manager opens the app, without slowing down API requests ([PR #247](https://github.com/powr-soen-490/powr/pull/247), [PR #251](https://github.com/powr-soen-490/powr/pull/251)) |
+| Frontend | Dashboard v2 at `/` | Dashboard v3 (new brand, setup flow) moved to `/app`; a public landing page at `/` in English and French (react-i18next); pages split into components under the 500-line limit | Release 1 feedback and the landing-page mockups ([PR #245](https://github.com/powr-soen-490/powr/pull/245), [PR #248](https://github.com/powr-soen-490/powr/pull/248), [PR #259](https://github.com/powr-soen-490/powr/pull/259), [PR #242](https://github.com/powr-soen-490/powr/pull/242), [PR #256](https://github.com/powr-soen-490/powr/pull/256)) |
 
 ### Database schema (Dec 3, 2026)
 
@@ -443,10 +458,12 @@ No customer data is part of the model: orders hold items, quantities, prices and
 | Component | Technology | Responsibility | Where in the code |
 |---|---|---|---|
 | Web app | React + TypeScript (Vite), hosted on Vercel | Pages for sign-up, Toast connection, sales import and the dashboard; calls the API under `/api/*` | `frontend/src/` |
-| API | FastAPI (Python 3.12), hosted on Render | Authentication, restaurant scoping, POS connection, sales import, sales summary; since Iteration 5, recipes and ingredients (`/api/menu-items`, `/api/ingredients`) and vendors (`/api/vendors`, CSV import) | `backend/app/api/`, `backend/app/modules/` (`auth`, `pos`, `recipes`, `vendors`, `invites`) |
+| API | FastAPI (Python 3.12), hosted on Render | Authentication, restaurant scoping, POS connection, sales import, sales summary; since Iteration 5, recipes and ingredients (`/api/menu-items`, `/api/ingredients`) and vendors (`/api/vendors`, CSV import); since Iteration 6, restaurants, password reset, access requests (powr team only) and forecasts | `backend/app/api/`, `backend/app/modules/` (`auth`, `pos`, `recipes`, `vendors`, `marketplace`, `invites`, `restaurants`, `access_requests`, `email`, `forecasting`) |
 | Background import | Runs inside the API process | Fetches Toast orders one business day at a time and saves a bookmark after each day | `modules/pos/import_service.py` |
 | POS integration layer | `PosAdapter` + `ToastAdapter` | Talks to Toast (login, token reuse, paging, retries) and returns internal models only | `backend/app/integrations/pos/` |
 | Database | PostgreSQL 16 on Neon | Accounts, POS connections, imported menus and sales, import jobs, recipes, vendors and vendor items | `backend/db/` (scripts applied on every start) |
+| Forecast worker (Iteration 6) | Separate Render worker running `modules/forecasting/scheduler.py` | Runs each restaurant's daily or weekly forecast schedule and saves the results; needs a paid Render plan, so it is not running on staging yet ([[Budget]]) | `backend/app/modules/forecasting/`, `infra/render.yaml` |
+| Email (Iteration 6) | Resend | Sends password-reset, invite and access-request emails | `backend/app/modules/email/`, `backend/app/integrations/email/` |
 | Feature flags | Flagsmith | Turns features on or off per environment without a deploy | `core/feature_flags.py`, `FeatureFlagsProvider.tsx` |
 | External: Toast API | REST, OAuth client credentials | Source of menus and orders | — |
 
@@ -457,7 +474,7 @@ No customer data is part of the model: orders hold items, quantities, prices and
 4. Imports run in the background: the user starts one, the API returns immediately, and the page polls the import's status.
 5. Every merge to `master` deploys the API to Render and the web app to Vercel; a workflow then checks `/health` on staging ([[Deployment Plan and Infrastructure]]).
 
-**Built in Iteration 5:** the recipes module (U-S #5) and the vendors module (U-S #8). **Planned:** ingredient usage (U-S #6) and a forecasting module that trains an XGBoost model and writes 14-day forecasts from a scheduled job (U-S #7, [#183](https://github.com/powr-soen-490/powr/issues/183), [#202](https://github.com/powr-soen-490/powr/issues/202)); moving the schema to Alembic migrations ([#204](https://github.com/powr-soen-490/powr/issues/204)).
+**Built in Iteration 5:** the recipes module (U-S #5) and the vendors module (U-S #8). **Built in Iteration 6:** the forecasting module, its scheduled worker and the forecast pages ([#183](https://github.com/powr-soen-490/powr/issues/183), [#202](https://github.com/powr-soen-490/powr/issues/202)), email, password reset, restaurants and access requests. **Planned:** ingredient usage (U-S #6, [#184](https://github.com/powr-soen-490/powr/issues/184)), recommended orders, and moving the schema to Alembic migrations ([#204](https://github.com/powr-soen-490/powr/issues/204)).
 
 ## System Sequence Diagram (Happy Path)
 <p align="center">
