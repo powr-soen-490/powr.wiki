@@ -12,7 +12,7 @@ POWR is a **modular monolith**: one deployable FastAPI backend, organised by bus
 * **Why one backend, not microservices:** a team of 11 students, one restaurant in the pilot, and free-tier hosting with one always-on container ([[Deployment Plan and Infrastructure]]). Separate services would add deployment and network cost with no benefit at this scale.
 * **Why modules:** each business area (POS sync, accounts, recipes, forecasting, vendors) lives in its own package with a fixed layering, `router -> service -> repository -> models`, so an area can be split out later if it ever needs to scale on its own.
 * **Why an adapter for each POS:** all POS access goes through the `PosAdapter` interface and internal models (`integrations/pos/models.py`). Raw Toast payloads never leave `integrations/pos/toast/`. Adding Square ([U-S #31](https://github.com/powr-soen-490/powr/issues/45)) means writing one new adapter, with no change to import or forecasting code.
-* **Why multi-tenant from day one:** every restaurant-owned table has a `restaurant_id`, and every query filters by it, so a second restaurant can be onboarded without a data migration. (Known gap: POS credentials are not yet scoped; see [[Security]].)
+* **Why multi-tenant from day one:** every restaurant-owned table has a `restaurant_id`, and every query filters by it, so a second restaurant can be onboarded without a data migration. POS logins are scoped too: each restaurant's login is on its own `pos_connections` row since [PR #246](https://github.com/powr-soen-490/powr/pull/246).
 
 ## Changes since Iteration 1
 
