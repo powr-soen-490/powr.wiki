@@ -1,4 +1,4 @@
-### Status: Staging deployed (Release 1)
+### Status: Staging deployed (Release 1); Iteration 6 deployed Dec 14 (see the [Iteration 6 deployment record](#iteration-6-deployment-record-release-2))
 Hosting targets were selected under [Issue #5](https://github.com/powr-soen-490/powr/issues/5). Staging deployment and continuous delivery were completed in [Issue #100](https://github.com/powr-soen-490/powr/issues/100) ([PR #141](https://github.com/powr-soen-490/powr/pull/141), merged October 28, 2026).
 
 ### Baseline Requirements
@@ -137,6 +137,21 @@ Render's free service may sleep when idle, so the first request can take about a
 | Stakeholder demo and sign-off | Nov 17, 2026 (Meeting 7 in [[Meeting Minutes]]) |
 
 The `Release1` tag now points to the final November 17 commit recorded above. From Release 2 on, tag each release `v*` on its final commit so the workflow writes this record into the GitHub Release automatically.
+
+### Iteration 6 deployment record (Release 2)
+
+Every merge to `master` in Iteration 6 was deployed to staging and checked by the `deploy-staging` workflow: 14 of the 17 runs (#34 to #50) succeeded. Three failed at the step "Wait for the backend to serve this commit": the Dec 3 and Dec 4 runs for [PR #236](https://github.com/powr-soen-490/powr/pull/236) and [PR #237](https://github.com/powr-soen-490/powr/pull/237) ([#34](https://github.com/powr-soen-490/powr/actions/runs/47206985902), [#35](https://github.com/powr-soen-490/powr/actions/runs/47233463181)), and the Dec 9 run for [PR #255](https://github.com/powr-soen-490/powr/pull/255) ([#46](https://github.com/powr-soen-490/powr/actions/runs/48231306990)). The backend did not report the new commit in time; each time, the next deploy succeeded.
+
+| Field | Value |
+|---|---|
+| Version | Iteration 6 (tag `Iteration6`, moved to the last commit of Dec 15) |
+| Commit | [`47b1e67`](https://github.com/powr-soen-490/powr/commit/47b1e67): "[#172] [LLL] [Architecture: Recipe & Inventory Domain] Spike (#249)" ⟨update if more PRs merge before the tag⟩ |
+| Environment | Staging: frontend on Vercel (https://powr-rho.vercel.app), backend on Render (https://powr-backend-staging.onrender.com), database on Neon |
+| Date (UTC) | 2026-12-14 04:24 |
+| Outcome | Success: `/health` reported this commit with a healthy database, and the frontend responded |
+| Verification run | [deploy-staging #50](https://github.com/powr-soen-490/powr/actions/runs/49212110168) |
+| Not deployed | The forecast worker (`powr-forecast-staging` in `infra/render.yaml`) needs a paid Render plan, so staging has no scheduled forecasts yet ([[Budget]]) |
+| Stakeholder demo and sign-off | ⟨date and meeting, when it happens⟩ |
 
 ### Secrets and deployment configuration
 
