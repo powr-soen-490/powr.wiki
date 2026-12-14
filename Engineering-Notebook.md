@@ -70,3 +70,19 @@ A dated log of the engineering decisions we made, the experiments we ran, and wh
 
 **Dec 1 · Iteration 6 planning.** The team estimated every Iteration 6 task with story points, priority and risk before starting it, which the Release 1 grading found missing. *(Sprint planning, Dec 1)*
 
+**Dec 6 · Accounts before restaurants.** For onboarding, an account can now exist without a restaurant and own several, and each restaurant has its own POS connection. A session's current restaurant is checked against the database on every request, so endpoints on restaurant data answer 403 until one is picked. *([PR #246](https://github.com/powr-soen-490/powr/pull/246), [#205](https://github.com/powr-soen-490/powr/issues/205))*
+
+**Dec 7 · An email never breaks a request.** `send_email` returns true or false and logs a failure without the recipient, content or key, so a provider outage can't fail a sign-up, an invite or a password reset. Templates live in the repository, and a missing value is an error instead of a blank in the email. *([PR #250](https://github.com/powr-soen-490/powr/pull/250))*
+
+**Dec 8 · One forecast model per dish.** Each dish gets its own XGBoost model with P10/P50/P90 forecasts. A single dish sees a holiday too rarely to learn its effect, so each holiday (Thanksgiving, Christmas Eve, ...) gets one restaurant-wide effect learned from earlier years, and that day's dish forecasts are multiplied by it. Dishes with less than 8 weeks of history use a same-weekday average and are flagged as low confidence. A 12-week rolling backtest compares the model against seasonal naive. *([PR #247](https://github.com/powr-soen-490/powr/pull/247), [#183](https://github.com/powr-soen-490/powr/issues/183))*
+
+**Dec 8 · Security state survives a restart.** Failed logins and logged-out sessions were kept in memory, so a restart or a second worker forgot them. They are now in PostgreSQL (only a hash of each revoked token), and the backend trusts forwarded IP headers only from known proxies. *([PR #243](https://github.com/powr-soen-490/powr/pull/243), [#211](https://github.com/powr-soen-490/powr/issues/211))*
+
+**Dec 9 · A password reset ends every session.** Reset links are single-use, expire after an hour and are stored hashed. Asking for one gives the same answer whether or not the email has an account. A successful reset logs the account out everywhere. *([PR #252](https://github.com/powr-soen-490/powr/pull/252), [#216](https://github.com/powr-soen-490/powr/issues/216))*
+
+**Dec 9 · A bug that got through review.** After Dashboard v3, a brand-new account skipped the setup flow because the flow assumed every owner already had a restaurant. It was found by testing sign-up by hand and fixed the next day: adding the restaurant is now the first step. Lesson: test the flows with a brand-new account, not only with seeded data. *([PR #254](https://github.com/powr-soen-490/powr/pull/254), [#253](https://github.com/powr-soen-490/powr/issues/253))*
+
+**Dec 13 · The powr team approves everyone who joins.** Platform admins are set by a script, never in the app, and admin endpoints answer 404 to everyone else so they don't reveal that they exist. Owners get a one-time link valid 7 days, and kitchen managers 72 hours, only after approval. *([PR #257](https://github.com/powr-soen-490/powr/pull/257), [#220](https://github.com/powr-soen-490/powr/issues/220))*
+
+**Dec 14 · Merging many PRs at once.** 8 PRs were merged on Dec 8–9, and the branches still open needed several rounds of merge conflict fixes. Lesson: merge master into open branches every day during busy weeks. *(Iteration 6 retrospective)*
+
