@@ -36,10 +36,11 @@ Student time is unpaid, but we estimate what the same work would cost if a contr
 | Iteration 4 | 57 | $2,850 | $427.50 | $3,277.50 |
 | **Release 1** | **160** | **$8,000** | **$1,200.00** | **$9,200.00** |
 | Iteration 5 (Release 2) | at least 75 | at least $3,750 | at least $562.50 | **at least $4,312.50** |
+| Iteration 6 (Release 2) | at least 77 | at least $3,850 | at least $577.50 | **at least $4,427.50** |
 
-Ideal hours are estimates, not hours actually worked, so this is a lower bound. Sources: [Release 1 notes](https://github.com/powr-soen-490/powr/releases/tag/Release1), [Iteration 5 notes](https://github.com/powr-soen-490/powr/releases/tag/Iteration5). Iteration 5's 75 hours are the estimated tasks closed (U-S #5 tasks 17 h, U-S #8 19 h, Dashboard v2 UI 30 h, design spike 6 h, invite backend 3 h); the spikes #51 and #185 and the clean-up #194 had no estimate in their issue, so the real cost is higher.
+Ideal hours are estimates, not hours actually worked, so this is a lower bound. Sources: [Release 1 notes](https://github.com/powr-soen-490/powr/releases/tag/Release1), [Iteration 5 notes](https://github.com/powr-soen-490/powr/releases/tag/Iteration5). Iteration 5's 75 hours are the estimated tasks closed (U-S #5 tasks 17 h, U-S #8 19 h, Dashboard v2 UI 30 h, design spike 6 h, invite backend 3 h); the spikes #51 and #185 and the clean-up #194 had no estimate in their issue, so the real cost is higher. Iteration 6's 77 hours are the estimated tasks closed (forecast model #183 16 h, forecast job #202 14 h, Dashboard v3 tasks #240 10 h, #241 27 h and #244 10 h); the chores, the access requests and the landing page had no ideal time in their issue, so here too the real cost is higher. Source: [Iteration 6 notes](https://github.com/powr-soen-490/powr/releases/tag/Iteration6).
 
 ### Actual infrastructure spend (Release 2 so far)
-Still $0: hosting, database and CI stay on free tiers, and the forecasting baselines run on our own computers.
+Still $0: hosting, database and CI stay on free tiers, and the forecasting baselines run on our own computers. The scheduled forecast worker added in Iteration 6 ([PR #251](https://github.com/powr-soen-490/powr/pull/251)) needs a paid Render background-worker plan to run on staging; until we decide to pay for it, staging has no scheduled forecasts.
 
 **Release 2 projection:** Iteration 5 alone already reached 75+ ideal hours because work planned for Iterations 6 and 7 was done early. At our Release 1 average of about 40 ideal hours per iteration, each Release 2 iteration costs about **$2,300** (40 h × $50 + 15%); four iterations would come to about **160 ideal hours, or $9,200**. The stories planned for Release 2 are in [[Iterations and Releases]].
