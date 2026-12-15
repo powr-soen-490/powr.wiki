@@ -170,5 +170,29 @@ Releases use Conventional Commits and release-please to prepare versioned GitHub
 
 Production promotion is a future step, not part of the current staging deployment. Do not use real restaurant or customer data in staging.
 
+## 10. Forecast model lifecycle (#164)
+
+How a retrained forecast model goes live, and how to go back. Details: `docs/development/model-lifecycle-spike.md` in the repository.
+
+| Question | Decision |
+|---|---|
+| Model registry | A Postgres table, not MLflow. `forecast_runs` stores each run's settings, training window, backtest scores and status per restaurant; `live_forecast_runs` points each restaurant at the run its forecast pages show; `forecast_models` keeps the trained models. MLflow would need its own tracking server and artifact store, a new service to run and secure. |
+| Which forecast goes live | A run with the live settings, and a restaurant's first run, always go live, so forecasts include the latest sales. If one doesn't beat "same as last week" in its backtest, the forecast pages show "Plan with extra margin". |
+| Blocking a worse model | A run with changed settings is rejected if its error (WAPE) is worse than the live settings' on the same backtest weeks, or its P90 coverage is more than 5 points lower (orders size safety stock from P90). After a rejection, the scheduler retrains with the live settings, so the forecast never goes stale. |
+| Rollback | `python scripts/forecast_rollback.py restore --restaurant <id> --run <run id>`. It forecasts again from that run's saved models, or retrains with its saved settings if they were deleted. No redeploy. A rollback lasts until the next scheduled run. |
+| Model storage | XGBoost's own model format (not pickle), compressed, in Postgres. Kept for the live run and the one before it; about 116 MB for the stakeholder restaurant (214 menu items), roughly a quarter of Neon Free's 0.5 GB. Everything a run produces is in Postgres, so the lifecycle works on a long-running worker or on a runner that's thrown away after each run. |
+
+### Where scheduled retraining runs: open decision
+
+| | Render background worker | GitHub Actions scheduled workflow |
+|---|---|---|
+| Cost | Paid plan (Starter, $7/month); see [[Budget]] | Free on public repositories |
+| Code | Ready (`infra/render.yaml`, `scheduler.py`) | Needs a workflow (daily `schedule` plus `workflow_dispatch`) and a run-once option for the scheduler |
+| Database URL | Read from the backend service through a Blueprint reference; nothing in GitHub | A GitHub environment secret: an exception to section 6, principle 6 |
+| Reliability | Checks every minute; catches up after a restart | Scheduled runs can start late under load, and pause after 60 days without repository activity |
+| Rollback | From the worker's shell (the image includes `scripts/`) | A `workflow_dispatch` workflow sharing a `concurrency` group with the forecast workflow |
+
+Until the team decides, forecast runs and rollbacks are started by hand from `backend/` with the database URL set, and staging has no scheduled forecasts.
+
 ## Acknowledgment
 This page was drafted with assistance from Claude to summarise free-tier limits.
