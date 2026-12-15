@@ -38,7 +38,8 @@ Decision record: Issue #2 ([poll result comment](https://github.com/powr-soen-49
 * **Secondary POS Targets:** Square (planned pilot option, [U-S #31](https://github.com/powr-soen-490/powr/issues/45)); Clover not started
 * **API Exploration & Testing:** Postman (exploring Toast API endpoints, testing authentication, and saving example responses used as test fixtures)
 * **Database (Relational):** PostgreSQL on Neon Serverless free tier (chosen over Supabase, see [[Deployment Plan and Infrastructure]])
-* **Forecasting Environment (Release 2):** Python; the baseline backtest (`ml/baselines.py`, standard library and `Decimal` only) is merged ([PR #200](https://github.com/powr-soen-490/powr/pull/200)); XGBoost training and a scheduled forecast job come next ([#183](https://github.com/powr-soen-490/powr/issues/183), [#202](https://github.com/powr-soen-490/powr/issues/202), [#164](https://github.com/powr-soen-490/powr/issues/164))
+* **Forecasting:** Python. The baseline backtest (`ml/baselines.py`) came first ([PR #200](https://github.com/powr-soen-490/powr/pull/200)). In Iteration 6 the app gained one XGBoost model per dish with a 12-week backtest ([PR #247](https://github.com/powr-soen-490/powr/pull/247)) and a separate worker that runs each restaurant's forecast schedule ([PR #251](https://github.com/powr-soen-490/powr/pull/251)).
+* **Transactional email:** Resend, for password reset, invite and access-request emails; the API key lives only in the hosting environment ([PR #250](https://github.com/powr-soen-490/powr/pull/250))
 * **Feature flags:** Flagsmith, to turn features on per environment without a deploy ([PR #145](https://github.com/powr-soen-490/powr/pull/145))
 * **Local database admin:** pgAdmin in Docker Compose ([PR #170](https://github.com/powr-soen-490/powr/pull/170))
 
@@ -48,6 +49,6 @@ Decision record: Issue #2 ([poll result comment](https://github.com/powr-soen-49
 * **Backend Testing:** pytest (unit tests and integration tests against PostgreSQL)
 * **End-to-End Testing:** Playwright (full user flows in a real browser, e.g. sign-up and login)
 * **Code Coverage:** Codecov, with an 80% coverage target enforced on pull requests
-* **Static analysis:** Ruff and mypy (strict) for the backend; ESLint (`@eslint/js`, `typescript-eslint`, React Hooks rules) and the TypeScript compiler for the frontend
+* **Static analysis and formatting:** Ruff (lint and format) and mypy (strict) for the backend; ESLint (`@eslint/js`, `typescript-eslint`, React Hooks rules) and the TypeScript compiler for the frontend. Both sides cap cyclomatic complexity at 15; the backend allows at most 50 statements per function and the frontend at most 150 lines per function outside tests. Prettier formats the frontend and the e2e tests ([PR #256](https://github.com/powr-soen-490/powr/pull/256)).
 * **Dependency scanning:** `pip-audit` and `npm audit` on every pull request and daily ([PR #146](https://github.com/powr-soen-490/powr/pull/146))
 * See the full specification on the [[Testing Plan and Continuous Integration]] page.
