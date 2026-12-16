@@ -238,6 +238,7 @@ Meetings are grouped by iteration (dates from [[Iterations and Releases]]). Each
 * **Date:** December 1, 2026, 8:00 PM – 9:45 PM
 * **Attendance:** All 11 members (Hawad, Daniel, Maria, Jeremy F., Yassine, Dylan, Jeremy O., Paul, Ahmad, Gabriel, Sitherankan)
 * **Note taker:** Paul
+* **Note document:** [Google doc](https://docs.google.com/document/d/1OYhUF2J9z5LuEPiBrv7DhF8t7VJ6C_LgfkRY2qasxvQ/edit?tab=t.36s4alemppm6)
 
 **Notes**
 * GitHub conventions (project board, record demo, estimations, priority, contributions)
